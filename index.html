@@ -6,13 +6,16 @@
     <title>血腥旅馆 · The Bloody Inn | 非官方免费网页版</title>
     <meta name="theme-color" content="#0b141c">
     <link rel="preload" href="assets/inn.webp" as="image">
-    <link rel="stylesheet" href="style.css?v=11">
+    <link rel="stylesheet" href="style.css?v=12">
     <link rel="stylesheet" href="setup.css">
-    <link rel="stylesheet" href="table.css">
+    <link rel="stylesheet" href="table.css?v=2">
     <link rel="stylesheet" href="dialogs.css">
     <link rel="stylesheet" href="print.css">
     <link rel="stylesheet" href="table-fx.css">
     <link rel="stylesheet" href="ledger.css">
+    <link rel="stylesheet" href="play.css">
+    <link rel="stylesheet" href="helpers-ui.css">
+    <link rel="stylesheet" href="foyer.css">
 </head>
 <body>
     <main id="setup-screen" class="screen">
@@ -149,14 +152,13 @@
             <div class="header-left">
                 <span class="logo">THE BLOODY INN</span>
                 <span class="game-info-badge" id="info-game-length">短局</span>
-                <span class="game-info-badge" id="info-difficulty">傻叔叔 AI</span>
-                <span class="game-info-badge" id="info-host">主理人: 玩家</span>
             </div>
             <div class="header-center">
                 <div class="status-indicator">
                     <span class="phase-label" id="current-phase">初始化中...</span>
                     <span class="round-counter" id="current-round">第 1 轮</span>
                     <span class="season-counter" id="current-season">第一季度</span>
+                    <button type="button" id="ai-speed" title="切换 AI 迎客与行动速度">AI 1×</button>
                 </div>
             </div>
             <div class="header-right">
@@ -181,53 +183,16 @@
             <div></div>
         </details>
         <!-- 座位顺序条：像在桌边一样看到这一轮轮到谁 -->
-        <div class="seat-order-bar glass" id="seat-order"></div>
+        <div id="seat-order" class="seat-order-bar glass" role="group" aria-label="本轮座次与资产"></div>
 
         <!-- 主游戏面板 -->
         <div class="main-layout">
             <div class="left-panel">
-                <!-- 财富与支票轨迹 -->
-                <div class="track-container glass">
-                    <div class="track-header">
-                        <h3><i data-lucide="wallet"></i> 财富与资金轨迹</h3>
-                    </div>
-                    <div class="track-row">
-                        <!-- 玩家财富 -->
-                        <div class="player-wealth-box">
-                            <span class="wealth-label" id="player-wealth-label">您的资金:</span>
-                            <div class="wealth-display">
-                                <span class="cash-value" id="player-cash">5</span><span class="currency">F</span>
-                                <div class="checks-display" id="player-checks">
-                                    <span class="check-tile">10F支票 x1</span>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- AI财富 -->
-                        <div class="player-wealth-box ai-wealth-box">
-                            <span class="wealth-label">邪恶叔叔:</span>
-                            <div class="wealth-display">
-                                <span class="cash-value" id="ai-cash">5</span><span class="currency">F</span>
-                                <div class="checks-display" id="ai-checks">
-                                    <span class="check-tile">10F支票 x1</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- 财富轨道槽位展示 -->
-                    <div class="wealth-rail">
-                        <div class="rail-label">0F</div>
-                        <div class="rail-line">
-                            <div id="player-marker" class="marker player-color" title="玩家位置">P</div>
-                            <div id="ai-marker" class="marker ai-color" title="AI叔叔位置">U1</div>
-                        </div>
-                        <div class="rail-label">40F</div>
-                    </div>
-                </div>
-
                 <!-- 旅馆客房版图 (1-8号房间) -->
                 <div class="inn-board-container glass">
                     <div class="inn-header">
-                        <h3><i data-lucide="home"></i> 旅馆客房 (入住率: <span id="occupancy-rate">0/5</span>)</h3>
+                        <h3><i data-lucide="home"></i> 旅馆客房 <span id="occupancy-rate">0/5</span></h3>
+                        <button id="room-density" type="button" aria-pressed="false" title="切换客房卡牌的详细程度"><i data-lucide="layers"></i><span>精简牌面</span></button>
                     </div>
                     <div class="inn-rooms" id="inn-rooms-grid">
                         <!-- 由JS动态渲染8间客房 -->
@@ -257,7 +222,7 @@
                     <!-- 玩家手牌 (帮凶) -->
                     <div class="player-hand-section glass">
                         <div class="hand-header">
-                            <h4><i data-lucide="users"></i> <span id="player-hand-title">您的帮凶手牌</span> (清晨每张扣1F工资)</h4>
+                            <h4><i data-lucide="users"></i> <span id="player-hand-title">您的帮凶手牌</span></h4>
                             <span class="hand-counter" id="hand-count">0 张</span>
                         </div>
                         <div class="hand-cards" id="player-hand">
@@ -280,11 +245,11 @@
                     <h3 id="action-box-title">您的回合</h3>
                     <p class="action-desc" id="action-box-desc" aria-live="polite">请选择要执行的行动：</p>
                     <div class="action-buttons" id="main-actions">
-                        <button class="btn btn-action" onclick="initiateBribe()"><i data-lucide="handshake"></i> 拉拢帮凶 <span>(Bribe)</span></button>
-                        <button class="btn btn-action" onclick="initiateBuild()"><i data-lucide="hammer"></i> 建造别馆 <span>(Build)</span></button>
-                        <button class="btn btn-action" onclick="initiateKill()"><i data-lucide="swords"></i> 刺杀旅客 <span>(Kill)</span></button>
-                        <button class="btn btn-action" onclick="initiateBury()"><i data-lucide="shovel"></i> 埋藏尸体 <span>(Bury)</span></button>
-                        <button class="btn btn-action" onclick="initiateLaunder()"><i data-lucide="refresh-cw"></i> 洗钱/放弃 <span>(Pass)</span></button>
+                        <button class="btn btn-action" data-move="bribe" onclick="initiateBribe()"><i data-lucide="handshake"></i> 拉拢帮凶 <small class="move-stat"></small></button>
+                        <button class="btn btn-action" data-move="build" onclick="initiateBuild()"><i data-lucide="hammer"></i> 建造别馆 <small class="move-stat"></small></button>
+                        <button class="btn btn-action" data-move="kill" onclick="initiateKill()"><i data-lucide="swords"></i> 刺杀旅客 <small class="move-stat"></small></button>
+                        <button class="btn btn-action" data-move="bury" onclick="initiateBury()"><i data-lucide="shovel"></i> 埋藏尸体 <small class="move-stat"></small></button>
+                        <button class="btn btn-action" data-move="launder" onclick="initiateLaunder()"><i data-lucide="refresh-cw"></i> 兑换 / 跳过 <small class="move-stat"></small></button>
                     </div>
                     <!-- 交互时动态加载的二级操作区 -->
                     <div class="interactive-action-area hidden" id="interactive-actions">
@@ -373,7 +338,29 @@
                 </div>
             </div>
         </div>
+        <nav id="table-dock" aria-label="牌桌分区">
+            <button data-zone="rooms"><i data-lucide="home"></i>客房</button>
+            <button data-zone="hand"><i data-lucide="layers"></i>手牌</button>
+            <button data-zone="assets"><i data-lucide="building"></i>别馆</button>
+            <button data-zone="rivals"><i data-lucide="users"></i>对手</button>
+            <button data-zone="log"><i data-lucide="scroll"></i>日志</button>
+        </nav>
     </div>
+
+    <dialog class="option-dialog" id="accounts" aria-labelledby="accounts-heading">
+        <h2 id="accounts-heading">全桌账本</h2>
+        <button class="dialog-close" aria-label="关闭" onclick="this.closest('dialog').close()"><i data-lucide="x"></i></button>
+        <div id="balance-list"></div>
+        <small>按本轮行动顺序排列。总资产为现金和支票之和，尚未计入终局奖励与未付费用。</small>
+    </dialog>
+    <dialog class="option-dialog" id="free-move" aria-labelledby="free-heading">
+        <h2 id="free-heading"></h2>
+        <p id="free-target"></p>
+        <div class="leave-options">
+            <button id="free-back" class="btn btn-secondary" autofocus>取消行动</button>
+            <button id="free-confirm" class="btn btn-primary">确认执行</button>
+        </div>
+    </dialog>
 
     <!-- 弹窗：洗钱界面 -->
     <dialog id="launder-modal" class="modal hidden">
@@ -493,9 +480,12 @@
     <script src="assets/icons.js"></script>
     <script src="assets/seals.js"></script>
     <script src="ledger.js"></script>
-    <script src="script.js?v=25"></script>
+    <script src="script.js?v=26"></script>
     <script src="table-fx.js"></script>
     <script src="setup.js?v=2"></script>
+    <script src="play.js"></script>
+    <script src="helpers-ui.js"></script>
+    <script src="foyer.js"></script>
     <script src="ledger-ui.js"></script>
     <script src="dialogs.js"></script>
 </body>

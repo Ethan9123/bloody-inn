@@ -104,15 +104,6 @@
     color: var(--muted);
     font-size: 12px;
 }
-#game-screen .seat-chip { border-radius: 3px; padding: 1px 8px; }
-#game-screen .seat-chip.host { border-color: #bd8b60; }
-#game-screen .seat-chip.active {
-    background: var(--brass);
-    color: var(--ink);
-    border-color: var(--brass);
-    transform: none;
-}
-
 #game-screen .main-layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr) clamp(305px, 29vw, 405px);
@@ -135,45 +126,6 @@
     min-width: 0;
     padding: var(--gap);
 }
-
-/* 账本与现金轨，筹码分列以免同额时互相遮挡。 */
-#game-screen .track-container {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(200px, 1.6fr) minmax(0, 1fr);
-    gap: var(--gap);
-    padding-block: 5px;
-    align-items: center;
-}
-#game-screen .track-header { display: none; }
-#game-screen .track-row { display: contents; }
-#game-screen .player-wealth-box { padding: 0; background: none; border: 0; }
-#game-screen .ai-wealth-box { grid-column: 3; }
-#game-screen .wealth-label { color: var(--muted); margin: 0; line-height: 1.3; }
-#game-screen .wealth-display { flex-wrap: wrap; gap: 0 3px; }
-#game-screen .cash-value { font-size: 22px; line-height: 1.2; }
-#game-screen .currency { color: var(--brass); }
-#game-screen .checks-display { font-size: 12px; color: var(--paper); }
-#game-screen .wealth-rail {
-    grid-column: 2;
-    grid-row: 1;
-    gap: 14px;
-    padding: 0 7px;
-    min-height: 42px;
-    background: transparent;
-}
-#game-screen .rail-label { color: var(--muted); }
-#game-screen .rail-line { background: #506070; height: 2px; }
-#game-screen .marker {
-    border: 1px solid #ffffff80;
-    width: 18px;
-    height: 18px;
-    top: calc(var(--first, -18px) + var(--lane, 0) * 18px);
-}
-#game-screen .wealth-rail:has(.extra-uncle) { min-height: 54px; --first: -27px; }
-#game-screen .wealth-rail:has(.extra-uncle + .extra-uncle) { min-height: 72px; --first: -36px; }
-#game-screen .ai-color { --lane: 1; }
-#game-screen .marker.extra-uncle { --lane: 2; background: #754d89; }
-#game-screen .marker.extra-uncle + .extra-uncle { --lane: 3; background: #985428; }
 
 /* 客房和卡牌。卡面美术仅铺在标题以上的区域，缺图时显示职业徽记。 */
 #game-screen .inn-board-container { background: #10212a; overflow: visible; }
@@ -401,7 +353,6 @@
     border-color: #ffffff2b;
     color: var(--paper);
 }
-#game-screen .btn-action span { color: var(--muted); font-size: 11px; }
 #game-screen .btn-action:last-child { grid-column: 1 / -1; }
 #game-screen .btn-action:nth-child(3) svg { color: #e17b71; }
 #game-screen .btn-action:hover:not(:disabled) {
@@ -500,17 +451,9 @@
 #game-screen .log-warn, #game-screen .ai-card-name { color: #f09287; }
 #game-screen .log-system { color: var(--muted); }
 
-@media (max-width: 1340px) {
-    #game-screen.spectating #info-host { display: none; }
-}
 @media (max-width: 1200px) {
-    #game-screen #info-difficulty { display: none; }
-    #game-screen .btn-action span { display: none; }
     #game-screen .card-role-label { font-size: 10px; }
     #game-screen .card-body { gap: 3px; }
-}
-@media (min-width: 951px) and (max-width: 1050px) {
-    #game-screen #info-host { display: none; }
 }
 @media (max-width: 950px) {
     #game-screen { height: auto; min-height: 100dvh; }
@@ -522,7 +465,6 @@
     }
     #game-screen :is(.left-panel, .right-panel) { display: contents; }
     #game-screen .header-center { order: 1; flex-basis: 100%; }
-    #game-screen .track-container { order: -4; }
     #game-screen .action-panel-box {
         max-height: 40dvh;
         overflow-y: auto;
@@ -564,9 +506,6 @@
 }
 @media (max-width: 710px) {
     #game-screen .game-info-badge { display: none; }
-    #game-screen .wealth-rail { display: none; }
-    #game-screen .track-container { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    #game-screen .ai-wealth-box { grid-column: auto; }
     #game-screen .inn-rooms { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; }
     #game-screen .room-door:not(.occupied) { min-height: 104px; }
     #game-screen .btn-action { flex-direction: column; padding: 7px 0; font-size: 12px; gap: 3px; }
@@ -579,8 +518,6 @@
     #game-screen .header-right { gap: 4px; }
     #game-screen .game-header { padding-block: 6px; gap: 5px; }
     #game-screen .seat-order-bar { justify-content: center; gap: 4px; }
-    #game-screen .seat-order-bar > span[style] { display: none; }
-    #game-screen .seat-chip { padding-inline: 4px; }
     #game-screen .assets-column h4 { font-size: 13px; }
 }
 @media (max-width: 370px) {

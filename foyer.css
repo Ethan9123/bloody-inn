@@ -1,0 +1,234 @@
+/* Title screen only. Keep the illustration clear and the active controls on
+   paper-dark backgrounds, even over the lit windows on landscape phones. */
+#setup-screen {
+    --touch: 40px;
+    --trim: 1px solid #e6b76d45;
+    --brass: #f0c888;
+}
+#setup-screen button { touch-action: manipulation; }
+#setup-screen .setup-tools {
+    padding: 0 7px;
+    border: var(--trim);
+    border-radius: 6px;
+    background: linear-gradient(110deg, #132330d9, #060f19d9);
+    box-shadow: 0 4px 14px #040b1366;
+    gap: 6px;
+}
+#setup-screen .setup-tools button {
+    justify-content: center;
+    min-width: var(--touch);
+    min-height: var(--touch);
+    border-radius: 4px;
+}
+#setup-screen .setup-tools button:hover { background-color: #f5cd8221; }
+#setup-screen #btn-tutorial { padding-inline: 7px; }
+#setup-screen .card-language { gap: 0; }
+#setup-screen .card-language .lucide { margin-right: 3px; }
+#setup-screen .card-language::before, #setup-screen .card-language::after { margin-inline: 4px 10px; }
+#setup-screen .card-language::after { margin-inline: 8px 0; }
+#setup-screen .setup-tools svg { flex-shrink: 0; }
+#setup-screen .setup-tools button:focus-visible { outline-offset: -2px; }
+#setup-screen .choices button { transition-property: background-color, box-shadow; }
+#setup-screen .book-launch small {
+    padding-left: .6em;
+    border-left: var(--trim);
+    font-variant-numeric: tabular-nums;
+}
+#setup-screen #difficulty-hint {
+    color: #d5dfe3;
+    text-align: right;
+    line-height: 1.3;
+}
+#setup-screen #watch-hint { color: #e8cb99; font-size: 12px; margin-top: 6px; }
+#setup-screen .portrait-list button.active { box-shadow: 0 0 0 1px #f2cf8d, 0 3px 12px #d0a05b38; }
+#setup-screen .portrait-seats:not(:empty) {
+    position: absolute;
+    left: 2px;
+    top: 3px;
+    padding: 0 4px;
+    font: 600 11px/16px var(--font-body);
+    color: #ffe0a7;
+    background: #071521eb;
+    border: 1px solid #d9ae6c;
+    border-radius: 3px;
+}
+#setup-screen #extra-ai-diffs:not(:empty) { margin-top: 9px; gap: 10px; }
+#setup-screen #extra-ai-diffs label { flex-direction: row; align-items: center; gap: 5px; min-width: 0; }
+#setup-screen #extra-ai-diffs select { min-width: 0; min-height: 35px; color: #ffdfa5; }
+#setup-screen #extra-ai-diffs select:hover { border-color: var(--brass); }
+#setup-screen .extras { gap: 6%; display: flex; padding-block: 8px var(--gap); }
+#setup-screen .extras #btn-expansions { flex: 1.6; }
+#setup-screen .extras #btn-live-cast { flex: 1; position: relative; }
+#setup-screen #btn-live-cast::before {
+    content: "";
+    position: absolute;
+    left: -8%;
+    height: 18px;
+    border-left: var(--trim);
+}
+#setup-screen .extras button { gap: 4px; }
+#setup-screen .extras .option-label { gap: 6px; }
+#setup-screen .expansion-status { font-size: 13px; }
+#setup-screen .fan-credit { line-height: 1.3; text-wrap: balance; }
+@media (min-width: 901px) and (min-aspect-ratio: 11/10) and (min-height: 710px) {
+    #setup-screen .fan-credit { position: static; z-index: 1; margin-top: 14px; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+    #setup-screen .portrait-list button:not(.active):hover { background: #233543; }
+    #setup-screen .portrait-list button:not(.active):hover::before { filter: brightness(1.15); }
+}
+@media (prefers-reduced-motion: no-preference) {
+    html:not(.quiet-table) #setup-screen .portrait-list button,
+    html:not(.quiet-table) #setup-screen #btn-start svg,
+    html:not(.quiet-table) #setup-screen .book-launch button {
+        transition: transform .16s ease-out, border-color .16s, background-color .16s, color .16s;
+    }
+    html:not(.quiet-table) #setup-screen .portrait-list button:active,
+    html:not(.quiet-table) #setup-screen .choices button:active { transform: scale(.97); }
+    html:not(.quiet-table) #setup-screen #btn-start:active svg { transform: rotate(-8deg); }
+    html:not(.quiet-table) #setup-screen #btn-start:active { transform: translateY(1px); }
+}
+
+/* The poster and menu share a single column. Only the unoccupied part of the
+   illustration contracts when the menu grows to fit extra seats. */
+@media (max-width: 619px), (max-aspect-ratio: 11/10) {
+    #setup-screen {
+        --gutter: clamp(8px, 3vw, 18px);
+        --air: clamp(12px, 100svh - 810px, 45px);
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto auto minmax(var(--air), 1fr) auto auto auto;
+        align-items: center;
+        justify-items: center;
+        padding: 6px var(--gutter) max(6px, env(safe-area-inset-bottom));
+        --menu: min(100%, 480px);
+    }
+    #setup-screen .setup-tools,
+    #setup-screen .inn-title,
+    #setup-screen .book-launch,
+    #setup-screen .fan-credit {
+        position: static;
+        transform: none;
+        width: var(--menu);
+    }
+    #setup-screen .setup-tools {
+        grid-row: 1;
+        gap: 3px;
+        padding-inline: 2px;
+        font-size: 13px;
+    }
+    #setup-screen .inn-title { grid-row: 2; width: auto; margin-top: clamp(5px, 1.2svh, 12px); }
+    #setup-screen .inn-subtitle { margin-top: .45em; }
+    #setup-screen .inn-scene {
+        grid-row: 1 / 5;
+        inset: -6px 0 -42px;
+        height: auto;
+        background:
+            linear-gradient(#05101fd6, transparent 46%, #07121e14 68%, #091420 100%),
+            url("assets/inn.webp") 0 5% / max(163%, 78svh) auto no-repeat;
+    }
+    #setup-screen .book-launch { grid-row: 4; gap: 9px; margin-bottom: 10px; justify-content: center; }
+    #setup-screen .book-launch button {
+        justify-content: center;
+        padding: 2px 7px;
+        min-height: 45px;
+        font-size: 15px;
+    }
+    #setup-screen .book-launch small { display: inline; }
+    #setup-screen .setup-panel { grid-row: 5; }
+    #setup-screen .fan-credit { grid-row: 6; padding-top: 8px; color: #b2c1c8; z-index: 1; }
+    #setup-screen .card-language { margin-left: auto; }
+    #setup-screen .card-language::before { display: none; }
+    #setup-screen .card-language::after { margin-left: 3px; }
+    #setup-screen .choices { padding: 2px; }
+    #setup-screen .choices button { min-height: calc(var(--row-h) - 6px); }
+    #setup-screen .extras { padding-block: 6px 10px; }
+    #setup-screen .extras .option-label { font-size: 13px; }
+    #setup-screen .expansion-status { gap: 2px; font-size: 12px; }
+    #setup-screen .opponent-heading { gap: 4px; }
+}
+@media (min-width: 520px) and (max-aspect-ratio: 11/10) {
+    #setup-screen .inn-scene { background-size: cover, max(142%, 79svh) auto; }
+}
+@media (max-width: 390px) {
+    #setup-screen { --gutter: 8px; }
+    #setup-screen .setup-tools { gap: 1px; }
+    #setup-screen .extras .option-label svg { display: none; }
+    #setup-screen .book-launch button { gap: 5px; }
+    #setup-screen:has([data-lang="en"].active) .book-launch button { font-size: 13px; gap: 4px; padding-inline: 4px; }
+    #setup-screen .book-launch small { padding-left: .4em; }
+    #setup-screen #extra-ai-diffs label { font-size: 12px; }
+}
+@media (max-width: 359px) {
+    #setup-screen { --touch: 36px; }
+    #setup-screen .setup-tools .card-language .lucide { display: none; }
+    #setup-screen .book-launch button { font-size: 13px; min-height: 42px; }
+    #setup-screen:has([data-lang="en"].active) .book-launch button { font-size: 12px; }
+    #setup-screen .book-launch svg { width: 32px; }
+    #setup-screen .extras .option-label, #setup-screen .setup-tools { font-size: 12px; }
+    #setup-screen .fan-credit { font-size: 10px; }
+}
+@media (max-width: 519px) and (max-height: 745px) {
+    #setup-screen { --row-h: 38px; --gap: 8px; --air: 8px; }
+    #setup-screen .panel-title { position: absolute; clip-path: inset(50%); }
+    #setup-screen .match-options { gap: 6px; }
+    #setup-screen .setup-panel { padding-block: 16px; }
+    #setup-screen .extras { padding-block: 3px 6px; }
+    #setup-screen .book-launch { margin-bottom: 8px; }
+    #setup-screen .portrait-list { margin-top: 7px; }
+    #setup-screen #btn-start { min-height: 44px; }
+    #setup-screen .inn-title h1 { font-size: min(13vw, 6.8svh); }
+}
+@media (max-width: 519px) and (max-height: 670px) {
+    #setup-screen .setup-panel { padding-block: 14px; }
+    #setup-screen .fan-credit { padding-top: 6px; }
+}
+
+/* Short landscape displays. The toolbar and credits stay on the shaded side
+   of the picture, leaving the whole right column for the game controls. */
+@media (min-width: 620px) and (min-aspect-ratio: 11/10) and (max-width: 900px),
+       (min-width: 901px) and (max-height: 620px) {
+    #setup-screen { --left: calc((97.5% - var(--menu)) / 2); --touch: 36px; }
+    #setup-screen .setup-tools { left: var(--left); bottom: 28px; gap: 2px; padding-inline: 3px; }
+    #setup-screen .book-launch { left: var(--left); bottom: 77px; }
+    #setup-screen .fan-credit {
+        display: block;
+        position: absolute;
+        left: var(--left);
+        right: auto;
+        width: calc(2 * var(--left) - 8px);
+        transform: translateX(-50%);
+        bottom: 6px;
+        padding: 0;
+        font-size: 10px;
+        color: #e8e3d4;
+    }
+    #setup-screen .inn-scene { background-image: linear-gradient(#07132377, transparent 42%, #030b13c9), url("assets/inn.webp"); }
+}
+@media (min-width: 620px) and (max-width: 700px) and (min-aspect-ratio: 11/10) {
+    #setup-screen { --touch: 33px; }
+    #setup-screen .setup-tools { gap: 1px; font-size: 12px; padding-inline: 1px; }
+    #setup-screen .setup-tools .card-language .lucide { display: none; }
+    #setup-screen #btn-tutorial { padding: 0; gap: 3px; }
+    #setup-screen .card-language::after { margin-left: 2px; }
+    #setup-screen .setup-tools { bottom: 36px; }
+    #setup-screen .book-launch { bottom: 81px; }
+}
+@media (min-width: 620px) and (max-height: 505px) {
+    #setup-screen .extras { padding-block: 3px 5px; }
+    #setup-screen #extra-ai-diffs:not(:empty) { margin-top: 5px; }
+    #setup-screen .setup-panel:has(#extra-ai-diffs select) .portrait-list button::before { aspect-ratio: 1.85; }
+    #setup-screen .setup-panel:has(#extra-ai-diffs select) { --gap: 4px; padding-block: 14px; }
+    #setup-screen #watch-hint {
+        position: absolute;
+        width: calc(95vw - var(--menu));
+        left: calc(var(--menu) - 95vw);
+        bottom: 117px;
+        padding: 4px 8px;
+        text-align: center;
+        text-shadow: 0 1px 3px #000;
+        background: #030b13cc;
+        border-radius: 4px;
+    }
+}

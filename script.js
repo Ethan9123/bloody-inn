@@ -671,12 +671,6 @@ function startGame(mission = {}) {
     setActionPanel('准备迎客', '正在安排本局座次与客房…');
     
     document.getElementById('info-game-length').innerText = `${gameLength === 'short' ? '短局' : '长局'} (${travelerDeck.length}张牌)`;
-    // N 人局：列出每个 AI 叔叔的难度（座位随机，故按叔叔编号列出；2 人局只有一个 AI，省去编号）
-    let diffName = aiUncles.length === 1
-        ? (DIFF_LABELS[aiUncles[0].difficulty] || aiUncles[0].difficulty)
-        : aiUncles.map((u, i) => `${'①②③④'[i]}${DIFF_LABELS[u.difficulty] || u.difficulty}`).join('  ');
-    if (spectatorMode) diffName = `观战：观察席AI(学习)  ${diffName}`;
-    document.getElementById('info-difficulty').innerText = diffName;
     let enabledModules = [];
     if (expansionOptions.carnies) enabledModules.push('嘉年华员工');
     if (expansionOptions.carnieEvents) enabledModules.push('事件牌');
@@ -907,7 +901,7 @@ function runPhaseWelcome() {
         welcomeGuestsSequentially();
     } else {
         logMessage("AI", `${hostName}是本轮主理人，由他安排迎客的房间顺序...`, "ai");
-        setTimeout(aiWelcomeGuests, 1000);
+        waitForAI(aiWelcomeGuests, 1000);
     }
 }
 
@@ -1006,6 +1000,11 @@ function selectTrailer(owner, index) {
     handleBribeSelect(slot.occupant);
 }
 
+// Only shorten automatic opponent delays. The player and the morning choices have no timer.
+function waitForAI(callback, delay) {
+    setTimeout(callback, delay / (window.InnTable?.speed || 1));
+}
+
 function aiWelcomeGuests() {
     const hostKey = hostActor();
     const hostName = actorName(hostKey);
@@ -1024,7 +1023,7 @@ function aiWelcomeGuests() {
         const card = spots.length ? drawTravelerCard() : null;
         if (!card) {
             renderUI();
-            setTimeout(finishWelcomePhase, 700);
+            waitForAI(finishWelcomePhase, 700);
             return;
         }
 
@@ -1044,7 +1043,7 @@ function aiWelcomeGuests() {
         if (room) triggerRoomServiceImmediate(room);
         renderUI();
         playEffect('checkin', destination, room ? document.getElementById('room-' + room.id) : actorAnchorEl(owner), card);
-        setTimeout(placeNext, 480);
+        waitForAI(placeNext, 480);
     })();
 }
 
@@ -1195,32 +1194,27 @@ function runActionStep() {
         setActionPanel(`${name}的第 ${actionNumber} 次行动`, `${name}正在考虑下一步…`);
         // 拟人：思考时间随机浮动（终局更谨慎想更久），不再是机械的固定节拍
         let thinkMs = 750 + Math.random() * 1300 + (getRoundPhase() === 'late' ? 450 : 0);
-        setTimeout(() => aiStrategicAction(u), thinkMs);
+        waitForAI(() => aiStrategicAction(u), thinkMs);
     }
 }
 
 function setActionPanel(title, hint, interactive = false) {
     const box = document.getElementById('player-action-box');
     box.classList.toggle('active', interactive);
+    box.classList.remove('move-warning');
     box.scrollTop = 0;
     document.getElementById('action-box-title').textContent = title;
     document.getElementById('action-box-desc').textContent = hint;
     const chooseAction = interactive && currentPhase.startsWith('action') && !pendingAction.type;
     document.querySelectorAll('#main-actions button').forEach(button => button.disabled = !chooseAction);
+    if (chooseAction) window.InnTable?.moves();
 }
 
 // 仅当目标全部在视野之外时才定位，避免连续安置旅客时页面反复跳动。
 function revealTarget(selector) {
     const targets = Array.from(document.querySelectorAll(selector));
     if (!targets.length || document.querySelector('dialog[open]')) return;
-    const action = document.getElementById('player-action-box').getBoundingClientRect();
-    const board = document.querySelector('.main-layout').getBoundingClientRect();
-    const visible = targets.some(el => {
-        const rect = el.getBoundingClientRect();
-        const top = rect.right <= action.left ? board.top : action.bottom;
-        return rect.top >= Math.max(0, top) && rect.bottom <= window.innerHeight;
-    });
-    if (!visible) targets[0].scrollIntoView({ block: 'center', inline: 'nearest' });
+    window.InnTable?.reveal(targets);
 }
 
 function resetPendingAction() {
@@ -1247,7 +1241,10 @@ function cancelPendingAction(reason = '') {
     resetPendingAction();
     logMessage("玩家", "取消了当前行动。", "player");
     runActionStep();
-    if (reason) document.getElementById('action-box-desc').textContent = reason;
+    if (reason) {
+        document.getElementById('player-action-box').classList.add('move-warning');
+        document.getElementById('action-box-desc').textContent = reason;
+    }
 }
 
 // ==========================================
@@ -1282,6 +1279,7 @@ function toggleSelectedTarget(card) {
 function renderTargetConfirmArea() {
     const area = document.getElementById('interactive-actions');
     area.classList.remove('hidden');
+    window.InnTable?.prices();
     const { type, targets } = pendingAction;
     const targetNames = targets.map(cardName).join("、") || "未选择";
     const min = actionCostForTargets(type, targets);
@@ -1336,6 +1334,12 @@ function finishPlayerAction() {
     if (pendingAction.type === 'build' && !validBuildTarget(pendingAction.targets[0])) {
         return cancelPendingAction('这个目标已无法建造。');
     }
+    // Free cards still consume an action. Confirm before offering optional objects.
+    if (!isAwaitingPayment() && window.InnTable) return InnTable.confirmFree(resolvePlayerAction);
+    resolvePlayerAction();
+}
+
+function resolvePlayerAction() {
     if (expansionOptions.objects && player.objects.length) return chooseActionObjects(commitPlayerAction);
     commitPlayerAction();
 }
@@ -1654,6 +1658,7 @@ function handleKillSelect(card) {
 function initiateBury() {
     resetPendingAction();
     if (player.corpses.length === 0) {
+        document.getElementById('player-action-box').classList.add('move-warning');
         document.getElementById('action-box-desc').textContent = '你没有待埋葬的尸体，请选择其他行动。';
         return;
     }
@@ -1806,11 +1811,12 @@ function paymentOutcome(card) {
     const type = pendingAction.type;
     if (card.aptitude === type) return '特长回手';
     if (optionalReturnAnnex() && !pendingAction.releaseHelpers?.has(card.id)) return '别馆回手';
-    if (player.objects.some(o => o.effect === uncleReturnObjectEffect(type))) return '可用道具';
+    if (!uncleHasReturnAllAnnex(player, type) && player.objects.some(o => o.effect === uncleReturnObjectEffect(type))) return '可用道具';
     return card.role === 'peasant' ? '回酒馆' : '离店';
 }
 
 function renderInteractivePaymentArea() {
+    if (window.InnHelpers) return InnHelpers.render();
     const area = document.getElementById('interactive-actions');
     area.classList.remove('hidden');
     let helperNames = pendingAction.selectedHelpers.map(cardName).join("、") || "尚未选择";
@@ -2832,7 +2838,7 @@ function aiStrategicAction(self) {
 
     const complete = () => {
         renderUI();
-        setTimeout(advanceTurn, 1100);
+        waitForAI(advanceTurn, 1100);
     };
     if (self.checks > checksBefore) studyFollowExchange(self, complete);
     else complete();
@@ -3552,45 +3558,14 @@ function updateHeaderStatus(phaseText, statusType) {
     
     document.getElementById('current-round').innerText = `第 ${roundNum} 轮`;
     document.getElementById('current-season').innerText = (seasonNum === 1) ? '第一季度' : '第二季度';
-    const hostBadge = document.getElementById('info-host');
-    if (hostBadge) hostBadge.innerText = `主理人: ${actorName(hostActor())}`;
+
 }
 
 function shortDiffName(d) {
     return ({ silly: '傻', scheming: '阴险', murderous: '嗜血', mastermind: '策略', ml: 'ML' })[d] || d;
 }
-function renderRailMarkers() {
-    const rail = document.querySelector('.rail-line');
-    if (!rail) return;
-    rail.querySelectorAll('.marker.extra-uncle').forEach(e => e.remove());
-    for (let i = 1; i < aiUncles.length; i++) {
-        const u = aiUncles[i];
-        const m = document.createElement('div');
-        m.className = 'marker ai-color extra-uncle';
-        m.title = u.name;
-        m.innerText = 'U' + (i + 1);
-        m.style.left = `${(u.cash / 40) * 90}%`;
-        rail.appendChild(m);
-    }
-}
-// 座位顺序条：从主理人开始的行动次序，当前行动者高亮——像在真桌边看牌位
 function renderSeatOrder() {
-    let bar = document.getElementById('seat-order');
-    if (!bar) return;
-    if (!turnOrder.length) { bar.innerHTML = ''; return; }
-    let inAction = currentPhase === 'action1' || currentPhase === 'action2';
-    let chips = [];
-    for (let i = 0; i < turnOrder.length; i++) {
-        let idx = (firstActorIdx + i) % turnOrder.length;
-        let a = turnOrder[idx];
-        let label = a === 'player' ? (spectatorMode ? '观察席AI' : '你') : aiUncles[a].name;
-        let cls = 'seat-chip' + (a === 'player' ? ' human' : '')
-            + (idx === firstActorIdx ? ' host' : '')
-            + (inAction && idx === activeActorIdx ? ' active' : '');
-        chips.push(`<span class="${cls}" data-seat="${a}">${idx === firstActorIdx ? '🏠' : ''}${label}</span>`);
-    }
-    bar.innerHTML = `<span style="color:#78909c">本轮座次:</span> ` + chips.join('<span class="seat-arrow">→</span>')
-        + (inAction ? ` <span style="color:#78909c;margin-left:8px">动作 ${actionNumber}/2</span>` : '');
+    window.InnTable?.seats();
 }
 
 // 对手牌桌区：像坐在桌边一样看到每个叔叔的手牌(背面)、别馆田园、未埋尸体
@@ -3614,7 +3589,7 @@ function renderExtraUncles() {
             let chipCls = 'uncle-annex-chip' + (canBuryHere || selectable ? ' clickable highlight' : '');
             let occ = a.card.isTrailer && a.occupant ? ` 🛏${cardName(a.occupant).slice(0, 4)}${guestTreatments(a.occupant)}` : '';
             let click = canBuryHere ? ` onclick="handleUncleAnnexSlotSelect(${u.idx}, ${ai2})"` : selectable ? ` onclick="selectTrailer(${u.idx}, ${ai2})"` : '';
-            return `<span class="${chipCls}"${click} title="${a.card.annexDesc || ''}">${a.card.annexName.split(' (')[0]} ⚰${effectiveBuried(a)}/${cap}${occ}</span>`;
+            return `<span class="${chipCls}" data-slot="${ai2}"${click} title="${a.card.annexDesc || ''}">${a.card.annexName.split(' (')[0]} ⚰${effectiveBuried(a)}/${cap}${occ}</span>`;
         }).join('');
         let corpseBacks = u.corpses.map(() => `<span class="mini-corpse">🩸</span>`).join('');
         // 回合聚光灯：轮到这位叔叔时牌桌发光 + 思考表情
@@ -3664,14 +3639,6 @@ function renderUI() {
         window.InnBook?.track(InnLedger.update(player, standings));
     }
     const choosingTargets = !isAwaitingPayment() && !pendingAction.roomChoices;
-    document.getElementById('player-cash').innerText = player.cash;
-    document.getElementById('player-checks').innerText = formatChecks(player.checks);
-    document.getElementById('ai-cash').innerText = ai.cash;
-    document.getElementById('ai-checks').innerText = formatChecks(ai.checks);
-    let aiLabel = document.querySelector('.ai-wealth-box .wealth-label');
-    if (aiLabel) aiLabel.innerText = `${ai.name}（${shortDiffName(ai.difficulty)}）:`;
-    let playerLabel = document.getElementById('player-wealth-label');
-    if (playerLabel) playerLabel.innerText = spectatorMode ? '观察席AI:' : '您的资金:';
     let annexTitle = document.getElementById('player-annex-title');
     if (annexTitle) annexTitle.innerText = spectatorMode ? '观察席AI别馆 & 墓穴' : '您的别馆 & 墓穴';
     let corpseTitle = document.getElementById('player-corpse-title');
@@ -3679,9 +3646,6 @@ function renderUI() {
     let handTitle = document.getElementById('player-hand-title');
     if (handTitle) handTitle.innerText = spectatorMode ? '观察席AI帮凶手牌' : '您的帮凶手牌';
 
-    document.getElementById('player-marker').style.left = `${(player.cash / 40) * 90}%`;
-    document.getElementById('ai-marker').style.left = `${(ai.cash / 40) * 90}%`;
-    renderRailMarkers();
     renderExtraUncles();
     renderSeatOrder();
 
@@ -3715,7 +3679,7 @@ function renderUI() {
         let keyLetter = isHumanRoom(room) ? 'P' : (isAIRoom(room) ? 'U' + (room.key + 1) : (room.key === 'neutral' ? 'N' : 'X'));
 
         const owner = isHumanRoom(room) ? actorName('player') : isAIRoom(room) ? actorName(room.key) : room.key === 'neutral' ? '公共客房' : '未开放';
-        let markerHtml = `<div class="room-key-icon ${keyClass}" title="${owner}">${keyLetter}</div>`;
+        let markerHtml = `<div class="room-key-icon ${keyClass}" data-owner="${keyLetter}" title="${owner}">${keyLetter}</div>`;
         if (roomHasService(room)) {
             let serviceClass = room.serviceOwner === 'player' ? 'service-player' : (typeof room.serviceOwner === 'number' ? 'service-ai' : '');
             const owner = room.serviceOwner ?? room.key;
@@ -3753,16 +3717,12 @@ function renderUI() {
                     </div>
                 </div>
             `;
-            // 将 onclick 挂载在内部的 card 元素上，防止布局遮挡
             let cardEl = doorDiv.querySelector('.card');
             cardEl.insertAdjacentHTML('afterbegin', cardArtHTML(card));
             attachCardTip(cardEl, card, 'room');
             if (pendingAction.targets.some(target => target.id === card.id)) cardEl.classList.add('selected');
-            if (doorDiv.onclick) {
-                cardEl.onclick = doorDiv.onclick;
-                doorDiv.onclick = null;
-                cardEl.classList.add('clickable');
-            }
+            // 房号、钥匙与卡面共享一个点击区域和键盘焦点。
+            if (doorDiv.onclick) window.InnTable?.bindTarget(doorDiv, card);
         } else {
             doorDiv.innerHTML = `
                 <div class="room-badge">${room.id} 号客房</div>
@@ -3823,6 +3783,7 @@ function renderUI() {
         `;
         cardDiv.insertAdjacentHTML('afterbegin', cardArtHTML(card));
         attachCardTip(cardDiv, card, 'hand');
+        if (cardDiv.onclick) window.InnTable?.bindTarget(cardDiv, card);
         handDiv.appendChild(cardDiv);
     });
     renderWageForecast();
@@ -3881,6 +3842,7 @@ function renderUI() {
         `;
         let aCard = slotContainer.querySelector('.card');
         if (aCard) { aCard.insertAdjacentHTML('afterbegin', cardArtHTML(card)); attachCardTip(aCard, card, 'annex'); }
+        if (slotContainer.onclick && slot.occupant) window.InnTable?.bindTarget(slotContainer, slot.occupant);
         annexesDiv.appendChild(slotContainer);
     });
     document.getElementById('player-annex-count').innerText = player.annexes.length;
@@ -3910,6 +3872,7 @@ function renderUI() {
         `;
         cardDiv.insertAdjacentHTML('afterbegin', cardArtHTML(card));
         attachCardTip(cardDiv, card, 'corpse');
+        if (cardDiv.onclick) window.InnTable?.bindTarget(cardDiv, card);
         corpsesDiv.appendChild(cardDiv);
     });
     document.getElementById('player-corpse-count').innerText = player.corpses.length;
@@ -3982,6 +3945,7 @@ function renderUI() {
         el.tabIndex = 0;
         el.setAttribute('role', 'button');
     });
+    window.InnTable?.render();
     refreshIcons();
 }
 
@@ -4123,11 +4087,18 @@ function showCardTip(card, ctx, anchorEl) {
         x = (window.innerWidth - tip.offsetWidth) / 2;
         y = r.top > tip.offsetHeight + 16 ? r.top - tip.offsetHeight - 8 : r.bottom + 8;
     }
-    y = Math.max(8, Math.min(y, window.innerHeight - tip.offsetHeight - 8));
+    const action = document.getElementById('player-action-box').getBoundingClientRect();
+    const dock = document.getElementById('table-dock').getBoundingClientRect();
+    const floor = dock.height ? dock.top : window.innerHeight;
+    if (r.right <= action.left && x + tip.offsetWidth > action.left) x = Math.max(8, r.left - tip.offsetWidth - 10);
+    const top = action.right > r.left && action.left < r.right ? Math.max(8, action.bottom + 4) : 8;
+    y = Math.max(8, Math.min(Math.max(y, top), floor - tip.offsetHeight - 8));
     tip.style.left = x + 'px';
     tip.style.top = y + 'px';
 }
+let cardTipDelay;
 function hideCardTip() {
+    clearTimeout(cardTipDelay);
     const tip = document.getElementById('card-tip');
     if (tip) tip.classList.add('hidden');
 }
@@ -4137,7 +4108,11 @@ function attachCardTip(el, card, ctx) {
     let touch = false;
     el.addEventListener('pointerdown', e => { touch = e.pointerType === 'touch'; });
     el.addEventListener('pointerenter', e => {
-        if (e.pointerType === 'mouse' && matchMedia('(any-hover: hover)').matches) showCardTip(card, ctx, el);
+        if (e.pointerType !== 'mouse' || !matchMedia('(any-hover: hover)').matches || isAwaitingPayment()) return;
+        hideCardTip();
+        cardTipDelay = setTimeout(() => {
+            if (el.isConnected && !document.querySelector('dialog[open]')) showCardTip(card, ctx, el);
+        }, 340);
     });
     el.addEventListener('pointerleave', hideCardTip);
     el.addEventListener('click', () => {

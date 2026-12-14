@@ -24,13 +24,15 @@
 
 ## 复验
 
-在项目根目录用 Node.js 运行五组测试。前四组包括 42 个规则场景和 6 局固定种子的完整扩展对局。完整对局覆盖 2 至 4 人、长短局，并检查旅客总数、唯一性、钥匙和现金范围。
+在项目根目录用 Node.js 运行六组测试。前四组包括 42 个规则场景和 6 局固定种子的完整扩展对局。完整对局覆盖 2 至 4 人、长短局，并检查旅客总数、唯一性、钥匙和现金范围。
 
 ```sh
-node --test tests/base.cjs tests/burial.cjs tests/settlement.cjs tests/expansion.cjs tests/ledger.cjs
+node --test tests/base.cjs tests/burial.cjs tests/settlement.cjs tests/expansion.cjs tests/ledger.cjs tests/helpers.cjs
 ```
 
 第五组核对本网页版新增的 12 种挑战条件、15 枚成就、存储异常、重复结算和观战隔离。挑战在标准胜负之外单独评定。「借地安眠」只统计玩家本人执行的埋葬，双胞胎计两具。原版破同分时仍按各自别馆下的数量判断。
+
+第六组检查帮工补齐和撤回，包括可选折扣、回手、建造目标不能参与支付以及确认前不改变手牌。
 
 安装了 Python Playwright 和对应浏览器时，可复跑桌面与手机交互测试。测试会在独立页面中设定牌序和场面，检查轮抽、迎客、跨玩家安葬、回手、粒子和关闭动效后的行为。挑战交互测试使用固定结算场面，验证重试、成就保存和自由局设置恢复。
 
@@ -39,6 +41,8 @@ python tests/interactive.py chromium
 python tests/interactive.py webkit
 python tests/challenges.py chromium
 python tests/challenges.py webkit
+python tests/table.py chromium
+python tests/table.py webkit
 ```
 
 测试覆盖了以上流程和常见边界，尚未穷举所有扩展同时触发的组合。

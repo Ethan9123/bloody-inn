@@ -40,6 +40,8 @@ A built-in **interactive tutorial** (on the setup screen) walks new players thro
 - **2–4 players**: you + **1/2/3 AI uncles**, your seat **randomized**, and each AI's difficulty picked **independently**.
 - **5 AI difficulties** (Silly / Scheming / Murderous / **Mastermind (human-like)** / **ML-tuned**) — each uses one phase-aware strategy engine that robs high-value guests for cash, denies your rooms, expands early, and banks winnings late, narrating its reasoning.
 - **中文 / English** toggle for card names, tooltips, challenges and awards. The rest of the interface is in Chinese.
+- Select a seat to compare cash, cheques and annexes. On phones, the bottom bar jumps between rooms, hand, annexes, rivals and the log.
+- Selecting an action shows its current helper costs. Auto-fill keeps your manual choices and can be undone. Confirm even when the minimum cost is zero. The speed button changes AI delays only.
 - Hover over a card or tap it before choosing an action to inspect costs and effects. Press Esc to cancel a pending selection.
 - Watch AI players compete or take a seat. Returning to setup ends the match and keeps your settings in this tab when session storage is available.
 - Full animation & sound layer (synthesized via Web Audio — **no external audio files**), transition banners, reduced-motion support.
@@ -80,6 +82,8 @@ python -m http.server 4173    # → http://localhost:4173
 - **2~4 人对局**：你 + **1/2/3 个 AI 叔叔**，你的**座位随机**，每个 AI 的难度可**单独选择**。
 - **5 档 AI 难度**（傻 / 阴险 / 嗜血 / **策略（真人级）** / **学习（ML调优）**）—— 同一套「分阶段」策略引擎：抢劫肥羊换现金、专断你房间财路、早期扩张地盘、后期洗钱落袋，并全程"思考"旁白。
 - **中文 / English** 一键切换（卡名、悬浮提示、挑战和成就）。
+- 点座位对比全桌的资产与别馆。手机底栏可以直达客房、手牌、别馆、对手和日志。客房可切换精简牌面。用 AI 倍速按钮缩短电脑迎客和行动的等待时间。
+- 选择行动后看每张牌的实际费用。支付时可以一键选齐到最低费用，再单独撤回自动补的帮工。即使不需要帮工，仍需确认消耗一次行动。
 - 鼠标悬停或在选择行动前轻点卡牌，查看费用、效果和减免明细。按 Esc 可取消尚未确认的选择。
 - 开局可选择亲自对战或 AI 观战。返回对局设置会结束当前对局。浏览器允许会话存储时，同一标签页会保留上一局的选项。
 - 右上角的星光按钮可以单独切换出牌动效，默认跟随系统的减少动态效果设置。支付时，手牌会预告回手、离店或回酒馆。

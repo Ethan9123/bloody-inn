@@ -258,135 +258,6 @@ body {
     min-width: 320px;
 }
 
-/* 4. 财富与支票轨道 */
-.track-container {
-    padding: 16px;
-}
-
-.track-header h3 {
-    font-family: var(--font-heading);
-    font-size: 14px;
-    letter-spacing: 0;
-    margin-bottom: 12px;
-    color: #90a4ae;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.track-row {
-    display: flex;
-    justify-content: space-between;
-    gap: 20px;
-    margin-bottom: 16px;
-}
-
-.player-wealth-box {
-    flex: 1;
-    background: rgba(0, 0, 0, 0.25);
-    border: 1px solid rgba(255, 255, 255, 0.04);
-    border-radius: 6px;
-    padding: 10px 14px;
-}
-
-.wealth-label {
-    font-size: 12px;
-    color: #78909c;
-    display: block;
-    margin-bottom: 4px;
-}
-
-.wealth-display {
-    display: flex;
-    align-items: baseline;
-    gap: 6px;
-}
-
-.cash-value {
-    font-family: var(--font-heading);
-    font-size: 28px;
-    font-weight: 700;
-    color: #fff;
-}
-
-.currency {
-    font-size: 14px;
-    color: #d32f2f;
-    font-weight: 700;
-}
-
-.checks-display {
-    margin-left: auto;
-    display: flex;
-    align-items: center;
-}
-
-.check-tile {
-    background: linear-gradient(135deg, #b8860b, #daa520);
-    color: #000;
-    font-weight: 700;
-    font-size: 11px;
-    padding: 2px 8px;
-    border-radius: 4px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
-    border: 1px solid rgba(255,255,255,0.2);
-}
-
-.ai-wealth-box .check-tile {
-    background: linear-gradient(135deg, #5c6bc0, #3f51b5);
-    color: #fff;
-}
-
-.wealth-rail {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    background: rgba(0,0,0,0.4);
-    padding: 8px 12px;
-    border-radius: 20px;
-}
-
-.rail-line {
-    flex: 1;
-    height: 4px;
-    background: rgba(255,255,255,0.1);
-    position: relative;
-    border-radius: 2px;
-}
-
-.rail-label {
-    font-size: 11px;
-    color: #546e7a;
-    font-weight: 700;
-}
-
-.marker {
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    position: absolute;
-    top: -8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 10px;
-    font-weight: 700;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.5);
-    transition: left 0.5s cubic-bezier(0.19, 1, 0.22, 1);
-}
-
-.player-color {
-    background: #d32f2f;
-    color: #fff;
-    border: 1.5px solid #fff;
-}
-
-.ai-color {
-    background: #1c529e;
-    color: #fff;
-    border: 1.5px solid #fff;
-}
-
 /* 5. 旅馆客房版图 */
 .inn-board-container {
     padding: 16px;
@@ -1247,30 +1118,6 @@ body {
     padding: 6px 10px;
     font-size: 11.5px;
 }
-.seat-chip {
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.10);
-    border-radius: 12px;
-    padding: 2px 9px;
-    color: #b0bec5;
-    transition: all .25s;
-}
-.seat-chip.host { border-color: #ef9a9a; }
-.seat-chip.active {
-    background: rgba(255, 202, 40, 0.18);
-    border-color: #ffca28;
-    color: #ffe082;
-    transform: scale(1.06);
-}
-.seat-chip.human { font-weight: 700; }
-.seat-arrow { color: #546e7a; }
-
-/* 财富轨：其他叔叔标记 */
-.marker.extra-uncle {
-    background: #ff8a80;
-    font-size: 9px;
-}
-
 /* 公共牌库状态 */
 .deck-status-box {
     display: flex;
@@ -1604,7 +1451,6 @@ body {
         gap: 12px;
     }
 
-    .track-row,
     .player-assets-grid {
         grid-template-columns: 1fr;
         flex-direction: column;

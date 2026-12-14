@@ -1,0 +1,56 @@
+/* The recommendation and manual controls share one row, even in portrait. */
+#game-screen .helper-count {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    column-gap: 8px;
+    color: #b6cbd4;
+    font-size: 12px;
+    line-height: 1.6;
+}
+#game-screen .helper-count strong {
+    font-size: 14px;
+    color: #f4d39b;
+    font-variant-numeric: tabular-nums;
+}
+.helper-details {
+    max-height: min(18dvh, 180px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+#helper-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+#helper-preview:not(:empty) { padding: 5px 2px; }
+#helper-preview button {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    background: #0b1820;
+    border: 1px solid #7a694c;
+    border-radius: 4px;
+    min-height: 32px;
+    padding: 3px 7px;
+    color: #f5e6cc;
+    font: 13px var(--font-body);
+    cursor: pointer;
+}
+#helper-preview button:focus-visible { outline-offset: 0; }
+#helper-preview button:hover { border-color: #f0c583; background: #223844; }
+#helper-preview b { font-size: 12px; color: #ffc877; }
+#helper-preview [data-destination="回手"] b { color: #92dbb5; }
+#helper-preview [data-destination="离店"] b { color: #ffa394; }
+#helper-preview span { color: #afc1ca; font-size: 16px; }
+#helper-preview small { width: 100%; font-size: 12px; color: #bdced9; }
+.helper-details .chapel-option { font-size: 13px; }
+.helper-controls { display: flex; gap: 6px; margin-top: 7px; }
+#game-screen .helper-controls .btn { padding-inline: 3px; font-size: 14px; }
+#game-screen #btn-fill-helpers {
+    background: #432f1c;
+    color: #ffe0a3;
+    border: 1px solid #bc9154;
+}
+#game-screen #btn-fill-helpers:hover { background: #644224; }
