@@ -1,0 +1,598 @@
+/* 牌桌：桌面两侧可独立翻阅，窄屏把当前操作放到客房前面。 */
+#game-screen {
+    --ink: #0b141c;
+    --paper: #f4ead8;
+    --muted: #a5bac5;
+    --brass: #dabb86;
+    --rule: rgb(198 162 107 / 24%);
+    --gap: clamp(8px, .84vw, 14px);
+    --frame: max(var(--gap), (100% - 1640px) / 2);
+    --color-artisan: #cc5852;
+    --color-merchant: #508cc1;
+    --color-religious: #a27bc6;
+    --color-noble: #459875;
+    --color-police: #8e9db2;
+    --color-peasant: #e2ab49;
+    --font-heading: Georgia, "Songti SC", "Microsoft YaHei", serif;
+    --art-height: clamp(74px, 9vh, 84px);
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    background: radial-gradient(ellipse at 28% 35%, #1c3543, transparent 68%), var(--ink);
+    color: var(--paper);
+    font-variant-numeric: tabular-nums;
+    scrollbar-color: #536571 transparent;
+}
+
+#game-screen .glass {
+    background: #111f29;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    box-shadow: 0 3px 8px #0002;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+#game-screen :is(h3, h4) {
+    color: var(--brass);
+    margin: 0 0 9px;
+    font-size: 15px;
+    line-height: 1.4;
+    letter-spacing: .035em;
+}
+#game-screen :is(h3, h4, .btn, .deck-stat) svg {
+    width: 18px;
+    height: 18px;
+    flex: none;
+    vertical-align: -.22em;
+    color: var(--brass);
+}
+#game-screen :focus-visible { outline: 2px solid #ffeab6; outline-offset: 2px; }
+#game-screen .btn { text-transform: none; justify-content: center; }
+#game-screen .btn:disabled { opacity: .46; cursor: not-allowed; }
+#game-screen .btn-primary { background: #923538; box-shadow: none; }
+#game-screen .btn-primary:hover:not(:disabled) { background: #af4144; }
+#game-screen .game-header,
+#game-screen .seat-order-bar {
+    flex: none;
+    height: auto;
+    min-height: 0;
+    flex-wrap: wrap;
+    gap: 7px;
+    padding: 9px var(--frame);
+    background: #0a131c;
+    border-width: 0 0 1px;
+    border-radius: 0;
+}
+#game-screen :is(.header-right, .header-left) {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+#game-screen .logo {
+    font-family: Cinzel, Georgia, serif;
+    color: var(--brass);
+    letter-spacing: .085em;
+    margin-right: 8px;
+    white-space: nowrap;
+}
+#game-screen .game-info-badge,
+#game-screen .status-indicator {
+    background: none;
+    border: 0;
+    padding: 0;
+    color: var(--muted);
+    font-size: 12px;
+    gap: 7px;
+}
+#game-screen .game-info-badge { border-left: 1px solid var(--rule); padding-left: 8px; border-radius: 0; }
+#game-screen .phase-label { color: var(--paper); font-weight: bold; font-size: 15px; text-shadow: none; }
+#game-screen :is(.season-counter, .round-counter) { color: var(--brass); border-radius: 3px; }
+#game-screen .header-right :is(.btn, .lang-btn) {
+    min-width: 34px;
+    min-height: 34px;
+    padding: 6px 8px;
+    background: transparent;
+    color: var(--paper);
+}
+#game-screen .header-right :is(.lang-toggle, .btn) { border-color: var(--rule); }
+#game-screen .header-right :is(button:hover, .lang-btn.active) { background: #503437; }
+#game-screen .seat-order-bar {
+    padding-block: 6px;
+    background: #0e1b25;
+    color: var(--muted);
+    font-size: 12px;
+}
+#game-screen .seat-chip { border-radius: 3px; padding: 1px 8px; }
+#game-screen .seat-chip.host { border-color: #bd8b60; }
+#game-screen .seat-chip.active {
+    background: var(--brass);
+    color: var(--ink);
+    border-color: var(--brass);
+    transform: none;
+}
+
+#game-screen .main-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(305px, 29vw, 405px);
+    grid-template-rows: minmax(0, 1fr);
+    min-height: 0;
+    height: auto;
+    gap: var(--gap);
+    padding: 0 var(--frame);
+    overflow: hidden;
+}
+#game-screen :is(.left-panel, .right-panel) {
+    min-width: 0;
+    overflow-y: auto;
+    padding: var(--gap) 3px;
+    gap: var(--gap);
+    scrollbar-width: thin;
+}
+#game-screen :is(.left-panel, .right-panel) > * {
+    flex: none;
+    min-width: 0;
+    padding: var(--gap);
+}
+
+/* 账本与现金轨，筹码分列以免同额时互相遮挡。 */
+#game-screen .track-container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(200px, 1.6fr) minmax(0, 1fr);
+    gap: var(--gap);
+    padding-block: 5px;
+    align-items: center;
+}
+#game-screen .track-header { display: none; }
+#game-screen .track-row { display: contents; }
+#game-screen .player-wealth-box { padding: 0; background: none; border: 0; }
+#game-screen .ai-wealth-box { grid-column: 3; }
+#game-screen .wealth-label { color: var(--muted); margin: 0; line-height: 1.3; }
+#game-screen .wealth-display { flex-wrap: wrap; gap: 0 3px; }
+#game-screen .cash-value { font-size: 22px; line-height: 1.2; }
+#game-screen .currency { color: var(--brass); }
+#game-screen .checks-display { font-size: 12px; color: var(--paper); }
+#game-screen .wealth-rail {
+    grid-column: 2;
+    grid-row: 1;
+    gap: 14px;
+    padding: 0 7px;
+    min-height: 42px;
+    background: transparent;
+}
+#game-screen .rail-label { color: var(--muted); }
+#game-screen .rail-line { background: #506070; height: 2px; }
+#game-screen .marker {
+    border: 1px solid #ffffff80;
+    width: 18px;
+    height: 18px;
+    top: calc(var(--first, -18px) + var(--lane, 0) * 18px);
+}
+#game-screen .wealth-rail:has(.extra-uncle) { min-height: 54px; --first: -27px; }
+#game-screen .wealth-rail:has(.extra-uncle + .extra-uncle) { min-height: 72px; --first: -36px; }
+#game-screen .ai-color { --lane: 1; }
+#game-screen .marker.extra-uncle { --lane: 2; background: #754d89; }
+#game-screen .marker.extra-uncle + .extra-uncle { --lane: 3; background: #985428; }
+
+/* 客房和卡牌。卡面美术仅铺在标题以上的区域，缺图时显示职业徽记。 */
+#game-screen .inn-board-container { background: #10212a; overflow: visible; }
+#game-screen .inn-rooms {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--gap);
+    grid-auto-rows: 1fr;
+}
+#game-screen .room-door {
+    min-height: 180px;
+    padding: 27px 5px 5px;
+    border: 1px solid var(--rule);
+    border-radius: 5px;
+    background: #09161f;
+}
+#game-screen .room-door.closed-room { opacity: .78; border-style: dashed; background: #0c1a22; }
+#game-screen .room-badge { color: var(--muted); top: 5px; left: 9px; }
+#game-screen .room-markers { top: 4px; }
+#game-screen :is(.room-key-icon, .room-service-icon) {
+    width: auto;
+    min-width: 20px;
+    height: 18px;
+    padding: 0 4px;
+    font-size: 10px;
+    border-radius: 3px;
+    box-shadow: none;
+}
+#game-screen .key-player, #game-screen .player-color { background: #a33e40; }
+#game-screen .key-ai, #game-screen .ai-color { background: #376a96; }
+#game-screen .key-neutral { background: #475963; }
+#game-screen .empty-room-inner { opacity: 1; color: var(--muted); }
+#game-screen .empty-room-inner svg { width: 26px; height: 26px; }
+#game-screen .room-door.highlight .empty-room-inner { color: #f3d4a0; }
+#game-screen :is(.card, .annex-slot-container) { width: min(164px, 100%); min-width: 0; }
+#game-screen .card {
+    height: auto;
+    min-height: 155px;
+    background: #0b1822;
+    padding: 0;
+    border-width: 1px;
+    border-radius: 4px;
+    box-shadow: 0 2px 6px #0003;
+    cursor: help;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+#game-screen :is(.room-door, .annex-slot-container) > .card { width: 100%; flex: 1; }
+#game-screen .card-art {
+    height: var(--art-height);
+    width: min(100%, 176px);
+    margin-inline: auto;
+    object-position: 50% 21%;
+    mask-image: linear-gradient(90deg, transparent 16%, black 32% 68%, transparent 84%);
+}
+/* 不同批次的本地卡图人物位置不同。只调整取景，文字和费用位置始终一致。 */
+#game-screen :is(.peasant-yellow, .artisan-red) .card-art,
+#game-screen .card-art:is([src$="/Peacekeeper.png"], [src$="/Archbishop.png"], [src$="/Sericulturist.png"], [src$="/Baron.png"]) {
+    object-position: 50% 16%;
+}
+#game-screen .carnie-orange .card-art { object-position: 50% 27%; }
+#game-screen .card-art:is([src$="/Bear_Tamer.png"], [src$="/Strongman.png"]) { object-position: 50% 33%; }
+#game-screen .card-art[src$="/Dwarf.png"] { object-position: 50% 42%; }
+#game-screen .card-art[src$="/Fire_Eater.png"] {
+    object-position: 50% 31%;
+    transform: translateX(-19%);
+    mask-image: linear-gradient(90deg, transparent 21%, black 36% 83%, transparent 96%);
+}
+#game-screen .card-art:is([src$="/Baron.png"], [src$="/Gardener.png"], [src$="/Twins.png"]) {
+    transform: translateX(10%);
+}
+#game-screen .card-art:is([src$="/Surgeon.png"], [src$="/Juggler.png"], [src$="/Companion.png"]) {
+    object-position: 50% 12%;
+    transform: translateX(15%);
+}
+#game-screen .hand-cards .peasant-yellow .card-role-label { display: none; }
+#game-screen .card:has(.card-art)::after {
+    background: linear-gradient(to bottom, #0b1822 0%, transparent 22% 57%, #0b1822);
+    height: var(--art-height);
+}
+#game-screen .card-emblem {
+    inset: 7px 0 auto;
+    margin: auto;
+    width: 55px;
+    height: 55px;
+    transform: none;
+    opacity: .55;
+}
+#game-screen .card:not(:has(.card-art)) .card-emblem {
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    padding: 7px;
+    opacity: .86;
+    background: radial-gradient(#38506966, transparent);
+}
+#game-screen .card:has(.card-art) .card-emblem { display: none; }
+#game-screen .card-header { padding: 3px; border: none; align-items: flex-start; min-height: 67px; }
+#game-screen .card-rank,
+#game-screen .card-icon-aptitude:not(:empty) {
+    display: inline-grid;
+    place-items: center;
+    border-radius: 3px;
+    background: #09121cdd;
+    height: 18px;
+    padding-inline: 4px;
+    width: auto;
+    opacity: 1;
+}
+#game-screen .card-rank { font-size: 12px; color: #ffde92; }
+#game-screen :is(.carnie-orange, .notable-gold) .card-rank { font-size: 11px; }
+#game-screen .card-body {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: baseline;
+    text-align: left;
+    flex-wrap: wrap;
+    gap: 2px 5px;
+    padding: 0 7px 5px;
+    flex: none;
+}
+#game-screen .card-name { font-size: 15px; margin: 0; }
+#game-screen .card-role-label { font-size: 11px; color: #b8c8d0; text-transform: capitalize; }
+#game-screen:has(.lang-btn[data-lang="en"].active) .card-name { font: 600 14px var(--font-body); }
+#game-screen .card-loot {
+    width: auto;
+    height: auto;
+    margin: 0 0 0 auto;
+    background: none;
+    border: none;
+    color: #ffd077;
+    font-size: 15px;
+}
+#game-screen .card-footer {
+    display: block;
+    flex-grow: 1;
+    min-height: 48px;
+    padding: 6px 7px;
+    font-size: 12px;
+    text-align: left;
+    background: #ffffff06;
+    border-top: 1px solid #ffffff16;
+}
+#game-screen .annex-title {
+    color: var(--brass);
+    margin-right: 5px;
+    font-size: 12px;
+    text-transform: none;
+}
+#game-screen .annex-ability { line-height: 1.4; color: #c3d1da; }
+#game-screen .card.dead .card-art { filter: grayscale(.85); }
+#game-screen .card.dead .card-body { padding-bottom: 16px; margin-block: auto; }
+#game-screen .card.dead .card-body::after { display: none; }
+#game-screen .card:hover { transform: translateY(-2px); }
+#game-screen .card:is(.clickable, .highlight), #game-screen .clickable > .card { cursor: pointer; }
+#game-screen .room-door.occupied { cursor: default; }
+#game-screen .card.payment-blocked { cursor: not-allowed; }
+#game-screen :is(.card, .room-door, .annex-slot-container).highlight {
+    box-shadow: 0 0 0 2px #e2b768, inset 0 0 18px #d6aa5218;
+}
+#game-screen .card.selected { outline: 2px solid #ed8174; outline-offset: -2px; }
+#game-screen .clickable:hover { background-color: #233642; }
+/* 已锁定目标时，只有手牌可用于支付。 */
+#game-screen:has(#btn-confirm-action) :is(.room-door, .annex-slot-container, .dead).highlight {
+    border-color: var(--rule) !important;
+    box-shadow: none;
+    transform: none;
+}
+#game-screen:has(#btn-confirm-action) :is(.room-door, .assets-list) .card { cursor: help; }
+#game-screen:has(#btn-confirm-action) #peasant-bribe-list { display: none !important; }
+
+/* 将常用手牌与已有别馆并排，战况复杂时自动换行。 */
+#game-screen .player-dashboard {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2fr);
+    gap: var(--gap);
+    padding: 0;
+}
+#game-screen .player-assets-grid { display: contents; }
+#game-screen .player-dashboard > .glass, #game-screen .assets-column { padding: var(--gap); }
+#game-screen .hand-header { gap: 4px; flex-wrap: wrap; margin-bottom: 9px; }
+#game-screen .hand-header h4 { margin: 0; }
+#game-screen .hand-counter { border-radius: 3px; }
+#game-screen .assets-column h4 { padding: 0; border: 0; }
+#game-screen :is(.assets-list, .hand-cards) { min-height: 0; gap: 8px; }
+#game-screen .hand-cards .card { flex: 1 1 136px; max-width: 198px; }
+#game-screen .assets-list:empty::before { content: "暂无"; color: var(--muted); font-size: 12px; }
+#game-screen .annex-slot-container { margin: 0; border-radius: 5px; }
+#game-screen .annex-slot-container .card-body span[style] { font-size: 12px !important; }
+#game-screen .buried-corpse-stack { position: static; margin-top: 4px; }
+#game-screen .mini-corpse-badge { color: #edaaa2; gap: 6px; overflow-wrap: anywhere; }
+#game-screen .mini-corpse-badge strong { white-space: nowrap; }
+#game-screen .player-objects-section { grid-column: 1 / -1; }
+#game-screen .object-card { background: var(--ink); border-color: var(--rule); }
+
+/* 优先显示可执行的操作，选择对象与付款时保持确认、取消按钮可见。 */
+#game-screen .action-panel-box {
+    order: -3;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: #162934;
+    border-color: #67543c;
+    box-shadow: 0 5px 15px #02070a55;
+    overflow-y: auto;
+    max-height: 48dvh;
+}
+#game-screen .action-panel-box.active { border-color: #cc9e61; }
+#game-screen .right-panel { scroll-padding-top: 220px; }
+#game-screen .action-panel-box h3 { font-size: 17px; color: var(--paper); margin-bottom: 3px; }
+#game-screen .action-desc { margin: 0; color: #c7d6df; }
+#game-screen .action-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+    margin-top: 10px;
+}
+#game-screen .action-panel-box:has(.interactive-action-area:not(.hidden)) .action-buttons,
+#game-screen .action-buttons:not(:has(button:enabled)),
+#game-screen .action-panel-box:has(.welcome-faceup) .action-desc { display: none; }
+#game-screen .btn-action {
+    min-height: 44px;
+    gap: 5px;
+    padding: 8px 4px;
+    background: #0e1d27;
+    border-color: #ffffff2b;
+    color: var(--paper);
+}
+#game-screen .btn-action span { color: var(--muted); font-size: 11px; }
+#game-screen .btn-action:last-child { grid-column: 1 / -1; }
+#game-screen .btn-action:nth-child(3) svg { color: #e17b71; }
+#game-screen .btn-action:hover:not(:disabled) {
+    background: #7c3034;
+    border-color: #d4846d;
+    box-shadow: none;
+    transform: none;
+}
+#game-screen .interactive-action-area {
+    border: 0;
+    padding: 0;
+    background: none;
+    margin-top: 8px;
+}
+#game-screen .interactive-action-area .btn { flex: 1; min-height: 40px; padding: 8px; }
+#game-screen .interactive-action-area > .btn { width: 100%; }
+#game-screen .interactive-action-area strong[style] { color: #f0bc86 !important; }
+#game-screen .welcome-faceup { margin: 0 0 8px; }
+#game-screen .wf-traveler {
+    background: var(--ink);
+    width: 100%;
+    border-radius: 4px;
+    text-align: left;
+    place-content: center start;
+    box-shadow: none;
+    padding: 9px;
+    min-height: 70px;
+}
+#game-screen .wf-traveler .card-emblem { inset: 0 8px 0 auto; opacity: .3; }
+#game-screen .wf-traveler .mini-label { display: none; }
+#game-screen .hint-line { color: #cad9e1; font-size: 13px; }
+#game-screen .next-peek { color: var(--muted); font-size: 12px; }
+#game-screen .next-peek strong { color: var(--brass); }
+
+/* 牌堆和小酒馆是可交互的公共区域。 */
+#game-screen .deck-status-box {
+    order: -2;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 4px;
+    align-items: start;
+}
+#game-screen .deck-stat {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    text-align: center;
+    gap: 5px;
+}
+#game-screen .deck-stat > div { flex: 0 0 100%; }
+#game-screen .stat-num { display: block; font-size: 17px; }
+#game-screen .deck-back {
+    display: block;
+    width: auto;
+    height: auto;
+    background: none;
+    border: none;
+    color: var(--brass);
+    margin: 0;
+    font-size: 11px;
+}
+#game-screen #peasant-bribe-list:empty { display: none !important; }
+#game-screen #peasant-bribe-list .btn {
+    margin: auto;
+    border: 1px solid var(--brass);
+    color: #ffdc96;
+    min-height: 40px;
+}
+#game-screen .opponents-box:has(.clickable) { order: -1; }
+#game-screen .uncle-annex-chip.clickable { font-size: 13px; padding: 9px; }
+#game-screen .uncle-annex-chip { white-space: normal; }
+#game-screen :is(.stat-label, .stat-name, .zone-empty, .uncle-zone label, .cast-time) {
+    color: var(--muted);
+    font-size: 12px;
+}
+#game-screen .commentary-box.muted { opacity: 1; }
+#game-screen .commentary-box.muted h3 { margin-bottom: 0; color: var(--muted); }
+#game-screen .commentary-box.muted :is(.commentary-current, .commentary-feed) { display: none; }
+#game-screen .cast-switch {
+    display: grid;
+    place-items: center;
+    min-height: 40px;
+    min-width: 44px;
+    margin: -7px 0 -7px auto;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+#game-screen .commentary-current { background: #0d1a23; border-color: var(--rule); padding: 10px; }
+#game-screen .cast-kicker { color: var(--brass); font-size: 13px; }
+#game-screen .cast-item p { color: #b7c7d1; font-size: 12px; }
+#game-screen .commentary-feed { max-height: 155px; }
+#game-screen .commentary-feed:empty { display: none; }
+#game-screen .log-panel-box { height: 225px; }
+#game-screen .log-content { font: 12px/1.6 var(--font-body); }
+#game-screen .log-warn, #game-screen .ai-card-name { color: #f09287; }
+#game-screen .log-system { color: var(--muted); }
+
+@media (max-width: 1340px) {
+    #game-screen.spectating #info-host { display: none; }
+}
+@media (max-width: 1200px) {
+    #game-screen #info-difficulty { display: none; }
+    #game-screen .btn-action span { display: none; }
+    #game-screen .card-role-label { font-size: 10px; }
+    #game-screen .card-body { gap: 3px; }
+}
+@media (min-width: 951px) and (max-width: 1050px) {
+    #game-screen #info-host { display: none; }
+}
+@media (max-width: 950px) {
+    #game-screen { height: auto; min-height: 100dvh; }
+    #game-screen .main-layout {
+        display: flex;
+        flex-direction: column;
+        overflow: visible;
+        padding-block: var(--gap);
+    }
+    #game-screen :is(.left-panel, .right-panel) { display: contents; }
+    #game-screen .header-center { order: 1; flex-basis: 100%; }
+    #game-screen .track-container { order: -4; }
+    #game-screen .action-panel-box {
+        max-height: 40dvh;
+        overflow-y: auto;
+        scroll-padding: 6px;
+    }
+    #game-screen .action-panel-box h3 { font-size: 15px; }
+    #game-screen .action-buttons {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 5px;
+        margin-top: 5px;
+    }
+    #game-screen .btn-action:last-child { grid-column: auto; }
+    #game-screen .btn-action { font-size: 13px; }
+    #game-screen .action-panel-box:has(.welcome-faceup) h3 { display: none; }
+    #game-screen .interactive-action-area:has(.welcome-faceup) { margin-top: 0; }
+    #game-screen .wf-traveler {
+        min-height: 0;
+        padding: 6px 8px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px 8px;
+    }
+    #game-screen .wf-traveler strong { font-size: 14px; }
+    #game-screen .deck-status-box:not(:has(#peasant-bribe-list button)),
+    #game-screen:has(#btn-confirm-action) .deck-status-box { order: 0; }
+    #game-screen .opponents-box:has(.clickable) { order: 0; }
+    #game-screen .right-panel > :is(.commentary-box, .ai-status-box) { order: 1; }
+    #game-screen .right-panel > :is(.opponents-box:not(:has(.clickable)), .log-panel-box) { order: 2; }
+    #game-screen.spectating .right-panel .commentary-box { order: -1; max-height: 33dvh; overflow-y: auto; }
+    #game-screen.spectating .commentary-feed { max-height: none; }
+    #game-screen .deck-stat { align-items: center; }
+    #game-screen .deck-stat > div { flex-basis: auto; }
+    #game-screen .stat-num { display: inline; }
+    #game-screen .deck-back { margin-top: 2px; }
+    #game-screen :is(.player-hand-section, .player-assets-grid, .inn-board-container, .card, .room-door, .object-card) {
+        scroll-margin-top: min(180px, 40dvh);
+    }
+}
+@media (max-width: 710px) {
+    #game-screen .game-info-badge { display: none; }
+    #game-screen .wealth-rail { display: none; }
+    #game-screen .track-container { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #game-screen .ai-wealth-box { grid-column: auto; }
+    #game-screen .inn-rooms { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; }
+    #game-screen .room-door:not(.occupied) { min-height: 104px; }
+    #game-screen .btn-action { flex-direction: column; padding: 7px 0; font-size: 12px; gap: 3px; }
+    #game-screen .player-dashboard { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    #game-screen .player-hand-section { grid-column: 1 / -1; order: -1; }
+    #game-screen .hand-cards .card { flex: 0 1 calc((100% - 8px) / 2); max-width: 190px; }
+    #game-screen .player-objects-section .object-cards { grid-template-columns: 1fr 1fr; }
+    #game-screen .rules-button span { display: none; }
+    #game-screen .logo { font-size: 15px; letter-spacing: .035em; margin-right: 0; }
+    #game-screen .header-right { gap: 4px; }
+    #game-screen .game-header { padding-block: 6px; gap: 5px; }
+    #game-screen .seat-order-bar { justify-content: center; gap: 4px; }
+    #game-screen .seat-order-bar > span[style] { display: none; }
+    #game-screen .seat-chip { padding-inline: 4px; }
+    #game-screen .assets-column h4 { font-size: 13px; }
+}
+@media (max-width: 370px) {
+    #game-screen .logo { font-size: 11px; letter-spacing: 0; }
+    #game-screen .seat-order-bar { font-size: 11px; gap: 3px; }
+    #game-screen .btn-action { font-size: 11px; }
+    #game-screen .card-role-label { display: none; }
+    #game-screen .card-name { font-size: 14px; }
+}
+@media (max-height: 480px) {
+    #game-screen .action-panel-box { position: static; max-height: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    #game-screen *, #game-screen *::after { transition: none; animation: none; }
+}

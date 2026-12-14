@@ -3,10 +3,10 @@
 // ==========================================
 const BASE_TRAVELERS = [
     // --- 红色：手工业者 (Artisans) - 建造特长 (共14张) ---
-    { name: "农民 (Cultivator)", role: "artisan", color: "artisan-red", rank: 0, loot: 8, annexName: "菜园 (Vegetable Garden)", annexDesc: "建造时，你面前每有一个红色别馆(包含本别馆)便获得 1F。", aptitude: "build" },
-    { name: "农民 (Cultivator)", role: "artisan", color: "artisan-red", rank: 0, loot: 8, annexName: "菜园 (Vegetable Garden)", annexDesc: "建造时，你面前每有一个红色别馆(包含本别馆)便获得 1F。", aptitude: "build" },
-    { name: "农民 (Cultivator)", role: "artisan", color: "artisan-red", rank: 0, loot: 8, annexName: "菜园 (Vegetable Garden)", annexDesc: "建造时，你面前每有一个红色别馆(包含本别馆)便获得 1F。", aptitude: "build" },
-    { name: "农民 (Cultivator)", role: "artisan", color: "artisan-red", rank: 0, loot: 8, annexName: "菜园 (Vegetable Garden)", annexDesc: "建造时，你面前每有一个红色别馆(包含本别馆)便获得 1F。", aptitude: "build" },
+    { name: "菜农 (Cultivator)", role: "artisan", color: "artisan-red", rank: 0, loot: 8, annexName: "菜园 (Vegetable Garden)", annexDesc: "建造时，你面前每有一个红色别馆(包含本别馆)便获得 1F。", aptitude: "build" },
+    { name: "菜农 (Cultivator)", role: "artisan", color: "artisan-red", rank: 0, loot: 8, annexName: "菜园 (Vegetable Garden)", annexDesc: "建造时，你面前每有一个红色别馆(包含本别馆)便获得 1F。", aptitude: "build" },
+    { name: "菜农 (Cultivator)", role: "artisan", color: "artisan-red", rank: 0, loot: 8, annexName: "菜园 (Vegetable Garden)", annexDesc: "建造时，你面前每有一个红色别馆(包含本别馆)便获得 1F。", aptitude: "build" },
+    { name: "菜农 (Cultivator)", role: "artisan", color: "artisan-red", rank: 0, loot: 8, annexName: "菜园 (Vegetable Garden)", annexDesc: "建造时，你面前每有一个红色别馆(包含本别馆)便获得 1F。", aptitude: "build" },
     
     { name: "修车工 (Mechanic)", role: "artisan", color: "artisan-red", rank: 1, loot: 12, annexName: "车间 (Workshop)", annexDesc: "被动：此后执行“建造别馆”行动时，少支付一张帮工牌。", aptitude: "build" },
     { name: "修车工 (Mechanic)", role: "artisan", color: "artisan-red", rank: 1, loot: 12, annexName: "车间 (Workshop)", annexDesc: "被动：此后执行“建造别馆”行动时，少支付一张帮工牌。", aptitude: "build" },
@@ -108,20 +108,20 @@ BASE_TRAVELERS.forEach(c => { if (BASE_RANK_LOOT[c.rank] !== undefined) c.loot =
 // ==========================================
 const CARNIE_TRAVELERS = [
     // 数字(等级/建埋等级/油水)经嘉年华扩展中文PNP卡面逐张核对
-    { name: "喷火艺人 (Fire Eater)", role: "carnie", color: "carnie-orange", rank: 0, buildRank: 2, loot: 14, annexName: "拖车 (Trailer)", annexDesc: "嘉年华拖车：迎客时若拖车下没有尸体，也必须安排旅客入住。", aptitude: "kill", isTrailer: true },
-    { name: "骗子 (Con Artist)", role: "carnie", color: "carnie-orange", rank: 0, buildRank: 2, loot: 14, annexName: "拖车 (Trailer)", annexDesc: "嘉年华拖车：可像别馆一样埋尸，清晨有旅客时收 1F。", aptitude: "bribe", isTrailer: true },
-    { name: "杂耍艺人 (Juggler)", role: "carnie", color: "carnie-orange", rank: 0, buildRank: 2, loot: 14, annexName: "拖车 (Trailer)", annexDesc: "嘉年华拖车：迎客时也要入住旅客。", aptitude: "build", isTrailer: true },
-    { name: "小丑 (Clown)", role: "carnie", color: "carnie-orange", rank: 0, buildRank: 2, loot: 14, annexName: "拖车 (Trailer)", annexDesc: "嘉年华拖车：迎客时若拖车下没有尸体，也必须安排旅客入住。", aptitude: "bury", isTrailer: true },
-    { name: "马戏叫卖人 (Barker)", role: "carnie", color: "carnie-orange", rank: 1, buildRank: 3, loot: 20, annexName: "嘉年华摊位 (Carnival Booth)", annexDesc: "建成后：此后每当一名嘉年华旅客入住旅馆，你便获得 3F。", aptitude: "bribe" },
-    { name: "驯熊师 (Bear Tamer)", role: "carnie", color: "carnie-orange", rank: 3, buildRank: 1, loot: 20, annexName: "熊笼 (Bear Cage)", annexDesc: "被动：此后执行刺杀行动时少支付一张帮工牌。", aptitude: "kill" },
-    { name: "伴游 (Companion)", role: "carnie", color: "carnie-orange", rank: 3, buildRank: 1, loot: 20, annexName: "密室 (Nook)", annexDesc: "被动：执行拉拢行动时，打出的帮工全部返回手牌。", aptitude: "bribe" },
-    { name: "飞刀手 (Knife Thrower)", role: "carnie", color: "carnie-orange", rank: 1, buildRank: 0, loot: 10, annexName: "刀靶 (Target Stand)", annexDesc: "建造时，你可以立刻对一名等级0旅客执行一次免费刺杀。", aptitude: "kill" },
-    { name: "占卜师 (Fortune Teller)", role: "carnie", color: "carnie-orange", rank: 1, buildRank: 0, loot: 10, annexName: "占卜帐篷 (Fortune Tent)", annexDesc: "建造时查看旅客牌堆顶 3 张并重新排序。", aptitude: "bury" },
-    { name: "大力士 (Strongman)", role: "carnie", color: "carnie-orange", rank: 1, buildRank: 0, loot: 10, annexName: "铁锤游戏 (Hammer Game)", annexDesc: "建造时获得 4F。", aptitude: "build" },
-    { name: "空中飞人 (Acrobat)", role: "carnie", color: "carnie-orange", rank: 1, buildRank: 0, loot: 10, annexName: "高台 (High Wire)", annexDesc: "建造时获得 1F，并可把一名小酒馆农民加入手牌。", aptitude: "build" },
-    { name: "侏儒 (Dwarf)", role: "carnie", color: "carnie-orange", rank: 2, buildRank: 1, loot: 16, annexName: "小舞台 (Tiny Stage)", annexDesc: "特殊埋葬：埋入别馆时不占用容量。", aptitude: "bury", specialBurial: "dwarf" },
-    { name: "大胡子女士 (Bearded Lady)", role: "carnie", color: "carnie-orange", rank: 2, buildRank: 1, loot: 24, annexName: "梳妆间 (Dressing Room)", annexDesc: "特殊埋葬：埋葬她时油水须与对手（叔叔）平分——你只得一半(向上取整)，另一半归对手。", aptitude: "bribe", specialBurial: "bearded" },
-    { name: "双胞胎 (Twins)", role: "carnie", color: "carnie-orange", rank: 2, buildRank: 1, loot: 24, annexName: "双人房 (Twin Room)", annexDesc: "特殊埋葬：必须埋在至少有 2 个空位的别馆下，埋葬后计为 2 具尸体（影响平局判定与告解室）。", aptitude: "bury", specialBurial: "twins" }
+    { name: "喷火艺人 (Fire Eater)", role: "carnie", color: "carnie-orange", rank: 0, buildRank: 2, loot: 14, annexName: "拖车 (Trailer)", annexDesc: "嘉年华拖车：迎客时若拖车下没有尸体，也必须安排旅客入住。", aptitude: "none", isTrailer: true },
+    { name: "骗子 (Con Artist)", role: "carnie", color: "carnie-orange", rank: 0, buildRank: 2, loot: 14, annexName: "拖车 (Trailer)", annexDesc: "嘉年华拖车：可像别馆一样埋尸，清晨有旅客时收 1F。", aptitude: "none", isTrailer: true },
+    { name: "杂耍艺人 (Juggler)", role: "carnie", color: "carnie-orange", rank: 0, buildRank: 2, loot: 14, annexName: "拖车 (Trailer)", annexDesc: "嘉年华拖车：迎客时也要入住旅客。", aptitude: "none", isTrailer: true },
+    { name: "魔术师 (Magician)", artKey: "Clown", role: "carnie", color: "carnie-orange", rank: 0, buildRank: 2, loot: 14, annexName: "拖车 (Trailer)", annexDesc: "嘉年华拖车：迎客时若拖车下没有尸体，也必须安排旅客入住。", aptitude: "none", isTrailer: true },
+    { name: "马戏叫卖人 (Barker)", role: "carnie", color: "carnie-orange", rank: 1, buildRank: 3, loot: 20, annexName: "嘉年华摊位 (Carnival Booth)", annexDesc: "建成后：此后每当一名嘉年华旅客入住旅馆，你便获得 3F。", aptitude: "none" },
+    { name: "驯熊师 (Bear Tamer)", role: "carnie", color: "carnie-orange", rank: 3, buildRank: 1, loot: 20, annexName: "熊笼 (Bear Cage)", annexDesc: "被动：此后执行刺杀行动时可少支付一张帮工牌。", aptitude: "none" },
+    { name: "伴游 (Companion)", role: "carnie", color: "carnie-orange", rank: 3, buildRank: 1, loot: 20, annexName: "密室 (Nook)", annexDesc: "拉拢时可收回打出的非特长帮工，包括农民。", aptitude: "none" },
+    { name: "飞刀手 (Knife Thrower)", role: "carnie", color: "carnie-orange", rank: 1, buildRank: 0, loot: 10, annexName: "", noAnnex: true, annexDesc: "没有别馆，作为帮工时可发挥特长。", aptitude: "kill" },
+    { name: "占卜师 (Fortune Teller)", role: "carnie", color: "carnie-orange", rank: 1, buildRank: 0, loot: 10, annexName: "", noAnnex: true, annexDesc: "没有别馆，作为帮工时可发挥特长。", aptitude: "bury" },
+    { name: "大力士 (Strongman)", role: "carnie", color: "carnie-orange", rank: 1, buildRank: 0, loot: 10, annexName: "", noAnnex: true, annexDesc: "没有别馆，作为帮工时可发挥特长。", aptitude: "build" },
+    { name: "女演员 (Actress)", artKey: "Acrobat", role: "carnie", color: "carnie-orange", rank: 1, buildRank: 0, loot: 10, annexName: "", noAnnex: true, annexDesc: "没有别馆，作为帮工时可发挥特长。", aptitude: "bribe" },
+    { name: "侏儒 (Dwarf)", role: "carnie", color: "carnie-orange", rank: 2, buildRank: 1, loot: 16, annexName: "", noAnnex: true, annexDesc: "特殊埋葬：埋入别馆时不占用容量。", aptitude: "none", specialBurial: "dwarf" },
+    { name: "大胡子女士 (Bearded Lady)", role: "carnie", color: "carnie-orange", rank: 2, buildRank: 1, loot: 24, annexName: "", noAnnex: true, annexDesc: "特殊埋葬：必须埋在其他玩家的别馆下，通常与馆主平分油水。", aptitude: "none", specialBurial: "bearded" },
+    { name: "双胞胎 (Twins)", role: "carnie", color: "carnie-orange", rank: 2, buildRank: 1, loot: 24, annexName: "", noAnnex: true, annexDesc: "特殊埋葬：必须埋在至少有 2 个空位的别馆下，埋葬后计为 2 具尸体（影响平局判定与告解室）。", aptitude: "none", specialBurial: "twins" }
 ];
 
 // 名流模块（正版）：6 种不同卡 × 副本数 = 14 张，替换 14 张贵族
@@ -163,38 +163,37 @@ const FAN_NOTABLES = [
 const CARNIE_EVENTS = [
     { id: "blackmail", name: "勒索 (Blackmail)", desc: "清晨无论是否有警察，都按警察调查处理未埋尸体。" },
     { id: "broken_safe", name: "破保险箱 (Broken Safe)", desc: "清晨每名玩家失去一半支票，向上取整。" },
-    { id: "cirrhosis", name: "酒精中毒 (Cirrhosis)", desc: "清晨若小酒馆有农民，移出 1 名农民。" },
-    { id: "extortion", name: "敲诈 (Extortion)", desc: "本轮工资每名帮工额外 +1F。" },
+    { id: "cirrhosis", name: "酒精中毒 (Cirrhosis)", desc: "发薪后若小酒馆有农民，移出 1 名农民。" },
+    { id: "extortion", name: "敲诈 (Extortion)", desc: "本轮工资翻倍，酒厂免薪仍然有效。" },
     { id: "fiasco", name: "惨败 (Fiasco)", desc: "清晨发工资前，玩家手牌全部离开。" },
-    { id: "high_season", name: "旺季 (High Season)", desc: "本轮退房时每间收租客房额外 +1F。" },
-    { id: "pickpockets", name: "扒手 (Pickpockets)", desc: "退房后，双方各损失 2F 现金。" },
-    { id: "red_herring", name: "诬告信 (Red Herring)", desc: "清晨按警察调查处理未埋尸体。" }
+    { id: "high_season", name: "旺季 (High Season)", desc: "本轮退房时每间有客的自家客房或拖车收 4F。" },
+    { id: "pickpockets", name: "扒手 (Pickpockets)", desc: "退房收益结算后，所有人各损失一半现金，损失向上取整。" },
+    { id: "red_herring", name: "红鲱鱼 (Red Herring)", desc: "本轮跳过警察调查。举报信仍生效。" }
 ];
 
 const OBJECT_CARDS = [
     { id: "cake", name: "蛋糕", cost: 0, timing: "黄昏", desc: "放在一名住客上：其退房离店时你额外获得 2F × 其住宿等级。", effect: "extra_rent" },
     { id: "gold_teeth", name: "金牙", cost: 0, timing: "埋尸", desc: "下一次埋尸：额外掠夺 2F × 该尸体的埋葬等级。", effect: "bury_bonus" },
     { id: "letter", name: "举报信", cost: 0, timing: "黄昏", desc: "本轮清晨即使没有警察，也强制按调查处理所有未埋尸体。", effect: "force_police" },
-    { id: "rug", name: "地毯", cost: 0, timing: "黄昏", desc: "把另一名玩家的 1 具未埋尸体卷进地毯据为己有——如同你刚杀了他（可供你之后埋葬掠夺）。", effect: "claim_corpse" },
-    { id: "coffee", name: "咖啡", cost: 1, timing: "黄昏", desc: "招待一名住客：立刻获得 1F × 其住宿等级；该住客本轮不能被下毒。", effect: "coffee" },
+    { id: "rug", name: "地毯", cost: 0, timing: "黄昏", desc: "迎客结束后，把自己的一具未埋尸体转交给其他玩家。", effect: "claim_corpse" },
+    { id: "coffee", name: "咖啡", cost: 1, timing: "黄昏", desc: "招待一名住客：立刻获得 1F × 其住宿等级；本轮不能对他使用毒药、独轮车或刺杀行动。", effect: "coffee" },
     { id: "hammer", name: "锤子", cost: 1, timing: "建造", desc: "下一次建造打出的帮工全部返回手牌。", effect: "return_build" },
     { id: "liquor", name: "烈酒", cost: 1, timing: "拉拢", desc: "下一次拉拢打出的帮工全部返回手牌。", effect: "return_bribe" },
     { id: "snow", name: "雪堆", cost: 1, timing: "清晨", desc: "盖住 1 具未埋尸体，本轮警察调查不处理它（仅一轮）。", effect: "hide_corpse" },
     { id: "bible", name: "圣经", cost: 2, timing: "埋尸", desc: "下一次埋尸打出的帮工全部返回手牌。", effect: "return_bury" },
-    { id: "confessional", name: "告解室", cost: 2, timing: "清晨", desc: "若你埋的尸体比对手少，立刻获得 6F。", effect: "catchup" },
-    { id: "tomb", name: "墓碑", cost: 2, timing: "清晨", desc: "调查时把 1 具未埋尸体移入墓碑，免去其罚款。", effect: "remove_corpse" },
+    { id: "confessional", name: "告解室", cost: 2, timing: "清晨", desc: "轮末向别馆下埋尸最多的对手收取 6F，若多人并列则每人 3F。自己并列第一时不可用。", effect: "catchup" },
+    { id: "tomb", name: "墓碑", cost: 2, timing: "清晨", desc: "移出任意一具需付掘墓费的尸体。原主免交罚款，你获得其一半油水。", effect: "remove_corpse" },
     { id: "wolf_trap", name: "狼夹", cost: 2, timing: "刺杀", desc: "下一次刺杀打出的帮工全部返回手牌。", effect: "return_kill" },
-    { id: "poison", name: "毒药", cost: 3, timing: "黄昏", desc: "毒杀旅馆中油水最高的一名旅客，尸体归你（无需帮工）。", effect: "poison" },
-    { id: "quicklime", name: "生石灰", cost: 3, timing: "埋尸", desc: "下一次埋尸费用 -1 张帮工。", effect: "bury_discount" },
-    { id: "well", name: "井", cost: 3, timing: "刺杀", desc: "下一次刺杀后，尸体直接移出游戏（无需埋葬）。", effect: "well" },
-    { id: "wheelbarrow", name: "独轮车", cost: 3, timing: "建造", desc: "可直接把旅馆房间里旅客的别馆建出来，无需先拉拢。", effect: "build_from_room" }
+    { id: "poison", name: "毒药", cost: 3, timing: "黄昏", desc: "迎客结束后，毒杀一位有房主的住客，尸体归房主。咖啡可防毒。", effect: "poison" },
+    { id: "quicklime", name: "生石灰", cost: 3, timing: "埋尸", desc: "埋入他人的别馆时，无需与馆主平分油水。", effect: "quicklime" },
+    { id: "well", name: "井", cost: 3, timing: "刺杀", desc: "移出刚刺杀的一名旅客，获得其一半油水。", effect: "well" },
+    { id: "wheelbarrow", name: "独轮车", cost: 3, timing: "建造", desc: "可建造客房或拖车中旅客的别馆，照常支付帮工。不能选择喝了咖啡的旅客。", effect: "build_from_room" }
 ];
 
 // ==========================================
 // 游戏状态机
 // ==========================================
 let gameLength = 'short'; // 'short'/'long'——牌堆大小按原版移除表随人数变化（见 startGame 的 REMOVE_TABLE）
-let difficulty = 'silly'; // 'silly', 'scheming', 'murderous'
 let expansionOptions = {
     carnies: false,
     carnieEvents: false,
@@ -253,19 +252,27 @@ let player = {
 let ai = {
     idx: 0, name: '邪恶叔叔', difficulty: 'silly',
     cash: 5, checks: 1, keys: [3, 4],
-    hand: [], annexes: [], corpses: [], buriedCount: 0,
+    hand: [], annexes: [], corpses: [],
     bribePile: [], killPile: []
 };
 
 // AI 叔叔数组：ai 始终指向第一个（向后兼容旧的单 AI 代码路径）
 let aiUncles = [ai];
 const UNCLE_NAMES = ['邪恶叔叔', '阴狠表哥', '贪婪姑父', '冷血舅舅'];
-// 每个玩家（含 AI）的初始资产别馆：自带 1 个埋尸坑的大篷棚车（原版 Barn）
+// 起始谷仓是玩家帮助卡，有一个空位，但不计入任何颜色的已建别馆。
 function makeBarnAnnex() {
     return {
-        card: { name: "大篷车宿营地 (Barn)", role: "artisan", color: "artisan-red", rank: 1, loot: 0, annexName: "大篷棚车", annexDesc: "自带1个埋尸坑的初始资产别馆。", aptitude: "none" },
+        card: { name: "谷仓 (Barn)", role: "barn", color: "barn-neutral", rank: 1, loot: 0, annexName: "谷仓 (Barn)", annexDesc: "起始别馆，可埋葬 1 具尸体，不计颜色。", aptitude: "none" },
         buried: []
     };
+}
+function annexColorCount(seat) {
+    return new Set(seat.annexes.filter(a => a.card.role !== 'barn').map(a => a.card.color)).size;
+}
+
+// 「啤酒厂」只扩大招募农民的上限，只有「酒厂」可免工资。
+function isDistillery(annexName) {
+    return annexName.startsWith("酒厂");
 }
 // 真规则 AI：叔叔与人类同规则——有手牌（拉拢所得=帮工货币）、别馆（埋尸坑）、未埋尸体、付工资
 function makeUncle(idx, diff) {
@@ -273,9 +280,8 @@ function makeUncle(idx, diff) {
         idx, difficulty: diff, name: UNCLE_NAMES[idx] || ('叔叔' + (idx + 1)),
         cash: 5, checks: 1, keys: [],
         hand: [],                   // 手牌（拉拢来的帮工）——对人类只显示张数（牌背）
-        annexes: [makeBarnAnnex()], // 别馆（含初始大篷车）
+        annexes: [makeBarnAnnex()],
         corpses: [],                // 未埋尸体（杀人后不再立刻拿钱！）
-        buriedCount: 0,             // 已埋尸体数（含埋进对手别馆的）
         objects: [],                // 姑妈道具（参与轮抽）
         grudge: null,               // T3: 记仇对象
         bribePile: [], killPile: [] // 兼容残留引用（已弃用，保持空）
@@ -328,7 +334,7 @@ function isOpenRoom(room) {
 }
 
 function roomHasService(room) {
-    return !!room.serviceOwner || !!room.hasService;
+    return room.serviceOwner != null || !!room.hasService;
 }
 
 function setRoomService(room, owner) {
@@ -343,17 +349,7 @@ function syncAIKeys() {
     });
 }
 
-// 叔叔「已埋尸体数」（含埋进玩家别馆的；双胞胎计 2）——用于平局判定与[告解室]比较
-function uncleDisposedCount(u) {
-    if (typeof u.buriedCount === 'number') return u.buriedCount;
-    return (u.killPile || []).length;
-}
-// 玩家亲手埋的尸体数（含埋进叔叔别馆的；不含 AI 埋进玩家别馆的）
-let playerExtraBuried = 0;
-function playerBuriedCount() {
-    return player.annexes.reduce((s, a) => s + a.buried.filter(b => !b.buriedByUncle).length, 0) + playerExtraBuried;
-}
-
+// 终局和告解室都只看别馆下的尸体，跨玩家安葬时按别馆所有者计数。
 function annexBuriedCount(seat) {
     return (seat.annexes || []).reduce((s, a) => s + (a.buried || []).length, 0);
 }
@@ -415,9 +411,17 @@ function openRoomCount() {
 }
 
 function refreshIcons() {
-    if (window.lucide && typeof window.lucide.createIcons === 'function') {
-        window.lucide.createIcons();
-    }
+    document.querySelectorAll('i[data-lucide]').forEach(placeholder => {
+        const name = placeholder.dataset.lucide;
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('class', 'lucide lucide-' + name);
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('aria-hidden', 'true');
+        svg.style.cssText = placeholder.style.cssText;
+        svg.innerHTML = iconPaths[name];
+        if (placeholder.title) placeholder.parentElement.title = placeholder.title;
+        placeholder.replaceWith(svg);
+    });
 }
 
 function clearRoundCorpseFlags() {
@@ -436,34 +440,73 @@ function resetRoundEffects() {
         forceInvestigation: false,
         extraRent: 0,
         wageSurcharge: 0,
+        wagesSettled: false,
         fiasco: false,
         pickpockets: false,
         brokenSafe: false,            // [破保险箱]事件：延后到「房客退房之后」再扣支票（官方时点）
-        letterPlayedThisRound: false, // 本轮是否有人打出[举报信]——[诬告信]事件以此为触发条件
-        protectedCorpses: 0,
-        cakeTargets: []   // [蛋糕]招待的住客（{id,rank,name}）——其离店时支付 2F×等级；中途被杀/拉拢则作废
+        skipInvestigation: false,
+        cirrhosis: false,
+        cakeTargets: []   // 蛋糕只在正常退房时兑现
     };
 }
 
 function resetObjectEffects() {
     objectEffects = {
         returnHelpersFor: {},
-        goldTeeth: 0,     // 待用的[金牙]数量——下次埋葬等级≥1尸体时消耗，+2F×埋葬等级/枚
-        buryDiscount: 0,
-        well: false,
-        buildFromRoom: false
+        goldTeeth: null,
+        quicklime: null,
+        well: null
     };
 }
 
-// [金牙]消耗：埋葬时计算加成（2F × 尸体的埋葬等级 × 枚数）；等级 0 的尸体不消耗、留待下次
+// 在目标、费用和埋葬位置均确认后才消耗道具。批量行动可指定其中一人。
+function chooseActionObjects(next) {
+    const { type, targets, selectedHelpers, burials } = pendingAction;
+    const offers = [];
+    function offer(effect, candidates, describe) {
+        const object = player.objects.find(o => o.effect === effect);
+        if (object && candidates.length) offers.push({ object, candidates, describe });
+    }
+    if (selectedHelpers.some(c => c.aptitude !== type) && !uncleHasReturnAllAnnex(player, type)) {
+        offer(uncleReturnObjectEffect(type), [null], () => '收回本次打出的帮工');
+    }
+    if (type === 'kill') {
+        offer('well', targets, c => cardName(c) + ' · 立即获得 ' + Math.floor(c.loot / 2) + 'F');
+    } else if (type === 'bury') {
+        offer('bury_bonus', targets.filter(c => getCardRank(c, 'bury') > 0),
+            c => cardName(c) + ' · 额外获得 ' + 2 * getCardRank(c, 'bury') + 'F');
+        offer('quicklime', burials.filter(b => b.uncleIdx !== undefined).map(b => b.corpse),
+            c => cardName(c) + ' · 独得 ' + c.loot + 'F');
+    }
+    function step() {
+        if (!offers.length) return next();
+        const { object, candidates, describe } = offers.shift();
+        showGameChoices('使用' + object.name + '？', object.desc, candidates.map(c => ({
+            name: describe(c), select() {
+                player.objects.splice(player.objects.indexOf(object), 1);
+                if (object.effect === 'well') objectEffects.well = c;
+                else if (object.effect === 'bury_bonus') objectEffects.goldTeeth = c;
+                else if (object.effect === 'quicklime') objectEffects.quicklime = c;
+                else objectEffects.returnHelpersFor[type] = true;
+                logMessage('道具', `使用${object.name} · ${describe(c)}`, 'player');
+                playEffect('object', object.name, document.getElementById('player-objects-section'));
+                step();
+            }
+        })), '保留道具', step);
+    }
+    step();
+}
+
+function consumeQuicklime(corpse) {
+    if (objectEffects.quicklime !== corpse) return false;
+    objectEffects.quicklime = null;
+    return true;
+}
+
 function consumeGoldTeeth(corpse) {
-    let n = objectEffects.goldTeeth || 0;
-    let rank = getCardRank(corpse, 'bury');
-    if (!n || rank < 1) return 0;
-    objectEffects.goldTeeth = 0;
-    let bonus = 2 * rank * n;
-    logMessage("道具", `[金牙] 从 ${corpse.name} 口中撬出金牙：额外 +${bonus}F（2F × 埋葬等级 ${rank}${n > 1 ? ` × ${n}枚` : ''}）。`, "player");
-    return bonus;
+    if (objectEffects.goldTeeth !== corpse) return 0;
+    objectEffects.goldTeeth = null;
+    return 2 * getCardRank(corpse, 'bury');
 }
 
 function getCardRank(card, action = 'default') {
@@ -474,15 +517,15 @@ function getCardRank(card, action = 'default') {
 
 function getRankDisplay(card) {
     if (card.buildRank !== undefined && card.buildRank !== card.rank) {
-        return `住${card.rank}/建埋${card.buildRank}`;
+        const bottom = card.noAnnex ? '埋' : '建埋';
+        return T(`住${card.rank}/${bottom}${card.buildRank}`, `${card.rank} / ${card.buildRank}`);
     }
-    return '★'.repeat(card.rank) || '等级 0';
+    return '★'.repeat(card.rank) || T('等级 0', 'Rank 0');
 }
 
 function getAnnexCapacity(card) {
     if (!card) return 0;
     if (card.name && card.name.includes("Barn")) return 1;
-    if (card.isTrailer) return getCardRank(card, 'build');
     return getCardRank(card, 'build');
 }
 
@@ -499,154 +542,49 @@ function actionDiscount(type) {
     if (type === 'bribe') return player.annexes.filter(a => a.card.annexName.includes("会客厅")).length;
     if (type === 'kill') return player.annexes.filter(a => a.card.annexName.includes("熊戏笼") || a.card.annexName.includes("熊笼")).length;
     if (type === 'build') return player.annexes.filter(a => a.card.annexName.includes("车间")).length;
-    if (type === 'bury') return player.annexes.filter(a => a.card.annexName.includes("酒窖")).length + (objectEffects.buryDiscount || 0);
+    if (type === 'bury') return player.annexes.filter(a => a.card.annexName.includes("酒窖")).length;
     return 0;
 }
 
-function actionCostForTargets(type, targets) {
+function rawActionCost(type, targets) {
     let list = Array.isArray(targets) ? targets : [targets];
-    let raw = list.reduce((sum, card) => {
+    return list.reduce((sum, card) => {
         if (!card) return sum;
         if (type === 'bribe' && card.role === 'peasant') return sum;
         return sum + getCardRank(card, type);
     }, 0);
-    // Butcher/Shopkeeper/Crypt combine several targets into one action:
-    // their matching discount annexes reduce the whole action once, not each target.
-    return Math.max(0, raw - actionDiscount(type));
 }
 
-function canFitCorpsesInSlots(corpses, slots) {
-    let freeSlots = slots
-        .filter(slot => !(slot.card.isTrailer && slot.occupant))
-        .map(slot => Math.max(0, getAnnexCapacity(slot.card) - effectiveBuried(slot)));
-    return corpses
-        .map(burialSlotsNeeded)
-        .sort((a, b) => b - a)
-        .every(needed => {
-            if (needed === 0) return true;
-            let slotIndex = freeSlots.findIndex(free => free >= needed);
-            if (slotIndex === -1) return false;
-            freeSlots[slotIndex] -= needed;
-            return true;
-        });
+function actionCostForTargets(type, targets) {
+    // 多目标行动先合计等级，整次行动只计算一次折扣。
+    return Math.max(0, rawActionCost(type, targets) - actionDiscount(type));
 }
 
 // ==========================================
 // 初始化与设置
 // ==========================================
-function setGameLength(length) {
-    gameLength = length;
-    document.getElementById('btn-short-game').classList.toggle('active', length === 'short');
-    document.getElementById('btn-long-game').classList.toggle('active', length === 'long');
-}
-
 const DIFF_KEYS = ['silly', 'scheming', 'murderous', 'mastermind', 'ml'];
 const DIFF_LABELS = { silly: '傻叔叔', scheming: '阴险叔叔', murderous: '嗜血叔叔', mastermind: '策略叔叔', ml: '学习叔叔' };
+const REMOVE_TABLE = { 2: { short: 35, long: 25 }, 3: { short: 28, long: 16 }, 4: { short: 22, long: 6 } };
 
-function setDifficulty(diff) {
-    difficulty = diff;          // 叔叔① 的难度（向后兼容旧的单 AI 字段）
-    aiDiffs[0] = diff;
-    savedDiffs[0] = diff;
-    document.getElementById('btn-diff-silly').classList.toggle('active', diff === 'silly');
-    document.getElementById('btn-diff-scheming').classList.toggle('active', diff === 'scheming');
-    document.getElementById('btn-diff-murderous').classList.toggle('active', diff === 'murderous');
-    let mm = document.getElementById('btn-diff-mastermind');
-    if (mm) mm.classList.toggle('active', diff === 'mastermind');
-    let ml = document.getElementById('btn-diff-ml');
-    if (ml) ml.classList.toggle('active', diff === 'ml');
-}
-
-// 设置玩家人数（2~4），并据此调整每个 AI 的难度选择器
-function setPlayerCount(n) {
-    playerCount = n;
-    [2, 3, 4].forEach(k => {
-        let b = document.getElementById('btn-pc-' + k);
-        if (b) b.classList.toggle('active', k === n);
-    });
-    // aiDiffs 长度对齐为 playerCount-1：升人数时从持久记忆 savedDiffs 还原此前的选择（而非一律重置为 mastermind）
-    while (aiDiffs.length < n - 1) { let idx = aiDiffs.length; aiDiffs.push(savedDiffs[idx] || 'mastermind'); }
-    aiDiffs.length = n - 1;
-    if (!aiDiffs[0]) aiDiffs[0] = difficulty;
-    renderExtraAIDiffs();
-}
-
-// 叔叔②③的难度下拉（叔叔①仍用顶部按钮）
-function renderExtraAIDiffs() {
-    let box = document.getElementById('extra-ai-diffs');
-    if (!box) return;
-    if (playerCount <= 2) { box.innerHTML = ''; return; }
-    let rows = '';
-    for (let i = 1; i < playerCount - 1; i++) {
-        let cur = aiDiffs[i] || 'mastermind';
-        let opts = DIFF_KEYS.map(k => `<option value="${k}"${k === cur ? ' selected' : ''}>${DIFF_LABELS[k]}</option>`).join('');
-        rows += `<div class="extra-ai-row"><label>叔叔${'①②③④'[i]}难度</label><select onchange="setExtraAIDiff(${i}, this.value)">${opts}</select></div>`;
-    }
-    box.innerHTML = rows;
-}
-
-function setExtraAIDiff(i, diff) {
-    aiDiffs[i] = diff;
-    savedDiffs[i] = diff; // 记住该座位的选择，人数升降后仍可还原
-}
-
-function toggleSpectatorMode() {
-    spectatorMode = !spectatorMode;
-    let btn = document.getElementById('btn-spectator-mode');
-    if (btn) btn.classList.toggle('active', spectatorMode);
-    let pcLabel = document.getElementById('player-count-label');
-    if (pcLabel) {
-        pcLabel.textContent = spectatorMode ? '观战人数（观察席AI + AI叔叔）' : '玩家人数（你 + AI 叔叔，座位随机）';
-    }
-    if (spectatorMode && playerCount < 3) setPlayerCount(4);
-    updateCommentaryBox();
-}
-
-function toggleLiveCast() {
-    liveCastEnabled = !liveCastEnabled;
-    let btn = document.getElementById('btn-live-cast');
-    if (btn) btn.classList.toggle('active', liveCastEnabled);
-    updateCommentaryBox();
-}
-
-function setLang(l) {
-    lang = l;
-    document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === l));
-    let gs = document.getElementById('game-screen');
-    if (gs && !gs.classList.contains('hidden') && typeof renderUI === 'function') renderUI();
-}
-
-function toggleExpansion(option) {
-    expansionOptions[option] = !expansionOptions[option];
-
-    if (option === 'carnies' && !expansionOptions.carnies) {
-        expansionOptions.carnieEvents = false;
-    }
-    if (option === 'carnieEvents' && expansionOptions.carnieEvents) {
-        expansionOptions.carnies = true;
-    }
-
-    document.getElementById('btn-exp-carnies')?.classList.toggle('active', expansionOptions.carnies);
-    document.getElementById('btn-exp-events')?.classList.toggle('active', expansionOptions.carnieEvents);
-    document.getElementById('btn-exp-notables')?.classList.toggle('active', expansionOptions.notables);
-    document.getElementById('btn-exp-fan')?.classList.toggle('active', expansionOptions.fanNotables);
-    document.getElementById('btn-exp-objects')?.classList.toggle('active', expansionOptions.objects);
-    document.getElementById('btn-sound')?.classList.toggle('active', expansionOptions.sound);
-}
-
-function startGame() {
-    // 1. 初始化卡牌与洗牌
-    let allTravelers = JSON.parse(JSON.stringify(BASE_TRAVELERS));
+// 设置预览与实际开局共享同一份旅客列表和移除表。
+function availableTravelers() {
+    let cards = BASE_TRAVELERS;
     if (expansionOptions.notables) {
-        allTravelers = allTravelers.filter(c => c.role !== 'noble');
-        allTravelers.push(...JSON.parse(JSON.stringify(NOTABLE_TRAVELERS)));
+        cards = cards.filter(c => c.role !== 'noble').concat(NOTABLE_TRAVELERS);
     }
-    if (expansionOptions.carnies) {
-        allTravelers.push(...JSON.parse(JSON.stringify(CARNIE_TRAVELERS)));
-    }
-    if (expansionOptions.fanNotables) {
-        // ★自制扩展：8 张同人名流直接加入牌堆（不替换任何官方卡，明确标注非官方）
-        allTravelers.push(...JSON.parse(JSON.stringify(FAN_NOTABLES)));
-    }
+    if (expansionOptions.carnies) cards = cards.concat(CARNIE_TRAVELERS);
+    if (expansionOptions.fanNotables) cards = cards.concat(FAN_NOTABLES);
+    return cards;
+}
+
+function startingDeckSize(count, length) {
+    return Math.max(1, count - REMOVE_TABLE[playerCount][length]);
+}
+
+function startGame(mission = {}) {
+    window.InnLedger?.begin({ ...mission, spectator: spectatorMode });
+    let allTravelers = JSON.parse(JSON.stringify(availableTravelers()));
     allTravelers.forEach((c, idx) => c.id = 'trav_' + idx + '_' + Math.random().toString(36).substr(2, 5));
     shuffleCards(allTravelers);
     
@@ -672,9 +610,7 @@ function startGame() {
     // 原版牌堆设置：按人数与局长从 70 张基础旅客中移除一定数量
     //   2人 移除35/25 → 牌堆35/45；3人 移除28/16 → 42/54；4人 移除22/6 → 48/64
     //  （开扩展时总牌数变多，按官方"移除相同数量"的规则等比放大牌堆）
-    const REMOVE_TABLE = { 2: { short: 35, long: 25 }, 3: { short: 28, long: 16 }, 4: { short: 22, long: 6 } };
-    let removeCount = (REMOVE_TABLE[playerCount] || REMOVE_TABLE[2])[gameLength === 'short' ? 'short' : 'long'];
-    let deckSize = Math.max(1, allTravelers.length - removeCount);
+    let deckSize = startingDeckSize(allTravelers.length, gameLength);
     travelerDeck = allTravelers.slice(0, deckSize);
     removedStack = allTravelers.slice(deckSize);
     exitStack = [];
@@ -711,7 +647,6 @@ function startGame() {
     player.annexes = [makeBarnAnnex()];
     player.corpses = [];
     player.objects = [];
-    playerExtraBuried = 0;
     if (expansionOptions.objects) {
         player.cash = 10; // 姑妈道具：起始现金 10F，道具通过轮抽获得、付款后再扣
         aiUncles.forEach(u => u.cash = 10); // 原版：所有玩家起始 10F、各自轮抽付款
@@ -730,7 +665,10 @@ function startGame() {
     actionNumber = 1;
     
     document.getElementById('setup-screen').classList.add('hidden');
+    document.getElementById('game-screen').classList.toggle('spectating', spectatorMode);
     document.getElementById('game-screen').classList.remove('hidden');
+    window.scrollTo?.(0, 0);
+    setActionPanel('准备迎客', '正在安排本局座次与客房…');
     
     document.getElementById('info-game-length').innerText = `${gameLength === 'short' ? '短局' : '长局'} (${travelerDeck.length}张牌)`;
     // N 人局：列出每个 AI 叔叔的难度（座位随机，故按叔叔编号列出；2 人局只有一个 AI，省去编号）
@@ -770,10 +708,54 @@ function finishObjectSetup() {
 }
 
 // ==========================================
-// 姑妈道具：轮抽（4选1→3选1→2选1，最后一张丢弃）+ 付款选择
+// 姑妈道具：每轮挑 1 张，然后按座次传左。最后一张回盒，选中的三张全部付费。
 // ==========================================
 let draftState = null;
-let paymentState = null;
+function passDraftPackets() {
+    const packetIndex = actor => actor === 'player' ? 0 : actor + 1;
+    const previous = draftState.packets.slice();
+    turnOrder.forEach((actor, i) => {
+        const left = turnOrder[(i + 1) % turnOrder.length];
+        draftState.packets[packetIndex(left)] = previous[packetIndex(actor)];
+    });
+}
+
+// 单选弹窗。选择后才继续结算，下一步可以立即请求新选择。
+function showGameChoices(title, hint, choices, skipLabel, onSkip) {
+    const modal = document.getElementById('choice-modal');
+    const list = document.getElementById('choice-list');
+    const skip = document.getElementById('choice-skip');
+    document.getElementById('choice-title').textContent = title;
+    document.getElementById('choice-hint').textContent = hint;
+    let decided = false;
+    function choose(action) {
+        if (decided) return;
+        decided = true;
+        modal.classList.add('hidden');
+        action();
+    }
+    list.replaceChildren();
+    for (const option of choices) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'draft-card';
+        const name = document.createElement('span');
+        name.className = 'draft-name';
+        name.textContent = option.name;
+        const description = document.createElement('span');
+        description.className = 'draft-desc';
+        description.textContent = option.desc || '';
+        button.append(name, description);
+        button.onclick = () => choose(option.select);
+        list.appendChild(button);
+    }
+    skip.hidden = !onSkip;
+    skip.disabled = !onSkip;
+    skip.textContent = skipLabel || '';
+    skip.onclick = onSkip ? () => choose(onSkip) : null;
+    modal.classList.remove('hidden');
+    if (modal.open) list.firstElementChild?.focus();
+}
 
 // AI 对道具的估值（用于轮抽挑选）：常用且 AI 会玩的道具更值钱
 const AI_OBJECT_VALUE = {
@@ -813,7 +795,7 @@ function autoObjectDraftForSpectator() {
                 draftState.aiPicked[i].push(p.shift());
             }
         });
-        draftState.packets.unshift(draftState.packets.pop());
+        passDraftPackets();
         draftState.step++;
     }
     aiUncles.forEach((u, i) => {
@@ -824,14 +806,9 @@ function autoObjectDraftForSpectator() {
     });
     player.objects = draftState.picked.slice().sort((a, b) => aiObjectValue(b) - aiObjectValue(a));
     let total = player.objects.reduce((s, o) => s + o.cost, 0);
-    while (total > 10 && player.objects.length > 0) {
-        player.objects.pop();
-        total = player.objects.reduce((s, o) => s + o.cost, 0);
-    }
     player.cash = Math.max(0, 10 - total);
     logMessage("旁白", `观察席AI自动完成姑妈道具轮抽：保留 ${player.objects.length} 张，花费 ${total}F。`, "ai");
     draftState = null;
-    paymentState = null;
     finishObjectSetup();
 }
 function dealDraftPacket() {
@@ -855,8 +832,7 @@ function pickDraftCard(instanceId) {
         }
     });
 
-    // 传左：每人把剩余牌包传给下一位（你传给叔叔①，最后一位传回你）
-    draftState.packets.unshift(draftState.packets.pop());
+    passDraftPackets();
 
     draftState.step++;
     if (draftState.step < 3) {
@@ -886,41 +862,26 @@ function renderDraftModal() {
         </button>`).join('');
 }
 function startObjectPayment() {
-    paymentState = { keep: draftState.picked.map(() => true) };
-    renderPaymentModal();
-    document.getElementById('payment-modal').classList.remove('hidden');
-}
-function toggleKeepObject(i) {
-    if (!paymentState) return;
-    paymentState.keep[i] = !paymentState.keep[i];
-    renderPaymentModal();
-}
-function paymentTotal() {
-    return draftState.picked.reduce((s, o, i) => s + (paymentState.keep[i] ? o.cost : 0), 0);
-}
-function renderPaymentModal() {
-    let total = paymentTotal();
-    document.getElementById('payment-cards').innerHTML = draftState.picked.map((o, i) =>
-        `<div class="pay-card ${paymentState.keep[i] ? 'kept' : 'dropped'}" onclick="toggleKeepObject(${i})">
+    const total = draftState.picked.reduce((sum, o) => sum + o.cost, 0);
+    document.getElementById('payment-cards').innerHTML = draftState.picked.map(o =>
+        `<div class="pay-card kept">
             <span class="pay-cost">${o.cost}F</span>
             <span class="pay-name">${o.name}</span>
             <span class="pay-desc">${o.desc}</span>
-            <span class="pay-state">${paymentState.keep[i] ? '✔ 保留' : '✖ 丢弃'}</span>
+            <span class="pay-state">${o.timing}</span>
         </div>`).join('');
     document.getElementById('payment-total').innerHTML =
-        `保留花费 <strong>${total}F</strong> ，起始 10F → 开局现金 <strong>${Math.max(0, 10 - total)}F</strong>`;
-    let btn = document.getElementById('payment-confirm');
-    btn.disabled = total > 10;
-    btn.innerText = total > 10 ? '花费超过 10F，请少留几张' : '确认并开局';
+        `起始 10F − 道具 <strong>${total}F</strong> = 开局现金 <strong>${10 - total}F</strong>`;
+    document.getElementById('payment-modal').classList.remove('hidden');
 }
 function confirmObjectPayment() {
-    let total = paymentTotal();
-    if (total > 10) return;
-    player.objects = draftState.picked.filter((o, i) => paymentState.keep[i]);
+    if (!draftState || draftState.picked.length !== 3) return;
+    player.objects = draftState.picked.slice();
+    const total = player.objects.reduce((sum, o) => sum + o.cost, 0);
     player.cash = 10 - total;
-    logMessage("道具", `姑妈道具轮抽结束：保留 ${player.objects.length} 张道具，花费 ${total}F，开局现金 ${player.cash}F。`, "player");
+    logMessage("道具", `姑妈道具轮抽结束：3 张道具共花费 ${total}F，开局现金 ${player.cash}F。`, "player");
     document.getElementById('payment-modal').classList.add('hidden');
-    draftState = null; paymentState = null;
+    draftState = null;
     finishObjectSetup();
 }
 
@@ -936,6 +897,8 @@ function runPhaseWelcome() {
     resetPendingAction();
     updateHeaderStatus("黄昏迎客", "welcome");
     let hostName = actorName(hostActor());
+    renderSeatOrder();
+    setActionPanel('黄昏迎客', isHumanHost() ? '等待旅客到店。' : `${hostName}正在安排旅客入住。`);
     logMessage("系统", `--- 第 ${roundNum} 轮：黄昏阶段 (迎客入店)，本轮主理人：${hostName} ---`, "system");
     showBanner(`第 ${roundNum} 轮`, `主理人：${hostName} · ${seasonNum === 1 ? '第一' : '第二'}季度`, 'round');
 
@@ -957,20 +920,6 @@ function welcomeGuestsSequentially() {
         return;
     }
 
-    // 只剩叔叔的拖车要填时：自动安排（强制入住，无选择意义）
-    if (emptyRooms.length === 0 && emptyTrailers.every(t => t.owner !== 'player')) {
-        let card = drawTravelerCard();
-        if (!card) { finishWelcomePhase(); return; }
-        let t = emptyTrailers[0];
-        t.slot.occupant = card;
-        let owner = aiUncles[t.owner];
-        logMessage("玩家", `${card.name} 被安排住进${owner.name}的拖车（按规矩拖车必须入住）。`, "player");
-        maybeRevealCarnieEvent(card);
-        triggerBarkerBonus(card);
-        renderUI();
-        setTimeout(welcomeGuestsSequentially, 250);
-        return;
-    }
 
     pendingWelcomeCard = drawTravelerCard();
     if (!pendingWelcomeCard) {
@@ -980,33 +929,32 @@ function welcomeGuestsSequentially() {
 
     // 原版规则：入店牌堆「正面朝上」摆放——主理人能直接看到牌堆顶这位旅客，将其安排进一间客房；
     // 取走后，下一位旅客随之显露。
-    let nextCard = travelerDeck.length > 0 ? travelerDeck[travelerDeck.length - 1] : null;
-
     renderUI();
+    revealTarget('.room-door.highlight, .annex-slot-container.highlight, .uncle-annex-chip.highlight');
+    playSound('pick');
+}
+
+function renderWelcomeCard() {
+    const nextCard = travelerDeck[travelerDeck.length - 1];
+    const emptyTrailers = eligibleTrailerSlots();
     const card = pendingWelcomeCard;
     const area = document.getElementById('interactive-actions');
     area.classList.remove('hidden');
     area.innerHTML = `
         <div class="welcome-faceup card-flip-in">
             <div class="wf-traveler ${card.color}">
-                <div class="card-emblem">${getRoleEmblem(card.role)}</div>
+                <div class="incoming-portrait">${cardArtHTML(card)}</div>
                 <span class="mini-label">入店牌堆顶 · 正面朝上</span>
-                <strong>${card.name}</strong>
+                <strong>${cardName(card)}</strong>
                 <span>${getRankDisplay(card)} · 携带 ${card.loot}F</span>
             </div>
         </div>
-        <div class="hint-line" id="welcome-hint">${isHumanHost()
-            ? `请把 <strong>${card.name}</strong> 安排进一间开放且空置的客房${eligibleTrailerSlots().length > 0 ? '或拖车（拖车也必须入住！）' : ''}（点击客房${eligibleTrailerSlots().length > 0 ? '/拖车' : ''}）。`
-            : '主理人正在安排入住…'}</div>
+        <div class="hint-line" id="welcome-hint">点击高亮的空房${emptyTrailers.length ? '或拖车' : ''}，安排旅客入住。</div>
         ${nextCard
-            ? `<div class="next-peek">取走后下一位：<strong>${nextCard.name}</strong>（${getRankDisplay(nextCard)}）</div>`
+            ? `<div class="next-peek">下一位旅客 · <strong>${cardName(nextCard)}</strong>（${getRankDisplay(nextCard)}）</div>`
             : `<div class="next-peek">这是入店牌堆的最后一位旅客。</div>`}
     `;
-    document.getElementById('action-box-title').innerText = "黄昏迎客";
-    document.getElementById('action-box-desc').innerText = isHumanHost() ? `请安置 ${card.name}（点击客房）。` : '';
-    enableMainActionButtons(false);
-    playSound('checkin');
-    refreshIcons();
+    setActionPanel('黄昏迎客', `请选择空房安置${cardName(card)}。`, true);
 }
 
 function handleWelcomeRoomSelect(roomId) {
@@ -1018,7 +966,7 @@ function handleWelcomeRoomSelect(roomId) {
     logMessage("玩家", `${pendingWelcomeCard.name} (等级 ${pendingWelcomeCard.rank}) 入住了 ${room.id} 号房。`, "player");
     maybeRevealCarnieEvent(pendingWelcomeCard);
     triggerBarkerBonus(room.occupant);
-    playEffect('checkin', `${room.id}号房`, document.getElementById('room-' + room.id));
+    playEffect('checkin', `${room.id}号房`, document.getElementById('room-' + room.id), room.occupant);
     pendingWelcomeCard = null;
     triggerRoomServiceImmediate(room);
     renderUI();
@@ -1026,93 +974,76 @@ function handleWelcomeRoomSelect(roomId) {
 }
 
 // 迎客：把旅客安排进自己的拖车（原版：无尸拖车必须入住；客房服务对拖车无效）
-function handleWelcomeTrailerSelect(annexIndex) {
+function handleWelcomeTrailerSelect(annexIndex, owner = 'player') {
     if (currentPhase !== 'welcome' || !pendingWelcomeCard || !isHumanHost()) return;
-    let slot = player.annexes[annexIndex];
+    let slot = actorSeat(owner).annexes[annexIndex];
     if (!slot || !slot.card.isTrailer || slot.occupant || slot.buried.length > 0) return;
 
     slot.occupant = pendingWelcomeCard;
-    logMessage("玩家", `${pendingWelcomeCard.name} 被安排住进了你的拖车「${slot.card.name.split(' (')[0]}」（清晨退房时 +1F）。`, "player");
+    logMessage("玩家", `${pendingWelcomeCard.name} 被安排住进了${actorName(owner)}的拖车「${slot.card.name.split(' (')[0]}」（清晨退房时 +1F）。`, "player");
     maybeRevealCarnieEvent(pendingWelcomeCard);
     triggerBarkerBonus(slot.occupant);
-    playEffect('checkin', '拖车', document.getElementById('player-annexes'));
+    playEffect('checkin', '拖车', actorAnchorEl(owner), slot.occupant);
     pendingWelcomeCard = null;
     renderUI();
     setTimeout(welcomeGuestsSequentially, 250);
 }
 
+function canSelectTrailer(slot) {
+    if (!slot.card.isTrailer || isAwaitingPayment() || pendingAction.roomChoices) return false;
+    if (!slot.occupant) return currentPhase === 'welcome' && pendingWelcomeCard && isHumanHost() && !slot.buried.length;
+    if (pendingAction.type === 'build') return validBuildTarget(slot.occupant);
+    if (pendingAction.type === 'kill') return !slot.occupant.hasCoffee;
+    return pendingAction.type === 'bribe';
+}
+
+function selectTrailer(owner, index) {
+    const slot = actorSeat(owner).annexes[index];
+    if (!canSelectTrailer(slot)) return;
+    if (!slot.occupant) return handleWelcomeTrailerSelect(index, owner);
+    if (pendingAction.type === 'build') return handleBuildSelect(slot.occupant);
+    if (pendingAction.type === 'kill') return handleKillSelect(slot.occupant);
+    handleBribeSelect(slot.occupant);
+}
+
 function aiWelcomeGuests() {
-    let emptyRooms = rooms.filter(r => isOpenRoom(r) && !r.occupant);
-    let emptyTrailers = eligibleTrailerSlots(); // 玩家的无尸拖车也必须入住（原版强制）
-    if (emptyRooms.length === 0 && emptyTrailers.length === 0) {
-        finishWelcomePhase();
-        return;
-    }
-
-    // 规则（Evil Uncle 单人模式）：查看牌堆顶等同空位数的旅客，最低等级塞玩家房、最高塞自己房、其余进中立房
-    let drawn = [];
-    for (let i = 0; i < emptyRooms.length + emptyTrailers.length; i++) {
-        let card = drawTravelerCard();
-        if (card) drawn.push(card);
-    }
-    if (drawn.length === 0) {
-        finishWelcomePhase();
-        return;
-    }
-
-    drawn.sort((a, b) => getCardRank(a, 'bribe') - getCardRank(b, 'bribe'));
-    // AI 主理人的视角：低等级塞给对手，高等级留给自己，其余进中立房
-    let hostKey = hostActor();
-    let host = actorSeat(hostKey);
-    let hostName = actorName(hostKey);
-    let ownRooms = emptyRooms.filter(r => r.key === hostKey);
-    let oppRooms = emptyRooms.filter(r => r.key !== hostKey && r.key !== 'neutral' && r.key !== 'closed');
-    let neutralRooms = emptyRooms.filter(r => r.key === 'neutral');
-
-    // 单次分配，避免双计数器交叉导致的重复/漏发；拖车一律塞低等级（占用者可被抢，等级无关紧要）
-    let assignments = [];
-    let lo = 0, hi = drawn.length - 1;
-    oppRooms.forEach(r => { if (lo <= hi) assignments.push({ room: r, card: drawn[lo++], kind: 'opp' }); });
-    emptyTrailers.forEach(t => { if (lo <= hi) assignments.push({ trailer: t.slot, trailerOwner: t.owner, card: drawn[lo++], kind: 'trailer' }); });
-    ownRooms.forEach(r => { if (lo <= hi) assignments.push({ room: r, card: drawn[hi--], kind: 'own' }); });
-    neutralRooms.forEach(r => { if (lo <= hi) assignments.push({ room: r, card: drawn[lo++], kind: 'neutral' }); });
+    const hostKey = hostActor();
+    const hostName = actorName(hostKey);
     castLine(
-        `${hostName} 的迎客算盘`,
-        `${hostName}会把低等级客人优先塞给对手或拖车，把高等级客人留进自己房间；这是在控制对手退房收入，同时给自己留更肥的猎物。`,
+        `${hostName} 正在迎客`,
+        '主理人每次安排一位旅客。客房服务费归服务标记的主人，房租则要等到清晨。',
         'ai',
-        [`可用客房 ${emptyRooms.length}`, `拖车 ${emptyTrailers.length}`, `看见旅客 ${drawn.length}`]
+        [`空房 ${rooms.filter(r => isOpenRoom(r) && !r.occupant).length}`, `拖车 ${eligibleTrailerSlots().length}`]
     );
 
-    // 逐个入住，带交错的翻牌/入住动画
-    let idx = 0;
+    // 每次只翻一张，安排好这位旅客后才可以翻下一张。
     (function placeNext() {
-        if (idx >= assignments.length) {
+        const spots = rooms.filter(r => isOpenRoom(r) && !r.occupant)
+            .map(room => ({ room, owner: room.key }))
+            .concat(eligibleTrailerSlots());
+        const card = spots.length ? drawTravelerCard() : null;
+        if (!card) {
             renderUI();
             setTimeout(finishWelcomePhase, 700);
             return;
         }
-        let { room, trailer, trailerOwner, card, kind } = assignments[idx++];
-        let rank = getCardRank(card, 'bribe');
-        if (kind === 'trailer') {
-            trailer.occupant = card;
-            let whose = trailerOwner === hostKey ? '自己的' : `${actorName(trailerOwner)}的`;
-            logMessage("AI", `${hostName}按规矩把 ${card.name}（等级 ${rank}）安排进了${whose}拖车。`, "ai");
-            maybeRevealCarnieEvent(card);
-            triggerBarkerBonus(card);
-            renderUI();
-            playEffect('checkin', '拖车', actorAnchorEl(trailerOwner));
-            setTimeout(placeNext, 480);
-            return;
-        }
-        room.occupant = card;
-        let ownerName = isHumanRoom(room) ? actorName('player') : (uncleOfRoom(room) ? uncleOfRoom(room).name : '中立');
-        // 拟人：主理人不播报意图——只报客观事实（想看穿他的算盘？自己观察）
-        logMessage("AI", `${hostName}把 ${card.name}（等级 ${rank}）安排进了${ownerName}的 ${room.id} 号房。`, "ai");
+
+        const rank = getCardRank(card, 'bribe');
+        const score = ({ owner, room }) => {
+            const preference = owner === hostKey ? 1 : owner === 'neutral' ? 0 : -1;
+            const service = !room || !roomHasService(room) ? 0 : room.serviceOwner === hostKey ? rank : -rank;
+            return preference * (rank - 1.5) + service;
+        };
+        const { room, slot, owner } = spots.sort((a, b) => score(b) - score(a))[0];
+        const destination = room ? `${room.id} 号房` : `${actorName(owner)}的拖车`;
+        const spot = room || slot;
+        spot.occupant = card;
+        logMessage("AI", `${hostName}把 ${card.name}（等级 ${rank}）安排进了${destination}。`, "ai");
         maybeRevealCarnieEvent(card);
         triggerBarkerBonus(card);
-        triggerRoomServiceImmediate(room);
+        if (room) triggerRoomServiceImmediate(room);
         renderUI();
-        playEffect('checkin', `${room.id}号房`, document.getElementById('room-' + room.id));
+        playEffect('checkin', destination, room ? document.getElementById('room-' + room.id) : actorAnchorEl(owner), card);
         setTimeout(placeNext, 480);
     })();
 }
@@ -1127,14 +1058,15 @@ function prepareSecondSeason() {
 }
 
 function drawTravelerCard() {
-    if (travelerDeck.length === 0) {
-        if (!prepareSecondSeason()) {
-            finalRoundPending = true;
-            logMessage("系统", "第二季度旅客牌堆耗尽。本轮将作为最后一轮处理。", "warn");
-            return null;
-        }
+    if (finalRoundPending) return null;
+    if (travelerDeck.length === 0) prepareSecondSeason();
+    const card = travelerDeck.pop() || null;
+    // 最后一张正好填满客房时，也要在夜晚弃牌之前换季。
+    if (travelerDeck.length === 0 && !prepareSecondSeason()) {
+        finalRoundPending = true;
+        logMessage("系统", "入店牌堆耗尽。本轮为最后一轮。", "warn");
     }
-    return travelerDeck.pop();
+    return card;
 }
 
 function maybeRevealCarnieEvent(card) {
@@ -1169,28 +1101,19 @@ function resolveCarnieEvent() {
     if (currentEvent.id === 'blackmail') {
         roundEffects.forceInvestigation = true; // 勒索：无条件按调查清算未埋尸体
     } else if (currentEvent.id === 'red_herring') {
-        // 诬告信（官方）：仅当本轮有人打出[举报信]才生效；否则虚惊一场、无事发生
-        if (roundEffects.letterPlayedThisRound) {
-            roundEffects.forceInvestigation = true;
-            logMessage("事件", "诬告信：本轮确有人递了举报信，按调查清算所有未埋尸体。", "warn");
-        } else {
-            logMessage("事件", "诬告信落空——本轮无人递举报信，虚惊一场，无事发生。", "system");
-        }
+        // 扩展 p.14。只跳过常规调查，举报信造成的强制清算仍有效。
+        roundEffects.skipInvestigation = true;
     } else if (currentEvent.id === 'broken_safe') {
         // 官方时点：在「房客退房之后」才扣支票——此处仅置标志，结算放到 morningStepRent 末尾
         roundEffects.brokenSafe = true;
     } else if (currentEvent.id === 'cirrhosis') {
-        if (bistro.length > 0) {
-            let removed = bistro.pop();
-            removedStack.push(removed);
-            logMessage("事件", "酒精中毒：小酒馆一名农民被移出本局。", "warn");
-        }
+        roundEffects.cirrhosis = true;
     } else if (currentEvent.id === 'extortion') {
         roundEffects.wageSurcharge = 1;
     } else if (currentEvent.id === 'fiasco') {
         roundEffects.fiasco = true;
     } else if (currentEvent.id === 'high_season') {
-        roundEffects.extraRent = 1;
+        roundEffects.extraRent = 3;
     } else if (currentEvent.id === 'pickpockets') {
         roundEffects.pickpockets = true;
     }
@@ -1221,19 +1144,18 @@ function triggerRoomServiceImmediate(room) {
     if (room.occupant && roomHasService(room)) {
         let occupantRank = room.occupant.rank;
         let owner = (room.serviceOwner !== null && room.serviceOwner !== undefined) ? room.serviceOwner : room.key;
-        if (owner === 'player') {
-            addPlayerCash(occupantRank);
-            logMessage("玩家", `您的客房服务在 ${room.id} 房生效，立刻获得 ${occupantRank}F！`, "player");
-        } else if (typeof owner === 'number' && aiUncles[owner]) {
-            let u = aiUncles[owner];
-            addUncleCash(u, occupantRank);
-            logMessage("AI", `${u.name}的客房服务在 ${room.id} 房生效，他获得了额外 ${occupantRank}F！`, "ai");
-        }
+        const seat = actorSeat(owner);
+        if (!seat) return;
+        const gained = addSeatCash(seat, occupantRank);
+        logMessage("客房服务", `${actorName(owner)}的客房服务在 ${room.id} 号房生效，到账 ${cashReceipt(gained, occupantRank)}。`, owner === 'player' ? 'player' : 'ai');
+        if (occupantRank) playEffect('service', `${actorName(owner)} +${gained}F`, document.getElementById('room-' + room.id));
     }
 }
 
 function finishWelcomePhase() {
     pendingWelcomeCard = null;
+    resetPendingAction();
+    setActionPanel('迎客结束', '正在核对入住人数…');
     let occupiedCount = allOccupiedSpots().length; // 客房 + 拖车（原版：拖车视同客房）
     renderUI();
 
@@ -1243,7 +1165,7 @@ function finishWelcomePhase() {
         return;
     }
 
-    setTimeout(startNightPhase, 700);
+    resolveTimedObjects('welcome', () => setTimeout(startNightPhase, 700));
 }
 
 function startNightPhase() {
@@ -1255,37 +1177,50 @@ function startNightPhase() {
 }
 
 function runActionStep() {
-    renderUI();
     if (actionNumber > 2) {
         setTimeout(runPhaseMorning, 1000);
         return;
     }
 
     currentPhase = `action${actionNumber}`;
+    renderUI();
     updateHeaderStatus(`夜晚行动 (动作 ${actionNumber}/2)`, "action");
 
     let actor = currentActor();
     if (actor === 'player' && !spectatorMode) {
-        document.getElementById('player-action-box').classList.add('active');
-        document.getElementById('action-box-title').innerText = `您的第 ${actionNumber} 次行动`;
-        document.getElementById('action-box-desc').innerText = "请从下方选择一项违法行动：";
-        enableMainActionButtons(true);
+        setActionPanel(`你的第 ${actionNumber} 次行动`, "请选择一项行动。", true);
     } else {
         let u = actor === 'player' ? player : aiUncles[actor];
         let name = actorName(actor);
-        document.getElementById('player-action-box').classList.remove('active');
-        document.getElementById('action-box-title').innerText = `${name}正在执行行动...`;
-        document.getElementById('action-box-desc').innerText = `等待 ${name} 出手…`;
-        enableMainActionButtons(false);
+        setActionPanel(`${name}的第 ${actionNumber} 次行动`, `${name}正在考虑下一步…`);
         // 拟人：思考时间随机浮动（终局更谨慎想更久），不再是机械的固定节拍
         let thinkMs = 750 + Math.random() * 1300 + (getRoundPhase() === 'late' ? 450 : 0);
         setTimeout(() => aiStrategicAction(u), thinkMs);
     }
 }
 
-function enableMainActionButtons(enable) {
-    const btns = document.querySelectorAll('#main-actions button');
-    btns.forEach(btn => btn.disabled = !enable);
+function setActionPanel(title, hint, interactive = false) {
+    const box = document.getElementById('player-action-box');
+    box.classList.toggle('active', interactive);
+    box.scrollTop = 0;
+    document.getElementById('action-box-title').textContent = title;
+    document.getElementById('action-box-desc').textContent = hint;
+    const chooseAction = interactive && currentPhase.startsWith('action') && !pendingAction.type;
+    document.querySelectorAll('#main-actions button').forEach(button => button.disabled = !chooseAction);
+}
+
+// 仅当目标全部在视野之外时才定位，避免连续安置旅客时页面反复跳动。
+function revealTarget(selector) {
+    const targets = Array.from(document.querySelectorAll(selector));
+    if (!targets.length || document.querySelector('dialog[open]')) return;
+    const action = document.getElementById('player-action-box').getBoundingClientRect();
+    const board = document.querySelector('.main-layout').getBoundingClientRect();
+    const visible = targets.some(el => {
+        const rect = el.getBoundingClientRect();
+        const top = rect.right <= action.left ? board.top : action.bottom;
+        return rect.top >= Math.max(0, top) && rect.bottom <= window.innerHeight;
+    });
+    if (!visible) targets[0].scrollIntoView({ block: 'center', inline: 'nearest' });
 }
 
 function resetPendingAction() {
@@ -1308,10 +1243,11 @@ function warnIfAwaitingPayment() {
     return true;
 }
 
-function cancelPendingAction() {
+function cancelPendingAction(reason = '') {
     resetPendingAction();
     logMessage("玩家", "取消了当前行动。", "player");
     runActionStep();
+    if (reason) document.getElementById('action-box-desc').textContent = reason;
 }
 
 // ==========================================
@@ -1322,11 +1258,6 @@ function toggleSelectedTarget(card) {
     if (idx !== -1) {
         pendingAction.targets.splice(idx, 1);
     } else {
-        let hasBrewer = player.annexes.some(a => a.card.annexName.includes("啤酒厂"));
-        if (pendingAction.type === 'bribe' && card.role === 'peasant' && hasBrewer && pendingAction.targets.length >= 4) {
-            logMessage("系统", "啤酒厂技能最多一次性收买 4 名农民！", "warn");
-            return;
-        }
         pendingAction.targets.push(card);
     }
     
@@ -1343,10 +1274,6 @@ function toggleSelectedTarget(card) {
             }
         });
         
-        if (bistro.some(p => p.id === t.id)) {
-            let peasantEl = document.getElementById(`peasant-${t.id}`);
-            if (peasantEl) peasantEl.classList.add('selected');
-        }
     });
     
     renderTargetConfirmArea();
@@ -1355,21 +1282,27 @@ function toggleSelectedTarget(card) {
 function renderTargetConfirmArea() {
     const area = document.getElementById('interactive-actions');
     area.classList.remove('hidden');
-    let targetNames = pendingAction.targets.map(t => t.name).join(", ") || "未选择";
+    const { type, targets } = pendingAction;
+    const targetNames = targets.map(cardName).join("、") || "未选择";
+    const min = actionCostForTargets(type, targets);
+    const full = rawActionCost(type, targets);
+    const cost = min === full ? min : `${min}–${full}`;
+    const shortage = Math.max(0, min - player.hand.length);
     
     area.innerHTML = `
         <div style="font-size: 13px; margin-bottom: 10px;">
-            <div>当前已选择目标: <strong style="color: #ef5350;">${targetNames}</strong></div>
+            <div>已选目标 · <strong>${targetNames}</strong></div>
+            ${targets.length ? `<div>共需 ${cost} 张帮工牌${shortage ? '，还差 ' + shortage + ' 张' : ''}</div>` : ''}
         </div>
         <div style="display: flex; gap: 8px;">
             <button class="btn btn-secondary" onclick="cancelPendingAction()">取消行动</button>
-            <button class="btn btn-primary" id="btn-confirm-targets" onclick="confirmTargets()" ${pendingAction.targets.length === 0 ? 'disabled' : ''}>确认选择目标</button>
+            <button class="btn btn-primary" id="btn-confirm-targets" onclick="confirmTargets()" ${!targets.length || shortage ? 'disabled' : ''}>${type === 'bury' ? '选择别馆' : '确认选择目标'}</button>
         </div>
     `;
 }
 
 function confirmTargets() {
-    if (isAwaitingPayment()) return;
+    if (isAwaitingPayment() || !pendingAction.targets.length) return;
 
     let totalCost = 0;
     let type = pendingAction.type;
@@ -1381,75 +1314,51 @@ function confirmTargets() {
         totalCost = actionCostForTargets('kill', pendingAction.targets);
     }
     else if (type === 'bury') {
-        totalCost = actionCostForTargets('bury', pendingAction.targets);
-        
-        if (!canFitCorpsesInSlots(pendingAction.targets, player.annexes)) {
-            logMessage("系统", "别馆总剩余容量不足以容纳所选的全部尸体！", "warn");
-            return;
-        }
+        if (!pendingAction.targets.length || pendingAction.targetCorpse) return;
+        return promptBurialSlot();
     }
     
-    pendingAction.cost = totalCost;
-    logMessage("系统", `目标锁定完毕。本次行动总费用为: ${totalCost} 张帮工牌。`, "system");
-    
-    if (totalCost === 0) {
-        finishPlayerAction();
-    } else {
-        requestPaymentCards(totalCost);
-    }
+    beginActionPayment(totalCost);
 }
 
 function finishPlayerAction() {
-    if (isAwaitingPayment() && pendingAction.selectedHelpers.length < pendingAction.cost) {
+    if (isAwaitingPayment() && (pendingAction.selectedHelpers.length < pendingAction.cost
+        || pendingAction.selectedHelpers.length > pendingAction.maxCost)) {
         logMessage("系统", "尚未选择足够的帮工牌，不能执行行动。", "warn");
         return;
     }
 
-    if (pendingAction.type === 'bury' && pendingAction.target && pendingAction.target.annexIndex !== undefined) {
-        let targetOwner = pendingAction.target.uncleIdx !== undefined ? aiUncles[pendingAction.target.uncleIdx] : null;
-        let targetSlot = pendingAction.target.uncleIdx !== undefined
-            ? targetOwner && targetOwner.annexes[pendingAction.target.annexIndex]
-            : player.annexes[pendingAction.target.annexIndex];
-        if (!targetSlot) {
-            logMessage("系统", "目标别馆不存在，请取消后重新选择埋尸位置。", "warn");
-            return;
-        }
-        let maxBurial = getAnnexCapacity(targetSlot.card);
-        let needed = burialSlotsNeeded(pendingAction.target.corpse);
-        if (effectiveBuried(targetSlot) + needed > maxBurial) {
-            logMessage("系统", "目标别馆容量已满，请取消后重新选择埋尸位置。", "warn");
-            return;
-        }
-    }
-    if (pendingAction.type === 'bury' && (!pendingAction.target || pendingAction.target.annexIndex === undefined)
-        && pendingAction.targets.length > 0 && !canFitCorpsesInSlots(pendingAction.targets, player.annexes)) {
-        logMessage("系统", "当前别馆容量已不足以埋下所选尸体，请取消后重新选择。", "warn");
+    if (pendingAction.type === 'bury' && !validBurialPlan()) {
+        cancelPendingAction("别馆容量或目标已经改变，请重新选择。");
         return;
     }
 
+    if (pendingAction.type === 'build' && !validBuildTarget(pendingAction.targets[0])) {
+        return cancelPendingAction('这个目标已无法建造。');
+    }
+    if (expansionOptions.objects && player.objects.length) return chooseActionObjects(commitPlayerAction);
+    commitPlayerAction();
+}
+
+function commitPlayerAction() {
     // 扣除打出的帮工
-    let hasChapelForBury = pendingAction.type === 'bury' && player.annexes.some(a => a.card.annexName.includes("小教堂"));
-    let hasCompanionNook = pendingAction.type === 'bribe' && player.annexes.some(a => a.card.annexName.includes("密室"));
-    let returnAllHelpers = hasChapelForBury || hasCompanionNook || !!objectEffects.returnHelpersFor[pendingAction.type];
+    const mayKeep = optionalReturnAnnex();
+    const returnAllHelpers = !!objectEffects.returnHelpersFor[pendingAction.type];
     pendingAction.selectedHelpers.forEach(helper => {
         let idx = player.hand.findIndex(h => h.id === helper.id);
         if (idx !== -1) {
             player.hand.splice(idx, 1);
         }
-        let isAptitudeMatch = false;
-        if (pendingAction.type === 'bribe' && helper.aptitude === 'bribe') isAptitudeMatch = true;
-        if (pendingAction.type === 'build' && helper.aptitude === 'build') isAptitudeMatch = true;
-        if (pendingAction.type === 'kill' && helper.aptitude === 'kill') isAptitudeMatch = true;
-        if (pendingAction.type === 'bury' && helper.aptitude === 'bury') isAptitudeMatch = true;
-        
-        if (returnAllHelpers) {
+        const trained = helper.aptitude === pendingAction.type;
+        const retained = mayKeep && !pendingAction.releaseHelpers?.has(helper.id);
+        const returned = trained || returnAllHelpers || retained;
+        window.TableFX?.helper(helper, returned);
+        if (returned) {
             player.hand.push(helper);
+            if (!returnAllHelpers) logMessage("玩家", `${cardName(helper)}因${trained ? '特长匹配' : mayKeep}返回手牌。`, "player");
         } else if (helper.role === 'peasant') {
             bistro.push(helper);
             logMessage("系统", "帮手农民返回了小酒馆。", "system");
-        } else if (isAptitudeMatch) {
-            player.hand.push(helper);
-            logMessage("玩家", `帮手 ${helper.name} 符合本次特长，安全返回手牌！`, "player");
         } else {
             exitStack.push(helper);
         }
@@ -1483,99 +1392,69 @@ function finishPlayerAction() {
         u.grudge = { vs: 'player', heat: Math.min(6, ((u.grudge && u.grudge.heat) || 0) + 2) };
         uncleReact('playerRobMyRoom', u);
     };
-    if (pendingAction.type === 'bribe') {
+    if (pendingAction.type === 'bribe' && targets[0]?.role === 'peasant') {
+        const take = targets.length;
+        const recruits = bistro.splice(0, take);
+        player.hand.push(...recruits);
+        logMessage("玩家", `从小酒馆拉拢了 ${take} 名农民，未消耗帮工。`, "player");
+        playEffect('bribe', '农民×' + take, document.querySelector('.bistro-box'), recruits[0], document.getElementById('player-hand'));
+    } else if (pendingAction.type === 'bribe') {
         targets.forEach(t => {
             let spot = clearGuestSpot(t);
             angerOwner(spot.ownerKey);
+            delete t.hasCoffee;
             player.hand.push(t);
             logMessage("玩家", `成功拉拢帮凶 ${t.name} 入手！`, "player");
-            playEffect('bribe', t.name, spot.anchor);
-            flyCard(spot.anchor, document.getElementById('player-hand'), '🤝 ' + t.name.split(' (')[0]);
+            playEffect('bribe', t.name, spot.anchor, t, document.getElementById('player-hand'));
         });
     }
     else if (pendingAction.type === 'build') {
         let singleTarget = targets[0] || pendingAction.target;
+        let origin = document.getElementById('hand-' + singleTarget.id);
         let handIdx = player.hand.findIndex(h => h.id === singleTarget.id);
         if (handIdx !== -1) player.hand.splice(handIdx, 1);
-        let sourceRoom = rooms.find(r => r.occupant && r.occupant.id === singleTarget.id);
-        if (sourceRoom) sourceRoom.occupant = null;
+        else {
+            const source = allOccupiedSpots().find(s => s.occupant === singleTarget);
+            origin = document.getElementById(source.anchorId);
+            source.clear();
+            const i = player.objects.findIndex(o => o.effect === 'build_from_room');
+            player.objects.splice(i, 1);
+            logMessage('道具', `使用独轮车，直接建造了${source.label}旅客的别馆。`, 'player');
+        }
         player.annexes.push({ card: singleTarget, buried: [] });
         logMessage("玩家", `成功建立了别馆 [${singleTarget.annexName}]！`, "player");
-        playEffect('build', singleTarget.annexName, document.getElementById('player-annexes'));
-        triggerAnnexImmediateEffect(singleTarget);
-        objectEffects.buildFromRoom = false;
+        playEffect('build', singleTarget.annexName, origin, singleTarget, document.getElementById('player-annexes'));
+        triggerAnnexImmediateEffect(singleTarget, pendingAction.buildRoom);
     } 
     else if (pendingAction.type === 'kill') {
         targets.forEach(t => {
             let spot = clearGuestSpot(t);
             angerOwner(spot.ownerKey);
             t.isDead = true;
-            if (objectEffects.well) {
+            const inWell = objectEffects.well === t;
+            if (inWell) {
                 removedStack.push(t);
-                objectEffects.well = false;
-                logMessage("玩家", `刺杀了 ${t.name}，并用 [井] 直接处理了尸体。`, "player");
+                const amount = Math.floor(t.loot / 2);
+                const gained = addPlayerCash(amount);
+                objectEffects.well = null;
+                logMessage("玩家", `用 [井] 处理了 ${t.name}，立即获得 ${cashReceipt(gained, amount)}。`, "player");
             } else {
                 player.corpses.push(t);
                 logMessage("玩家", `刺杀了 ${t.name}！尸体已移入您的未埋尸体堆。`, "player");
             }
-            playEffect('kill', t.name, spot.anchor);
+            playEffect('kill', t.name, spot.anchor, t, document.getElementById(inWell ? 'player-objects-section' : 'player-corpses'));
         });
         uncleReact('playerKill');
     }
     else if (pendingAction.type === 'bury') {
-        if (pendingAction.target && pendingAction.target.uncleIdx !== undefined) {
-            // 埋进叔叔的别馆：原版规则——与别馆主人平分尸体口袋里的钱
-            let owner = aiUncles[pendingAction.target.uncleIdx];
-            let targetSlot = owner.annexes[pendingAction.target.annexIndex];
-            let corpse = pendingAction.target.corpse;
-            let cIdx = player.corpses.findIndex(c => c.id === corpse.id);
-            if (cIdx !== -1) player.corpses.splice(cIdx, 1);
-            targetSlot.buried.push({ ...corpse, buriedByPlayer: true });
-            if (corpse.specialBurial === 'twins') targetSlot.buried.push({ name: '双胞胎之二', loot: 0, isTwinPlaceholder: true, color: corpse.color, buriedByPlayer: true });
-            playerExtraBuried += (corpse.specialBurial === 'twins' ? 2 : 1);
-            let loot = corpse.loot + consumeGoldTeeth(corpse);
-            let mine = Math.ceil(loot / 2), theirs = loot - mine;
-            addPlayerCash(mine);
-            addUncleCash(owner, theirs);
-            logMessage("玩家", `你把 ${corpse.name} 埋进了 ${owner.name} 的 [${targetSlot.card.annexName}]——平分赃款：你 ${mine}F，他 ${theirs}F。`, "player");
-            uncleReact('playerBuryInMine', owner);
-            playEffect('bury', `+${mine}F`, document.getElementById('uncle-box-' + owner.idx));
-        } else if (pendingAction.target && pendingAction.target.annexIndex !== undefined) {
-            let targetSlot = player.annexes[pendingAction.target.annexIndex];
-            let corpse = pendingAction.target.corpse;
-            let cIdx = player.corpses.findIndex(c => c.id === corpse.id);
-            if (cIdx !== -1) player.corpses.splice(cIdx, 1);
-            tuckCorpse(targetSlot, corpse);
-            awardBuryLoot(corpse, targetSlot.card.annexName, false);
-        } else {
-            targets.forEach(corpse => {
-                let needed = burialSlotsNeeded(corpse); // 侏儒占 0/双胞胎占 2，与单尸路径一致
-                let targetSlot = null;
-                for (let idx = 0; idx < player.annexes.length; idx++) {
-                    let annex = player.annexes[idx];
-                    if (annex.card.isTrailer && annex.occupant) continue; // 占用中的拖车不能埋
-                    let maxBurial = getAnnexCapacity(annex.card);
-                    if (effectiveBuried(annex) + needed <= maxBurial) {
-                        targetSlot = annex;
-                        break;
-                    }
-                }
-                if (!targetSlot) {
-                    logMessage("系统", `没有足够容量埋葬 ${corpse.name}。`, "warn");
-                    return;
-                }
-                let cIdx = player.corpses.findIndex(c => c.id === corpse.id);
-                if (cIdx !== -1) player.corpses.splice(cIdx, 1);
-                tuckCorpse(targetSlot, corpse);
-                awardBuryLoot(corpse, targetSlot.card.annexName, true);
-            });
-        }
+        for (const placement of pendingAction.burials) executeBurial(placement);
     }
 
     if (pendingAction.type === 'bury') {
-        objectEffects.buryDiscount = 0;
+        objectEffects.quicklime = null;
     }
 
+    if (!spectatorMode) window.InnLedger?.action(pendingAction, player);
     resetPendingAction();
     advanceTurn();
 }
@@ -1598,7 +1477,7 @@ function advanceTurn() {
 }
 
 // --- 别馆与现金奖励瞬发逻辑 ---
-function triggerAnnexImmediateEffect(card) {
+function triggerAnnexImmediateEffect(card, selectedRoom) {
     if (card.annexName.includes("菜园")) {
         let redCount = player.annexes.filter(a => a.card.color === "artisan-red").length;
         addPlayerCash(redCount);
@@ -1614,29 +1493,17 @@ function triggerAnnexImmediateEffect(card) {
         addPlayerCash(purpleCount);
         logMessage("玩家", `祭坛效果：立刻获得当前紫色别馆数 ${purpleCount}F！`, "player");
     }
-    else if (card.annexName.includes("厢房")) {
-        let neutralRoom = rooms.find(r => r.key === 'neutral');
-        if (neutralRoom) {
-            neutralRoom.key = 'player';
+    else if (card.annexName.includes("厢房") || card.annexName.includes("客房服务")) {
+        const room = selectedRoom || buildRoomChoices(card)[0];
+        if (!room) {
+            logMessage("系统", "没有可放置标记的客房。", "system");
+        } else if (card.annexName.includes("厢房")) {
+            room.key = 'player';
             syncAIKeys();
-            logMessage("玩家", `厢房效果：你换掉了 ${neutralRoom.id} 号房的钥匙，它现在归你所有了！`, "player");
+            logMessage("玩家", `你用自己的钥匙替换了 ${room.id} 号房的中立钥匙。`, "player");
         } else {
-            logMessage("系统", "没有可替换的中立钥匙，厢房效果未触发。", "system");
-        }
-    }
-    else if (card.annexName.includes("客房服务")) {
-        let emptyRoom = rooms.find(r => isOpenRoom(r) && r.key === 'player' && !roomHasService(r));
-        if (emptyRoom) {
-            setRoomService(emptyRoom, 'player');
-            logMessage("玩家", `客房服务已布置在您的 ${emptyRoom.id} 号房间。`, "player");
-        } else {
-            let anyRoom = rooms.find(r => isOpenRoom(r) && !roomHasService(r));
-            if (anyRoom) {
-                setRoomService(anyRoom, 'player');
-                logMessage("玩家", `客房服务已布置在 ${anyRoom.id} 号房间。`, "player");
-            } else {
-                logMessage("系统", "所有开放客房都已有客房服务，效果未触发。", "system");
-            }
+            setRoomService(room, 'player');
+            logMessage("玩家", `已在 ${room.id} 号房布置客房服务。下次入住时收取服务费。`, "player");
         }
     }
     else if (card.annexName.includes("豪华吊灯") || card.annexName.includes("豪华餐厅") || card.annexName.includes("特大号床") || card.annexName.includes("凉亭") || card.annexName.includes("公园") || card.annexName.includes("马厩") || card.annexName.includes("杂货铺") || card.annexName.includes("主教区")) {
@@ -1655,16 +1522,6 @@ function triggerAnnexImmediateEffect(card) {
 
     if (card.annexName.includes("嘉年华摊位")) {
         logMessage("玩家", "嘉年华摊位开张：此后每当有嘉年华旅客入住旅馆，你将获得 3F。", "player");
-    } else if (card.annexName.includes("占卜帐篷")) {
-        let peek = travelerDeck.slice(-3).map(c => c.name).reverse().join("、") || "牌堆不足";
-        logMessage("玩家", `占卜帐篷查看牌堆顶：${peek}。`, "player");
-    } else if (card.annexName.includes("铁锤游戏")) {
-        addPlayerCash(4);
-        logMessage("玩家", "铁锤游戏立刻获得 4F。", "player");
-    } else if (card.annexName.includes("高台")) {
-        addPlayerCash(1);
-        if (bistro.length > 0) player.hand.push(bistro.pop());
-        logMessage("玩家", "高台获得 1F，并从小酒馆招来 1 名农民。", "player");
     } else if (card.annexName.includes("丝绸农场")) {
         let count = rooms.filter(r => r.key === 'player' && r.occupant).length;
         addPlayerCash(count * 3);
@@ -1687,20 +1544,6 @@ function triggerAnnexImmediateEffect(card) {
         player.checks += 1;
         logMessage("玩家", "【自制】交易所建成，立刻用 10F 买入 1 张支票。", "player");
         studyFollowExchange('player'); // 兑票动作：触发[书房]跟随
-    } else if (card.annexName.includes("刀靶")) {
-        // 飞刀手[刀靶]：建造时可对一名等级0旅客执行一次免费刺杀（不花帮工；尸体照常进未埋堆）
-        let spots = allOccupiedSpots().filter(s => getCardRank(s.occupant, 'kill') === 0 && s.occupant.role !== 'police');
-        if (spots.length > 0) {
-            let best = spots.reduce((m, s) => (s.occupant.loot || 0) > (m.occupant.loot || 0) ? s : m, spots[0]);
-            let victim = best.occupant;
-            best.clear();
-            victim.isDead = true;
-            player.corpses.push(victim);
-            logMessage("玩家", `[刀靶] 飞刀出手——免费刺杀了${best.label}的等级0旅客 ${victim.name}（尸体待埋葬）。`, "warn");
-            playEffect('kill', victim.name, document.getElementById(best.anchorId));
-        } else {
-            logMessage("系统", "[刀靶] 旅馆里没有等级0的旅客，免费刺杀未触发。", "system");
-        }
     }
 }
 
@@ -1710,86 +1553,80 @@ function initiateBribe() {
     pendingAction.type = 'bribe';
     logMessage("系统", "您选择了【拉拢帮凶】行动。请点击客房中的旅客或大堂酒馆的农民进行收买。", "system");
     renderUI();
-    
-    rooms.forEach(r => {
-        if (r.occupant) {
-            document.getElementById(`room-${r.id}`).classList.add('highlight');
-        }
-    });
-    showCancelButton();
+    showTargetPrompt();
 }
 
-function handleBribeSelect(card) {
+function peasantBribeLimit(seat) {
+    return seat.annexes.some(a => a.card.annexName.includes("啤酒厂")) ? 4 : 2;
+}
+
+function handleBribeSelect(card, count = 1) {
     if (pendingAction.type !== 'bribe' || warnIfAwaitingPayment()) return;
 
-    let hasShopkeeper = player.annexes.some(a => a.card.annexName.includes("商铺"));
-    let hasBrewer = player.annexes.some(a => a.card.annexName.includes("啤酒厂"));
-
     if (card.role === 'peasant') {
-        // 原版规则：一次「拉拢」从小酒馆带走 2 名农民（无需支付帮工牌）；拥有[啤酒厂]时最多 4 名
-        let maxTake = hasBrewer ? 4 : 2;
-        let take = bistro.slice(0, maxTake);
-        if (take.length === 0) {
-            logMessage("系统", "小酒馆里没有农民可以收买。", "warn");
-            cancelPendingAction();
-            return;
-        }
-        pendingAction.targets = take;
-        logMessage("玩家", `从小酒馆一次性收买了 ${take.length} 名农民（无需支付帮工牌）。`, "player");
+        if (!Number.isInteger(count) || count < 1 || count > Math.min(peasantBribeLimit(player), bistro.length)) return;
+        pendingAction.targets = bistro.slice(0, count);
         finishPlayerAction();
-    } else if (hasShopkeeper) {
+    } else if (player.annexes.some(a => a.card.annexName.includes("商铺"))) {
         toggleSelectedTarget(card);
     } else {
         pendingAction.targets = [card];
-        let actualCost = actionCostForTargets('bribe', card);
-        logMessage("玩家", `已选中拉拢目标：${card.name} (等级 ${getCardRank(card, 'bribe')})。需要支付 ${actualCost} 张帮工牌。`, "player");
-
-        if (actualCost === 0) {
-            finishPlayerAction();
-        } else {
-            requestPaymentCards(actualCost);
-        }
+        beginActionPayment(actionCostForTargets('bribe', card));
     }
 }
 
 // --- 夜晚动作：建造 (Build) ---
+// 钥匙和客房服务使用同一组八枚标记。埋入第一具尸体时，拖车归还标记。
+function remainingKeyCount(seat) {
+    const key = seat === player ? 'player' : seat.idx;
+    const used = rooms.reduce((n, room) => n + Number(room.key === key)
+        + Number(room.serviceOwner === key), 0);
+    return 8 - used - seat.annexes.filter(a => a.card.isTrailer && !a.buried.length).length;
+}
+
+function canBuildAnnex(card, seat = player) {
+    return !!card && card.role !== 'peasant' && card.role !== 'police' && !card.noAnnex
+        && (!card.isTrailer || remainingKeyCount(seat) > 0);
+}
+
+function validBuildTarget(card) {
+    if (!canBuildAnnex(card)) return false;
+    return player.hand.includes(card) || (!card.hasCoffee
+        && player.objects.some(o => o.effect === 'build_from_room')
+        && allOccupiedSpots().some(s => s.occupant === card));
+}
+
 function initiateBuild() {
     resetPendingAction();
     pendingAction.type = 'build';
     logMessage("系统", "您选择了【建造别馆】行动。请点击您手牌中的旅客卡牌（农民和警察无法被建造）。", "system");
     renderUI();
-    
-    player.hand.forEach(c => {
-        if (c.role !== 'peasant' && c.role !== 'police') {
-            document.getElementById(`hand-${c.id}`).classList.add('highlight');
-        }
-    });
-    if (objectEffects.buildFromRoom) {
-        rooms.forEach(r => {
-            if (r.occupant && r.occupant.role !== 'peasant' && r.occupant.role !== 'police') {
-                document.getElementById(`room-${r.id}`).classList.add('highlight');
-            }
-        });
-    }
-    showCancelButton();
+    showTargetPrompt();
+}
+
+function buildRoomChoices(card) {
+    if (remainingKeyCount(player) <= 0) return [];
+    if (card.annexName.includes("厢房")) return rooms.filter(r => r.key === 'neutral');
+    if (card.annexName.includes("客房服务")) return rooms.filter(r => isOpenRoom(r) && !roomHasService(r));
+    return [];
+}
+
+function chooseBuildRoom(room) {
+    if (!pendingAction.roomChoices?.includes(room)) return;
+    pendingAction.buildRoom = room;
+    delete pendingAction.roomChoices;
+    beginActionPayment(actionCostForTargets('build', pendingAction.targets));
 }
 
 function handleBuildSelect(card) {
     if (pendingAction.type !== 'build' || warnIfAwaitingPayment()) return;
-    if (card.role === 'peasant' || card.role === 'police') {
-        logMessage("系统", "农民和警察无法被改建为别馆！", "warn");
+    if (!validBuildTarget(card)) {
+        logMessage("系统", "请选择有别馆的旅客。建造拖车还需一枚空闲钥匙。", "warn");
         return;
     }
     pendingAction.targets = [card];
     
-    let actualCost = actionCostForTargets('build', card);
-    logMessage("玩家", `已选中建造目标：${card.name}。需要支付 ${actualCost} 张帮工牌。`, "player");
-    
-    if (actualCost === 0) {
-        finishPlayerAction();
-    } else {
-        requestPaymentCards(actualCost);
-    }
+    beginActionPayment(actionCostForTargets('build', card));
 }
 
 // --- 夜晚动作：刺杀 (Kill) ---
@@ -1798,43 +1635,29 @@ function initiateKill() {
     pendingAction.type = 'kill';
     logMessage("系统", "您选择了【刺杀房客】行动。请点击客房中的旅客进行谋杀。", "system");
     renderUI();
-    
-    rooms.forEach(r => {
-        if (r.occupant) {
-            document.getElementById(`room-${r.id}`).classList.add('highlight');
-        }
-    });
-    showCancelButton();
+    showTargetPrompt();
 }
 
 function handleKillSelect(card) {
-    if (pendingAction.type !== 'kill' || warnIfAwaitingPayment()) return;
+    if (pendingAction.type !== 'kill' || card.hasCoffee || warnIfAwaitingPayment()) return;
     
     let hasButcher = player.annexes.some(a => a.card.annexName.includes("肉铺"));
     if (hasButcher && card.role !== 'peasant') {
         toggleSelectedTarget(card);
     } else {
         pendingAction.targets = [card];
-        let actualCost = actionCostForTargets('kill', card);
-        logMessage("玩家", `已选中暗杀目标：${card.name} (等级 ${getCardRank(card, 'kill')})。需要支付 ${actualCost} 张帮工牌。`, "player");
-        
-        if (actualCost === 0) {
-            finishPlayerAction();
-        } else {
-            requestPaymentCards(actualCost);
-        }
+        beginActionPayment(actionCostForTargets('kill', card));
     }
 }
 
 // --- 夜晚动作：埋葬 (Bury) ---
 function initiateBury() {
     resetPendingAction();
-    pendingAction.type = 'bury';
-    
     if (player.corpses.length === 0) {
-        logMessage("系统", "您面前没有任何死尸需要埋葬！", "warn");
+        document.getElementById('action-box-desc').textContent = '你没有待埋葬的尸体，请选择其他行动。';
         return;
     }
+    pendingAction.type = 'bury';
     
     let hasArchbishop = player.annexes.some(a => a.card.annexName.includes("地下墓室"));
     if (hasArchbishop) {
@@ -1844,91 +1667,68 @@ function initiateBury() {
     }
     
     renderUI();
-    player.corpses.forEach(c => {
-        document.getElementById(`corpse-${c.id}`).classList.add('highlight');
-    });
-    showCancelButton();
+    showTargetPrompt();
 }
 
-function handleCorpseSelect(corpseCard) {
-    if (pendingAction.type !== 'bury' || warnIfAwaitingPayment()) return;
-    
-    let hasArchbishop = player.annexes.some(a => a.card.annexName.includes("地下墓室"));
-    // 大胡子女士必须单独埋进【对手】别馆并与馆主平分——不能进大主教批量自埋路径
-    if (hasArchbishop && corpseCard.specialBurial !== 'bearded') {
-        toggleSelectedTarget(corpseCard);
-    } else {
-        pendingAction.targetCorpse = corpseCard;
-        // 寻找有容量空位的别馆（占用中的拖车不能埋——原版只允许"无人占用的拖车"）
-        let availableSlots = [];
-        let isBearded = corpseCard.specialBurial === 'bearded';
-        let need = burialSlotsNeeded(corpseCard); // 侏儒占 0：即使别馆满了也能侧放
-        if (!isBearded) {
-            player.annexes.forEach((annex, index) => {
-                if (annex.card.isTrailer && annex.occupant) return;
-                let maxBurial = getAnnexCapacity(annex.card);
-                if (effectiveBuried(annex) + need <= maxBurial) availableSlots.push(index);
-            });
-        }
-        // 对手的别馆也可以埋（平分赃款）；大胡子女士只能埋别人家
-        let uncleSlotAvailable = aiUncles.some(u => (u.annexes || []).some(a =>
-            !(a.card.isTrailer && a.occupant) && effectiveBuried(a) + need <= getAnnexCapacity(a.card)));
-
-        if (availableSlots.length === 0 && !uncleSlotAvailable) {
-            logMessage("系统", isBearded ? "大胡子女士必须埋进对手的别馆，但对手没有空位——无法埋葬！" : "所有别馆全满，没有空间埋这具尸体！", "warn");
-            cancelPendingAction();
-            return;
-        }
-
-        logMessage("系统", isBearded
-            ? "大胡子女士必须埋进【对手】的别馆（平分赃款）。请点击对手牌桌上的别馆。"
-            : "已选定一具尸体。点击你的别馆，或对手牌桌上的别馆（与对方平分赃款）。", "system");
-        renderUI(); // 让对手牌桌的可埋别馆亮起
-        document.querySelectorAll('.annex-slot-container').forEach((el, idx) => {
-            if (availableSlots.includes(idx)) el.classList.add('highlight');
-        });
-    }
-}
-
-function handleAnnexSlotSelect(index) {
-    if (pendingAction.type !== 'bury' || !pendingAction.targetCorpse || warnIfAwaitingPayment()) return;
-
-    let targetSlot = player.annexes[index];
-    if (!targetSlot) return;
-    if (pendingAction.targetCorpse && pendingAction.targetCorpse.specialBurial === 'bearded') {
-        logMessage("系统", "大胡子女士必须埋进【对手】的别馆（点击对手牌桌）。", "warn");
+function handleCorpseSelect(corpse) {
+    if (pendingAction.type !== 'bury' || warnIfAwaitingPayment() || pendingAction.targetCorpse) return;
+    if (player.annexes.some(a => a.card.annexName.includes("地下墓室")) && player.corpses.length > 1) {
+        toggleSelectedTarget(corpse);
         return;
     }
-    if (targetSlot.card.isTrailer && targetSlot.occupant) {
-        logMessage("系统", "拖车里还住着旅客，不能往下埋尸（原版：仅限无人占用的拖车）。", "warn");
-        return;
-    }
-    let corpse = pendingAction.targetCorpse;
-    let maxBurial = getAnnexCapacity(targetSlot.card);
-    let needed = burialSlotsNeeded(corpse); // 双胞胎占 2、侏儒占 0（满别馆也可侧放）
-    if (effectiveBuried(targetSlot) + needed > maxBurial) {
-        logMessage("系统", needed === 2 ? "双胞胎必须埋在至少有 2 个空位的别馆下。" : "这个别馆已经没有空余埋尸容量。", "warn");
-        return;
-    }
-
     pendingAction.targets = [corpse];
-    pendingAction.target = {
-        corpse: corpse,
-        annexIndex: index
-    };
-    
-    let actualCost = actionCostForTargets('bury', corpse);
-    logMessage("玩家", `准备将尸体埋入 [${player.annexes[index].card.annexName}] 下。需要支付 ${actualCost} 张帮工牌。`, "player");
-    
-    if (actualCost === 0) {
-        finishPlayerAction();
-    } else {
-        requestPaymentCards(actualCost);
-    }
+    promptBurialSlot();
+}
+
+// Reservations are provisional until the whole action, including payment, is confirmed.
+function burialSlot({ uncleIdx, annexIndex }) {
+    const owner = uncleIdx === undefined ? player : aiUncles[uncleIdx];
+    return owner?.annexes[annexIndex];
+}
+function canReserveBurial(slot, corpse, isOwn, reservations = pendingAction.burials || []) {
+    if (!slot || !corpse || (isOwn && corpse.specialBurial === 'bearded')) return false;
+    if (slot.card.isTrailer && slot.occupant) return false;
+    const reserved = reservations.reduce((count, plan) =>
+        count + (burialSlot(plan) === slot ? burialSlotsNeeded(plan.corpse) : 0), 0);
+    return effectiveBuried(slot) + reserved + burialSlotsNeeded(corpse) <= getAnnexCapacity(slot.card);
+}
+function validBurialPlan() {
+    const { burials, targets } = pendingAction;
+    if (!burials?.length || burials.length !== targets.length || new Set(targets).size !== targets.length) return false;
+    return burials.every((plan, i) => plan.corpse === targets[i] && player.corpses.includes(plan.corpse)
+        && canReserveBurial(burialSlot(plan), plan.corpse, plan.uncleIdx === undefined, burials.slice(0, i)));
+}
+function promptBurialSlot() {
+    const plan = pendingAction.burials ??= [];
+    const corpse = pendingAction.targetCorpse = pendingAction.targets[plan.length];
+    const own = player.annexes.some(slot => canReserveBurial(slot, corpse, true));
+    const away = aiUncles.some(u => u.annexes.some(slot => canReserveBurial(slot, corpse, false)));
+    if (!own && !away && !plan.length) return cancelPendingAction(`没有可安葬${cardName(corpse)}的别馆。`);
+    const count = pendingAction.targets.length;
+    const hint = !own && !away ? '没有合适的空位，请退回上一步。'
+        : !own ? '选择对手的别馆，双方平分收益。' : away ? '选择自己的别馆，或与对手平分收益。' : '选择自己的别馆。';
+    renderUI();
+    setActionPanel(`${cardName(corpse)} · 选择别馆${count > 1 ? ' ' + (plan.length + 1) + '/' + count : ''}`, hint, true);
+    const area = document.getElementById('interactive-actions');
+    area.classList.remove('hidden');
+    area.innerHTML = `<div style="display:flex;gap:8px">${plan.length ? '<button class="btn btn-secondary" onclick="pendingAction.burials.pop();promptBurialSlot()">上一步</button>' : ''}
+        <button class="btn btn-secondary" onclick="cancelPendingAction()">取消行动</button></div>`;
+    revealTarget('.annex-slot-container.highlight, .uncle-annex-chip.highlight');
+}
+function handleAnnexSlotSelect(annexIndex, uncleIdx) {
+    const corpse = pendingAction.targetCorpse;
+    if (pendingAction.type !== 'bury' || !corpse || warnIfAwaitingPayment()) return;
+    const plan = { corpse, annexIndex, uncleIdx };
+    if (!canReserveBurial(burialSlot(plan), corpse, uncleIdx === undefined)) return;
+    pendingAction.burials.push(plan);
+    if (pendingAction.burials.length < pendingAction.targets.length) return promptBurialSlot();
+    pendingAction.target = plan;
+    pendingAction.targetCorpse = null;
+    beginActionPayment(actionCostForTargets('bury', pendingAction.targets));
 }
 
 // --- 支付环节交互 ---
-function requestPaymentCards(cost) {
+function beginActionPayment(cost) {
     let blockedIds = new Set();
     if (pendingAction.type === 'build') {
         pendingAction.targets.forEach(t => blockedIds.add(t.id));
@@ -1936,40 +1736,92 @@ function requestPaymentCards(cost) {
     let availableHelpers = player.hand.filter(c => !blockedIds.has(c.id));
 
     if (availableHelpers.length < cost) {
-        logMessage("系统", "您手牌中的帮工数量不足，无法支付本次行动费用！", "warn");
-        cancelPendingAction();
+        const hint = `需要 ${cost} 张帮工牌，当前可用 ${availableHelpers.length} 张。请另选目标。`;
+        logMessage("系统", hint, "warn");
+        cancelPendingAction(hint);
         return;
     }
-    
-    pendingAction.cost = cost;
-    pendingAction.selectedHelpers = [];
-    
-    document.querySelectorAll('#player-hand .card').forEach(el => {
-        let cardId = el.id.replace('hand-', '');
-        let card = player.hand.find(c => c.id === cardId);
-        if (!card) return;
 
-        el.onclick = null;
-        if (blockedIds.has(card.id)) {
-            el.classList.add('payment-blocked');
+    const { type, targets } = pendingAction;
+    // 在扣费前选择标记位置，中途取消不会改变客房或手牌。
+    if (type === 'build' && !pendingAction.buildRoom) {
+        const choices = buildRoomChoices(targets[0]);
+        if (choices.length > 1) {
+            pendingAction.roomChoices = choices;
+            const service = targets[0].annexName.includes("客房服务");
+            renderUI();
+            setActionPanel(service ? '布置客房服务' : '领取客房钥匙',
+                service ? '请选择一间尚无服务的开放客房，可以选他人的房间。' : '请选择一间中立客房，替换它的白色钥匙。', true);
+            const area = document.getElementById('interactive-actions');
+            area.classList.remove('hidden');
+            area.innerHTML = '<button class="btn btn-secondary" onclick="cancelPendingAction()">取消行动</button>';
+            revealTarget('.room-door.highlight');
             return;
         }
-        el.classList.add('highlight');
-        el.onclick = () => selectHelperCard(card);
-    });
-    
+        pendingAction.buildRoom = choices[0];
+    }
+
+    // 扩展 p.13 的熊笼也可选择不使用。
+    const optional = ['bribe', 'build', 'bury', 'kill'].includes(type);
+    const fullCost = rawActionCost(type, targets);
+    const maxCost = optional ? Math.min(fullCost, availableHelpers.length) : cost;
+    if (!cost && maxCost <= 0) {
+        finishPlayerAction();
+        return;
+    }
+
+    pendingAction.cost = cost;
+    pendingAction.maxCost = maxCost;
+    pendingAction.selectedHelpers = [];
+    const roomHint = pendingAction.buildRoom ? ` · ${pendingAction.buildRoom.id} 号房` : '';
+    setActionPanel('支付帮工牌', `目标 · ${targets.map(cardName).join('、')}${roomHint}`, true);
+    renderUI();
     renderInteractivePaymentArea();
+    revealTarget('#player-hand .card.highlight');
+}
+
+function optionalReturnAnnex() {
+    const name = {bury: '小教堂', bribe: '密室'}[pendingAction.type];
+    return name && player.annexes.some(a => a.card.annexName.includes(name)) ? name : '';
+}
+function returnOptions() {
+    const annex = optionalReturnAnnex();
+    if (!annex || objectEffects.returnHelpersFor[pendingAction.type]) return '';
+    pendingAction.releaseHelpers ??= new Set();
+    return pendingAction.selectedHelpers.map((helper, i) => helper.aptitude === pendingAction.type ? '' :
+        `<label class="chapel-option"><input type="checkbox" ${pendingAction.releaseHelpers.has(helper.id) ? '' : 'checked'}
+            onchange="toggleHelperReturn(${i}, this.checked)">${annex}保留${cardName(helper)}（第 ${i+1} 张）</label>`).join('');
+}
+function toggleHelperReturn(index, keep) {
+    const id = pendingAction.selectedHelpers[index].id;
+    if (keep) pendingAction.releaseHelpers.delete(id);
+    else pendingAction.releaseHelpers.add(id);
+    const card = pendingAction.selectedHelpers[index];
+    const el = document.getElementById('hand-' + id);
+    el.dataset.outcome = paymentOutcome(card);
+    el.setAttribute('aria-description', el.dataset.outcome);
+}
+
+function paymentOutcome(card) {
+    const type = pendingAction.type;
+    if (card.aptitude === type) return '特长回手';
+    if (optionalReturnAnnex() && !pendingAction.releaseHelpers?.has(card.id)) return '别馆回手';
+    if (player.objects.some(o => o.effect === uncleReturnObjectEffect(type))) return '可用道具';
+    return card.role === 'peasant' ? '回酒馆' : '离店';
 }
 
 function renderInteractivePaymentArea() {
     const area = document.getElementById('interactive-actions');
     area.classList.remove('hidden');
-    let helperNames = pendingAction.selectedHelpers.map(h => h.name).join(", ") || "未选择";
+    let helperNames = pendingAction.selectedHelpers.map(cardName).join("、") || "尚未选择";
+    const { cost, maxCost, selectedHelpers } = pendingAction;
+    const required = cost === maxCost ? cost : `${cost}–${maxCost}`;
     
     area.innerHTML = `
         <div style="font-size: 13px; margin-bottom: 10px;">
-            <div>已选择帮手: <strong style="color: #ef5350;">${helperNames}</strong></div>
-            <div>还需要选择: <strong>${pendingAction.cost - pendingAction.selectedHelpers.length}</strong> 张牌</div>
+            <div>已选 ${selectedHelpers.length} / ${required} 张 · <strong>${helperNames}</strong></div>
+            ${returnOptions()}
+            ${cost < maxCost ? '<div>可放弃别馆折扣，多打出帮工。</div>' : ''}
         </div>
         <div style="display: flex; gap: 8px;">
             <button class="btn btn-secondary" onclick="cancelPendingAction()">取消行动</button>
@@ -1977,7 +1829,7 @@ function renderInteractivePaymentArea() {
         </div>
     `;
     
-    if (pendingAction.selectedHelpers.length === pendingAction.cost) {
+    if (selectedHelpers.length >= cost && selectedHelpers.length <= maxCost) {
         document.getElementById('btn-confirm-action').disabled = false;
     }
 }
@@ -1990,71 +1842,92 @@ function selectHelperCard(card) {
         return;
     }
     
+    const el = document.getElementById('hand-' + card.id);
     let isSelected = pendingAction.selectedHelpers.some(h => h.id === card.id);
     
     if (isSelected) {
         pendingAction.selectedHelpers = pendingAction.selectedHelpers.filter(h => h.id !== card.id);
-        document.getElementById(`hand-${card.id}`).classList.remove('selected');
+        el.classList.remove('selected');
+        el.setAttribute('aria-pressed', 'false');
     } else {
-        if (pendingAction.selectedHelpers.length < pendingAction.cost) {
+        if (pendingAction.selectedHelpers.length < pendingAction.maxCost) {
             pendingAction.selectedHelpers.push(card);
-            document.getElementById(`hand-${card.id}`).classList.add('selected');
+            el.classList.add('selected');
+            el.setAttribute('aria-pressed', 'true');
         }
     }
     
     renderInteractivePaymentArea();
 }
 
-function showCancelButton() {
+function showTargetPrompt() {
+    const prompts = {
+        bribe: ['拉拢帮凶', bistro.length ? '选择一位旅客，或从小酒馆拉拢农民。' : '选择高亮客房中的一位旅客。', '.room-door.highlight, .annex-slot-container.highlight, .uncle-annex-chip.highlight, #peasant-bribe-list button'],
+        kill: ['刺杀旅客', '选择高亮区域中的一位旅客。', '.room-door.highlight, .annex-slot-container.highlight, .uncle-annex-chip.highlight, #peasant-bribe-list button'],
+        build: ['建造别馆', player.objects.some(o => o.effect === 'build_from_room') ? '选择手牌建造，或使用独轮车建造高亮客房、拖车中旅客的别馆。' : '选择一张高亮的旅客牌建造别馆。', '#player-hand .card.highlight, .room-door.highlight, .annex-slot-container.highlight, .uncle-annex-chip.highlight'],
+        bury: ['埋藏尸体', player.corpses.length > 1 && discCount('地下墓室') ? '可选择多具尸体，再为每具指定别馆。' : '选择待埋葬的尸体，再选择别馆。', '#player-corpses .card.highlight']
+    };
+    const [title, hint, selector] = prompts[pendingAction.type];
+    if (!document.querySelector(selector)) {
+        cancelPendingAction(pendingAction.type === 'build' ? '暂无可建造的旅客。请先拉拢带有别馆的旅客。' : '当前没有可选目标，请选择其他行动。');
+        return;
+    }
+    setActionPanel(title, hint, true);
     const area = document.getElementById('interactive-actions');
     area.classList.remove('hidden');
     area.innerHTML = `
         <button class="btn btn-secondary" onclick="cancelPendingAction()">取消行动</button>
     `;
+    revealTarget(selector);
 }
 
 // --- 夜晚操作：洗钱 (Pass/Launder) ---
 function initiateLaunder() {
     resetPendingAction();
     pendingAction.type = 'launder';
-    
-    document.getElementById('launder-cash-display').innerText = player.cash;
-    document.getElementById('launder-checks-display').innerText = player.checks;
+    pendingAction.checkDelta = 0;
+    renderLaunderPreview();
     document.getElementById('launder-modal').classList.remove('hidden');
 }
 
+function renderLaunderPreview() {
+    const delta = pendingAction.checkDelta;
+    document.getElementById('launder-cash-display').textContent = player.cash - 10 * delta;
+    document.getElementById('launder-checks-display').textContent = player.checks + delta;
+    const confirm = document.getElementById('launder-confirm');
+    if (confirm) confirm.textContent = !delta ? '直接跳过' : `确认${delta > 0 ? '购买' : '兑现'} ${Math.abs(delta)} 张支票`;
+}
+
 function adjustLaunder(type) {
-    if (type === 'buy-check') {
-        if (player.cash >= 10) {
-            player.cash -= 10;
-            player.checks += 1;
-            logMessage("玩家", "你兑换了 10F 现金换取了 1 张 10F 支票。", "player");
-            studyFollowExchange('player'); // 名流[书房]：其他拥有者可跟随兑票
-        } else {
-            logMessage("系统", "现金不足 10F，无法购买支票！", "warn");
-        }
-    } 
-    else if (type === 'sell-check') {
-        if (player.checks >= 1) {
-            if (player.cash + 10 <= 40) {
-                player.checks -= 1;
-                player.cash += 10;
-                logMessage("玩家", "你将 1 张 10F 支票兑现为 10F 现金。", "player");
-            } else {
-                logMessage("系统", "现金轨道不能超过 40F，无法继续兑现！", "warn");
-            }
-        } else {
-            logMessage("系统", "支票不足，无法兑现！", "warn");
-        }
-    }
-    document.getElementById('launder-cash-display').innerText = player.cash;
-    document.getElementById('launder-checks-display').innerText = player.checks;
+    if (pendingAction.type !== 'launder') return;
+    const delta = pendingAction.checkDelta + (type === 'buy-check' ? 1 : -1);
+    const cash = player.cash - 10 * delta;
+    if (cash < 0 || cash > 40 || player.checks + delta < 0) return;
+    pendingAction.checkDelta = delta;
+    renderLaunderPreview();
+}
+
+function cancelLaunder() {
+    if (pendingAction.type !== 'launder') return;
+    document.getElementById('launder-modal').classList.add('hidden');
+    cancelPendingAction();
 }
 
 function confirmLaunder() {
+    if (pendingAction.type !== 'launder') return;
     document.getElementById('launder-modal').classList.add('hidden');
-    logMessage("玩家", "洗钱结束，本回合 Pass 并结束行动。", "player");
-    playEffect('launder', '', document.querySelector('.player-wealth-box'));
+    const delta = pendingAction.checkDelta;
+    if (delta) {
+        player.cash -= 10 * delta;
+        player.checks += delta;
+        const detail = delta > 0 ? `花费 ${10 * delta}F 购买 ${delta} 张支票` : `兑现 ${-delta} 张支票，获得 ${-10 * delta}F`;
+        logMessage("玩家", `${detail}。`, "player");
+        playEffect('launder', delta > 0 ? '支票 +' + delta : '现金 +' + (-delta * 10) + 'F', document.querySelector('.player-wealth-box'));
+        if (delta > 0) studyFollowExchange('player');
+    } else {
+        logMessage("玩家", "跳过本次行动。", "player");
+    }
+    if (!spectatorMode) window.InnLedger?.action(pendingAction, player);
     resetPendingAction();
     advanceTurn();
 }
@@ -2086,8 +1959,7 @@ const AI_PROFILES = {
     mastermind: { kill: 1.15, bribe: 1.0, room: 1.0, service: 1.0, deny: 1.0, launderAt: 32, synergy: 1.0 },
     // 学习叔叔：先由 ml/alphazero_long_train.js 做 AlphaZero 风格长训，
     // 再用 ml/opt_ml_uncle.js 在当前真实 AI 引擎上做 ES 增量训练。
-    // 修正版训练器复测：4人局 AI 财富份额44.9% vs主线41.7%，分摊平局后夺魁70.1% vs58.5%。
-    // 每配置360局固定种子；人类席位只pass，非真人胜率，详见 ml/pr8-validation.json。
+    // 历史版本评估见主线 ml/pr8-validation.json，规则变动后需重新测试。
     ml: {
         kill: 0.857, bribe: 1.016, room: 1.609, service: 1.119, deny: 0.96, launderAt: 24, synergy: 0.336,
         phase: {
@@ -2171,6 +2043,16 @@ function uncleNetCost(self, type, card) {
 function uncleCanPay(self, cost, excludeId) {
     return self.hand.filter(c => c.id !== excludeId).length >= cost;
 }
+// 多目标只享受一份行动折扣。优先目标付不起时，跳过它继续看后面较低等级的旅客。
+function affordableSpots(self, type, ranked) {
+    let budget = self.hand.length + uncleActionDiscount(self, type);
+    return ranked.filter(spot => {
+        const rank = getCardRank(spot.occupant, type);
+        if (rank > budget) return false;
+        budget -= rank;
+        return true;
+    });
+}
 function uncleReturnObjectEffect(type) {
     return ({ build: 'return_build', bribe: 'return_bribe', kill: 'return_kill', bury: 'return_bury' })[type];
 }
@@ -2233,7 +2115,7 @@ function uncleAnnexImmediateEffect(self, card) {
     if (card.annexName.includes("菜园")) addUncleCash(self, colorCount("artisan-red"));
     else if (card.annexName.includes("报摊")) addUncleCash(self, colorCount("merchant-blue"));
     else if (card.annexName.includes("祭坛")) addUncleCash(self, colorCount("religious-purple"));
-    else if (card.annexName.includes("厢房")) {
+    else if (card.annexName.includes("厢房") && remainingKeyCount(self) > 0) {
         let neutralRoom = rooms.find(r => r.key === 'neutral');
         if (neutralRoom) { neutralRoom.key = selfKey; syncAIKeys(); }
     }
@@ -2241,40 +2123,22 @@ function uncleAnnexImmediateEffect(self, card) {
     else if (card.annexName.includes("特大号床")) addUncleCash(self, 6);
     else if (card.annexName.includes("豪华餐厅")) addUncleCash(self, 9);
     else if (card.annexName.includes("凉亭")) addUncleCash(self, 18);
-    else if (card.annexName.includes("公园") || card.annexName.includes("马厩") || card.annexName.includes("杂货铺") || card.annexName.includes("主教区") || card.annexName.includes("铁锤游戏") || card.annexName.includes("档案室")) addUncleCash(self, 4);
+    else if (card.annexName.includes("公园") || card.annexName.includes("马厩") || card.annexName.includes("杂货铺") || card.annexName.includes("主教区") || card.annexName.includes("档案室")) addUncleCash(self, 4);
     else if (card.annexName.includes("马车站")) addUncleCash(self, 6);
     else if (card.annexName.includes("珠宝室")) addUncleCash(self, 8);
     else if (card.annexName.includes("交易所") && self.cash >= 10) {
         self.cash -= 10; self.checks += 1;
-        studyFollowExchange(self); // 兑票动作：触发[书房]跟随
     }
-    else if (card.annexName.includes("客房服务")) {
+    else if (card.annexName.includes("客房服务") && remainingKeyCount(self) > 0) {
         let room = rooms.find(r => isOpenRoom(r) && r.key === selfKey && !roomHasService(r))
             || rooms.find(r => isOpenRoom(r) && !roomHasService(r));
         if (room) { setRoomService(room, selfKey); syncAIKeys(); }
-    }
-    else if (card.annexName.includes("高台")) {
-        addUncleCash(self, 1);
-        if (bistro.length > 0) self.hand.push(bistro.pop());
     }
     else if (card.annexName.includes("丝绸农场")) {
         addUncleCash(self, rooms.filter(r => r.key === selfKey && r.occupant).length * 3);
     }
     else if (card.annexName.includes("酒桶")) {
         addUncleCash(self, rooms.filter(r => r.key === 'neutral' && r.occupant).length * 3);
-    }
-    else if (card.annexName.includes("刀靶")) {
-        // 飞刀手[刀靶]：建造时免费刺杀一名等级0旅客（尸体进叔叔的未埋堆）
-        let spots = allOccupiedSpots().filter(s => getCardRank(s.occupant, 'kill') === 0 && s.occupant.role !== 'police');
-        if (spots.length > 0) {
-            let best = spots.reduce((m, s) => (s.occupant.loot || 0) > (m.occupant.loot || 0) ? s : m, spots[0]);
-            let victim = best.occupant;
-            best.clear();
-            victim.isDead = true;
-            self.corpses.push(victim);
-            logMessage("AI", `${self.name}的[刀靶]飞刀出手——免费刺杀了${best.label}的 ${victim.name}（尸体待埋）。`, "ai");
-            playEffect('kill', victim.name, document.getElementById(best.anchorId));
-        }
     }
 }
 // 别馆「建造时确定的即时现金」——这部分任何阶段都全额值钱（与慢回报引擎区分开）
@@ -2284,15 +2148,15 @@ function annexInstantCash(card) {
     if (an.includes("豪华餐厅")) return 9;
     if (an.includes("珠宝室")) return 8;
     if (an.includes("特大号床") || an.includes("马车站")) return 6;
-    if (an.includes("豪华吊灯") || an.includes("铁锤游戏") || an.includes("档案室")
+    if (an.includes("豪华吊灯") || an.includes("档案室")
         || an.includes("公园") || an.includes("杂货铺") || an.includes("主教区") || an.includes("马厩")) return 4;
-    if (an.includes("高台")) return 1;
     return 0;
 }
 
 // 长线思维③：建造估值 = 即时现金 + 每轮收益×剩余轮数(折现) + 折扣×预期使用次数 + 终局加成
 // → 前期(剩余轮数多)引擎建筑自然胜出，终局只有即时现金还值钱——AI 自己会"知道什么牌前期建"
 function annexBuildValue(self, card) {
+    if (!canBuildAnnex(card, self)) return 0;
     let an = card.annexName || '';
     let selfKey = seatKeyOf(self);
     let prof = AI_PROFILES[self.difficulty] || AI_PROFILES.mastermind;
@@ -2302,7 +2166,7 @@ function annexBuildValue(self, card) {
     // ── 每轮收益类（引擎）：价值 = 每轮收益 × 剩余轮数 × 0.85（执行折扣） ──
     if (an.includes("花园")) v += 2 * R * 0.85;
     if (an.includes("客房服务")) v += 1.3 * R * 0.85;          // 平均住客等级 ≈1.3
-    if (an.includes("酒厂")) v += Math.min(1, self.hand.length / 3) * R * 0.8; // 手牌越多省得越多
+    if (isDistillery(an)) v += Math.min(1, self.hand.length / 3) * R * 0.8;
     if (card.isTrailer) v += 1 * R * 0.7;                       // 拖车 1F/晨 + 上面已算容量
     if (an.includes("嘉年华摊位") && expansionOptions.carnies) v += 1.2 * R * 0.6;
 
@@ -2335,14 +2199,13 @@ function annexBuildValue(self, card) {
     else if (an.includes("豪华餐厅")) instant = 9;
     else if (an.includes("珠宝室")) instant = 8;
     else if (an.includes("特大号床") || an.includes("马车站")) instant = 6;
-    else if (an.includes("豪华吊灯") || an.includes("铁锤游戏") || an.includes("档案室")) instant = 4;
+    else if (an.includes("豪华吊灯") || an.includes("档案室")) instant = 4;
     if (an.includes("议事厅")) v += (self.checks + R / 3) * 2 * 0.7;
-    if (an.includes("画廊")) v += new Set(self.annexes.map(x => x.card.color)).size * 2 * 0.7;
+    if (an.includes("画廊")) v += annexColorCount(self) * 2 * 0.7;
     v += instant * 0.9;
     if (an.includes("厢房") && rooms.some(r => r.key === 'neutral')) v += 1.5 * R * 0.5; // 多一间房=每轮多租金/猎物
     if (an.includes("丝绸农场")) v += rooms.filter(r => r.key === selfKey && r.occupant).length * 3 * 0.9;
     if (an.includes("酒桶")) v += rooms.filter(r => r.key === 'neutral' && r.occupant).length * 3 * 0.9;
-    if (an.includes("刀靶") && allOccupiedSpots().some(s => getCardRank(s.occupant, 'kill') === 0 && s.occupant.role !== 'police')) v += 3;
     return v;
 }
 
@@ -2432,10 +2295,7 @@ function updateCommentaryBox() {
     if (!current || !feed) return;
     if (box) box.classList.toggle('muted', !liveCastEnabled);
     if (!liveCastEnabled) {
-        current.innerHTML = `
-            <div class="cast-kicker">旁白已关闭</div>
-            <div class="cast-main">打开“旁白分析开启”后，我会继续预测 AI 的下一步和理由。</div>
-        `;
+        current.innerHTML = '';
         feed.innerHTML = '';
         return;
     }
@@ -2482,8 +2342,6 @@ function planActionLabel(plan) {
         bury: '埋尸',
         multi_bury: '连续埋尸',
         build: '建造别馆',
-        room: '占房',
-        room_service: '布置客房服务',
         launder: '洗钱',
         pass: '观望'
     })[plan.type] || plan.type;
@@ -2501,8 +2359,6 @@ function planTargetText(plan) {
     if (plan.type === 'bury' && plan.corpse) return `${cardName(plan.corpse)}（${plan.corpse.loot}F）`;
     if (plan.type === 'multi_bury' && plan.burials) return plan.burials.map(b => cardName(b.corpse)).join('、');
     if (plan.type === 'build' && plan.card) return `${annexLabel(plan.card)} / ${cardName(plan.card)}`;
-    if (plan.type === 'room' && rooms.find(r => r.key === 'neutral')) return `${rooms.find(r => r.key === 'neutral').id} 号中立房`;
-    if (plan.type === 'room_service' && plan.room) return `${plan.room.id} 号房`;
     if (plan.type === 'launder') return '10F 现金换 1 张支票';
     if (plan.type === 'peasants') return '小酒馆里的农民';
     return '';
@@ -2536,8 +2392,6 @@ function planReasonText(self, plan, ctx) {
     if (plan.type === 'bury') return `手里有 ${self.corpses.length} 具未埋尸体，${ctx.policeLurking ? '清晨要调查，先降风险' : '现在埋掉能把油水落袋'}。`;
     if (plan.type === 'multi_bury') return `地下墓室允许一次埋多具尸体，能集中落袋并显著降低警察风险。`;
     if (plan.type === 'build') return `这张牌能建成 ${target}，当前阶段更看重长期引擎和埋尸空间。`;
-    if (plan.type === 'room') return `还有中立客房可抢，占下来会增加后续入住、租金和目标控制权。`;
-    if (plan.type === 'room_service') return `名下有空房还没服务，布置后每轮能更稳定地产生收入。`;
     if (plan.type === 'launder') return `现金已到 ${self.cash}F，接近或超过安全线，把 10F 换成支票能避免现金上限浪费。`;
     return `候选动作的收益都不够好，暂时保留帮工和现金更稳。`;
 }
@@ -2565,70 +2419,22 @@ function castPlanAnalysis(self, plans, plan, ctx) {
 
 function aiStrategicAction(self) {
     self = self || ai;
+    const checksBefore = self.checks;
     let selfKey = seatKeyOf(self);
     let selfName = seatNameOf(self);
     if (!self.name) self.name = selfName;
     let prof = AI_PROFILES[self.difficulty] || AI_PROFILES.mastermind;
     let pm = (prof.phase && prof.phase[getRoundPhase()]) || PHASE_MOD[getRoundPhase()];
     let occupied = allOccupiedSpots(); // 客房 + 拖车住客（原版：拖车视同客房，可被刺杀/拉拢）
-    let neutralRoom = rooms.find(r => r.key === 'neutral');
-    let myOpenRooms = rooms.filter(r => isOpenRoom(r) && r.key === selfKey);
-    let unservicedMine = myOpenRooms.find(r => !roomHasService(r));
     const isOpp = s => s.ownerKey !== selfKey && s.ownerKey !== 'neutral' && s.ownerKey !== 'closed';
     const lateGame = getRoundPhase() === 'late';
-    // 道具[毒药]：黄昏免费毒杀大堂里油水最高的住客（非咖啡免疫），尸体归己——白嫖一具高油水尸体
-    if ((self.objects || []).some(o => o.effect === 'poison')) {
-        let pc = occupied.filter(s => !s.occupant.hasCoffee).sort((a, b) => (b.occupant.loot || 0) - (a.occupant.loot || 0));
-        if (pc[0] && (pc[0].occupant.loot || 0) >= 12 && uncleConsumeObject(self, 'poison')) {
-            let victim = pc[0].occupant;
-            pc[0].clear();
-            victim.isDead = true;
-            (self.corpses = self.corpses || []).push(victim);
-            logMessage("AI", `${self.name}用[毒药]毒杀了油水最高的 ${victim.name}（${victim.loot}F），尸体归他。`, "warn");
-            occupied = allOccupiedSpots(); // 毒杀后刷新大堂占位
-        }
-    }
-    let policeLurking = occupied.some(s => s.occupant.role === 'police');
-    // 道具：[咖啡]招待大堂里等级最高的住客（1F×等级，不占行动；该住客随后不能被下毒）
-    let coffeeCands = occupied.map(s => s.occupant).filter(c => getCardRank(c, 'bribe') >= 1 && !c.hasCoffee);
-    if (coffeeCands.length > 0 && (self.objects || []).some(o => o.effect === 'coffee')) {
-        let best = coffeeCands.reduce((m, c) => getCardRank(c, 'bribe') > getCardRank(m, 'bribe') ? c : m, coffeeCands[0]);
-        if (uncleConsumeObject(self, 'coffee')) {
-            best.hasCoffee = true;
-            addUncleCash(self, getCardRank(best, 'bribe'));
-            logMessage("AI", `${self.name}用[咖啡]招待了 ${best.name}，立得 ${getCardRank(best, 'bribe')}F。`, "ai");
-        }
-    }
-    // 道具[举报信]：黄昏强制本轮调查——对手有≥2 具未埋尸体而自己一具都没有时打出，专坑对手
-    if ((self.objects || []).some(o => o.effect === 'force_police') && !roundEffects.forceInvestigation) {
-        let myUnburied = (self.corpses || []).length;
-        let oppUnburied = (player.corpses || []).length + aiUncles.filter(u => u !== self).reduce((s, u) => s + (u.corpses || []).length, 0);
-        if (oppUnburied >= 2 && myUnburied === 0 && !policeLurking && uncleConsumeObject(self, 'force_police')) {
-            roundEffects.forceInvestigation = true;
-            roundEffects.letterPlayedThisRound = true; // 供[诬告信]事件判定
-            logMessage("AI", `${self.name}打出[举报信]：今晚就算没警察，也要清算所有未埋尸体！`, "warn");
-        }
-    }
-    policeLurking = policeLurking || !!roundEffects.forceInvestigation;
+    const policeLurking = requiresInvestigation();
     const investigationAfterRemoving = removedCards => {
         let removed = Array.isArray(removedCards) ? removedCards : [removedCards];
         let removedIds = new Set(removed.filter(Boolean).map(c => c.id));
         return !!roundEffects.forceInvestigation
             || occupied.some(s => s.occupant.role === 'police' && !removedIds.has(s.occupant.id));
     };
-    // 道具[地毯]：把对手一具高油水(≥18)未埋尸体卷走据为己有，且自己还有埋葬位时才划算
-    if ((self.objects || []).some(o => o.effect === 'claim_corpse') && uncleFreeBuryCapacity(self) > 0) {
-        let pool = [];
-        (player.corpses || []).forEach(c => pool.push({ c, owner: player }));
-        aiUncles.filter(u => u !== self).forEach(u => (u.corpses || []).forEach(c => pool.push({ c, owner: u })));
-        pool.sort((a, b) => (b.c.loot || 0) - (a.c.loot || 0));
-        if (pool[0] && (pool[0].c.loot || 0) >= 18 && uncleConsumeObject(self, 'claim_corpse')) {
-            let owner = pool[0].owner, c = pool[0].c;
-            owner.corpses.splice(owner.corpses.indexOf(c), 1);
-            (self.corpses = self.corpses || []).push(c);
-            logMessage("AI", `${self.name}用[地毯]把${owner === player ? '你' : owner.name}的未埋尸体 ${c.name}（${c.loot}F）卷走据为己有。`, "warn");
-        }
-    }
     const handSize = self.hand.length;
     const wagePressure = Math.max(0, handSize - 4) * 1.5; // 手牌太多→明早工资负担
     const freeBury = uncleFreeBuryCapacity(self);
@@ -2636,7 +2442,7 @@ function aiStrategicAction(self) {
 
     // 长线思维④：备料意图——手里攥着高价值建材但帮工不够建时，接下来的目标就是"凑料"
     // （这是跨步规划：先雇农民/拉便宜的人当燃料，下一轮再把引擎建起来）
-    let buildables0 = self.hand.filter(c => c.role !== 'peasant' && c.role !== 'police');
+    let buildables0 = self.hand.filter(c => canBuildAnnex(c, self));
     let bestBuild = buildables0.length ? buildables0.reduce((m, c) => annexBuildValue(self, c) > annexBuildValue(self, m) ? c : m, buildables0[0]) : null;
     let bestBuildVal = bestBuild ? annexBuildValue(self, bestBuild) : 0;
     let fuelShort = bestBuild ? Math.max(0, uncleNetCost(self, 'build', bestBuild) - (handSize - 1)) : 0;
@@ -2650,9 +2456,11 @@ function aiStrategicAction(self) {
         const killPriority = spot => (spot.occupant.loot || 0)
             + (isOpp(spot) ? 6 * prof.deny : 0)
             + (spot.occupant.role === 'police' && self.corpses.length > 0 && !investigationAfterRemoving(spot.occupant) ? 14 : 0);
-        let killTarget = occupied.slice().sort((a, b) => killPriority(b) - killPriority(a))[0];
-        let kCost = uncleNetCost(self, 'kill', killTarget.occupant);
-        if (uncleCanPay(self, kCost)) {
+        const killOptions = occupied.filter(s => !s.occupant.hasCoffee && uncleCanPay(self, uncleNetCost(self, 'kill', s.occupant)))
+            .sort((a, b) => killPriority(b) - killPriority(a));
+        const killTarget = killOptions[0];
+        if (killTarget) {
+            const kCost = uncleNetCost(self, 'kill', killTarget.occupant);
             let loss = uncleHelperLoss(self, 'kill', kCost);
             let overflowRisk = (self.corpses.length + 1 > freeBury) ? 7 : 0; // 没坑还杀，要被警察罚
             let policeRisk = investigationAfterRemoving(killTarget.occupant) ? 5 : 0;
@@ -2664,11 +2472,11 @@ function aiStrategicAction(self) {
         }
 
         // A2) 肉铺：一次刺杀多名旅客。折扣按整次行动只扣一次，收益按行动压缩加权。
-        if (uncleDiscount(self, ["肉铺"]) > 0 && occupied.length > 1) {
-            let killOptions = occupied.slice().sort((a, b) => killPriority(b) - killPriority(a));
+        if (uncleDiscount(self, ["肉铺"]) > 0 && killOptions.length > 1) {
+            const payable = affordableSpots(self, 'kill', killOptions);
             let bestMulti = null;
-            for (let count = 2; count <= killOptions.length; count++) {
-                let spots = killOptions.slice(0, count);
+            for (let count = 2; count <= payable.length; count++) {
+                let spots = payable.slice(0, count);
                 let victims = spots.map(s => s.occupant);
                 let cost = uncleActionCostForTargets(self, 'kill', victims);
                 if (!uncleCanPay(self, cost)) continue;
@@ -2686,32 +2494,31 @@ function aiStrategicAction(self) {
         }
 
         // B) 拉拢：目标进手牌成为帮工燃料/建材——偏好「能建好别馆」的目标（长线：拉拢是建造的入口）
-        let bribeCands = occupied.filter(s => s.occupant.role !== 'peasant');
+        let bribeCands = occupied.filter(s => s.occupant.role !== 'peasant'
+            && uncleCanPay(self, uncleNetCost(self, 'bribe', s.occupant)));
         if (bribeCands.length > 0) {
             // 选目标改为按「未来建造价值 + 等级」综合排序，而非单看等级——AI 会盯上能建引擎的旅客
             let bribeTarget = bribeCands.slice().sort((a, b) =>
                 (annexBuildValue(self, b.occupant) * 0.35 + getCardRank(b.occupant, 'bribe') * 1.2)
               - (annexBuildValue(self, a.occupant) * 0.35 + getCardRank(a.occupant, 'bribe') * 1.2))[0];
             let bCost = uncleNetCost(self, 'bribe', bribeTarget.occupant);
-            if (uncleCanPay(self, bCost)) {
-                let loss = uncleHelperLoss(self, 'bribe', bCost);
-                let handValue = 2 + getCardRank(bribeTarget.occupant, 'bribe') * 1.2
-                    + annexBuildValue(self, bribeTarget.occupant) * 0.35; // 未来可建别馆的潜力（长线入口）
-                // 长线意图：产业还少时，拉人就是在备料——尤其手里没建材时，拉拢能建引擎的旅客是头等大事
-                let realAnnexes = self.annexes.length - 1; // 去掉初始大篷车
-                let hasBuildCard = buildables0.length > 0;
-                let targetIsEngine = annexBuildValue(self, bribeTarget.occupant) >= 6;
-                let engineIntent = lateGame ? 0
-                    : (realAnnexes < 2 && !hasBuildCard && targetIsEngine ? 6      // 没引擎又没建材→去拉个工程旅客
-                        : self.annexes.length < 4 ? 2.5 : 0);
-                // 备料意图：便宜的拉拢（净费≤1）既添燃料又添建材
-                let fuelBonus = (bCost <= 1) ? fuelIntent : 0;
-                let bScore = handValue * prof.bribe - loss * 1.5 - wagePressure * 0.6 + engineIntent + fuelBonus
-                    + (isOpp(bribeTarget) ? 4 : 0) * prof.deny
-                    - (lateGame ? 3 : 0); // 终局囤人没用
-                if (bScore > 0) bScore *= syn.bribe; // 协同：会客厅/密室让拉拢更划算
-                plans.push({ type: 'bribe', spot: bribeTarget, cost: bCost, score: bScore });
-            }
+            let loss = uncleHelperLoss(self, 'bribe', bCost);
+            let handValue = 2 + getCardRank(bribeTarget.occupant, 'bribe') * 1.2
+                + annexBuildValue(self, bribeTarget.occupant) * 0.35; // 未来可建别馆的潜力（长线入口）
+            // 长线意图：产业还少时，拉人就是在备料——尤其手里没建材时，拉拢能建引擎的旅客是头等大事
+            let realAnnexes = self.annexes.length - 1; // 去掉起始谷仓
+            let hasBuildCard = buildables0.length > 0;
+            let targetIsEngine = annexBuildValue(self, bribeTarget.occupant) >= 6;
+            let engineIntent = lateGame ? 0
+                : (realAnnexes < 2 && !hasBuildCard && targetIsEngine ? 6      // 没引擎又没建材→去拉个工程旅客
+                    : self.annexes.length < 4 ? 2.5 : 0);
+            // 备料意图：便宜的拉拢（净费≤1）既添燃料又添建材
+            let fuelBonus = (bCost <= 1) ? fuelIntent : 0;
+            let bScore = handValue * prof.bribe - loss * 1.5 - wagePressure * 0.6 + engineIntent + fuelBonus
+                + (isOpp(bribeTarget) ? 4 : 0) * prof.deny
+                - (lateGame ? 3 : 0); // 终局囤人没用
+            if (bScore > 0) bScore *= syn.bribe; // 协同：会客厅/密室让拉拢更划算
+            plans.push({ type: 'bribe', spot: bribeTarget, cost: bCost, score: bScore });
 
             // B1) 商铺：一次拉拢多名旅客，尤其适合前中期补建材/帮工并压掉对手租金。
             if (uncleDiscount(self, ["商铺"]) > 0 && bribeCands.length > 1) {
@@ -2720,9 +2527,10 @@ function aiStrategicAction(self) {
                     const vb = annexBuildValue(self, b.occupant) * 0.35 + getCardRank(b.occupant, 'bribe') * 1.2 + (isOpp(b) ? 4 * prof.deny : 0);
                     return vb - va;
                 });
+                const payable = affordableSpots(self, 'bribe', ranked);
                 let bestMulti = null;
-                for (let count = 2; count <= ranked.length; count++) {
-                    let spots = ranked.slice(0, count);
+                for (let count = 2; count <= payable.length; count++) {
+                    let spots = payable.slice(0, count);
                     let targets = spots.map(s => s.occupant);
                     let cost = uncleActionCostForTargets(self, 'bribe', targets);
                     if (!uncleCanPay(self, cost)) continue;
@@ -2740,17 +2548,17 @@ function aiStrategicAction(self) {
         }
     }
 
-    // B2) 雇农民：免费从酒馆抓 2 名（廉价燃料，但农民建不了别馆——别让它挤掉"拉拢工程旅客"）
-    //     只有手牌很空、或正缺料凑建造时才优先；否则把舞台让给拉拢真旅客
-    let peasantTake = Math.min(uncleDiscount(self, ["啤酒厂"]) > 0 ? 4 : 2, bistro.length);
-    if (bistro.length > 0 && (handSize < 4 || (peasantTake > 2 && handSize < 6)) && !lateGame) {
+    // 只补足眼下需要的人手，避免啤酒厂迫使 AI 一口气负担四份工资。
+    const desiredHelpers = Math.max(fuelShort, 4 - handSize);
+    const peasantTake = Math.min(peasantBribeLimit(self), desiredHelpers, bistro.length);
+    if (peasantTake > 0 && !lateGame) {
         plans.push({ type: 'peasants', take: peasantTake, score: peasantTake * 2.0 - handSize * 0.9 - wagePressure * 0.5 + fuelIntent + (peasantTake > 2 ? 2.5 : 0) });
     }
 
     // C) 埋尸：把尸体的油水真正落袋；警察临近时是救命动作
-    if (self.corpses.length > 0) {
-        let corpse = self.corpses.slice().sort((a, b) => b.loot - a.loot)[0];
+    for (const corpse of self.corpses.slice().sort((a, b) => b.loot - a.loot)) {
         let bCost = uncleNetCost(self, 'bury', corpse);
+        if (!uncleCanPay(self, bCost)) continue;
         let need = burialSlotsNeeded(corpse); // 侏儒占 0、双胞胎占 2
         // 大胡子女士（原版）：必须埋进「另一名玩家」的别馆并平分——禁用自家槽位
         let ownSlot = corpse.specialBurial === 'bearded' ? null
@@ -2767,74 +2575,79 @@ function aiStrategicAction(self) {
                 if (s) { rivalOwner = rv.owner; rivalSlot = s; break; }
             }
         }
-        if ((ownSlot || rivalSlot) && uncleCanPay(self, bCost)) {
+        if (ownSlot || rivalSlot) {
             let loss = uncleHelperLoss(self, 'bury', bCost);
             let gain = ownSlot ? corpse.loot : Math.ceil(corpse.loot / 2); // 埋对手别馆要平分
             let urgency = (policeLurking ? 14 : 0) + self.corpses.length * 2.5 + (lateGame ? 5 : 0);
             let yScore = gain * 0.6 + urgency - loss * 1.5;
             if (yScore > 0) yScore *= syn.bury; // 协同：酒窖/小教堂让埋葬更顺手
             plans.push({ type: 'bury', corpse, slot: ownSlot || rivalSlot, slotIsOwn: !!ownSlot, rivalOwner, cost: bCost, score: yScore });
+            break;
         }
+    }
 
-        // C2) 地下墓室：一次埋多具尸体。这里优先使用自家可用别馆，避免复杂跨玩家分账路径。
-        if (uncleDiscount(self, ["地下墓室"]) > 0 && self.corpses.length > 1) {
-            let usableSlots = self.annexes
-                .filter(a => !(a.card.isTrailer && a.occupant))
-                .map(slot => ({ slot, used: effectiveBuried(slot), cap: getAnnexCapacity(slot.card) }));
-            let burials = [];
-            self.corpses.slice()
-                .filter(c => c.specialBurial !== 'bearded')
-                .sort((a, b) => (b.loot || 0) - (a.loot || 0))
-                .forEach(c => {
-                    let need = burialSlotsNeeded(c);
-                    let target = usableSlots.find(s => s.used + need <= s.cap);
-                    if (!target) return;
-                    target.used += need;
-                    burials.push({ corpse: c, slot: target.slot, slotIsOwn: true });
-                });
-            if (burials.length >= 2) {
-                let corpses = burials.map(b => b.corpse);
-                let cost = uncleActionCostForTargets(self, 'bury', corpses);
-                if (uncleCanPay(self, cost)) {
-                    let loss = uncleHelperLoss(self, 'bury', cost);
-                    let gain = corpses.reduce((s, c) => s + (c.loot || 0), 0);
-                    let riskDrop = (policeLurking ? 8 : 3) * (burials.length - 1);
-                    let score = gain * 0.58 + riskDrop + (lateGame ? 3 * burials.length : 0) - loss * 1.5;
-                    if (score > 0) score *= syn.bury;
-                    plans.push({ type: 'multi_bury', burials, cost, score });
-                }
+    // C2) 地下墓室：一次埋多具尸体。这里优先使用自家可用别馆，避免复杂跨玩家分账路径。
+    if (uncleDiscount(self, ["地下墓室"]) > 0 && self.corpses.length > 1) {
+        const budget = self.hand.length + uncleActionDiscount(self, 'bury');
+        const candidates = self.corpses
+            .filter(c => c.specialBurial !== 'bearded' && getCardRank(c, 'bury') <= budget)
+            .sort((a, b) => b.loot - a.loot);
+        const slots = self.annexes.filter(a => !(a.card.isTrailer && a.occupant));
+        let burials = [];
+        // 优先高收益。若首具挤占了整次行动的预算或空位，就从下一具重新试配。
+        for (let start = 0; start < candidates.length - 1 && burials.length < 2; start++) {
+            const free = slots.map(slot => getAnnexCapacity(slot.card) - effectiveBuried(slot));
+            let remaining = budget;
+            burials = [];
+            for (let i = start; i < candidates.length; i++) {
+                const corpse = candidates[i];
+                const rank = getCardRank(corpse, 'bury');
+                if (rank > remaining) continue;
+                const need = burialSlotsNeeded(corpse);
+                const index = free.findIndex(space => space >= need);
+                if (index < 0) continue;
+                remaining -= rank;
+                free[index] -= need;
+                burials.push({ corpse, slot: slots[index], slotIsOwn: true });
+            }
+        }
+        if (burials.length >= 2) {
+            let corpses = burials.map(b => b.corpse);
+            let cost = uncleActionCostForTargets(self, 'bury', corpses);
+            if (uncleCanPay(self, cost)) {
+                let loss = uncleHelperLoss(self, 'bury', cost);
+                let gain = corpses.reduce((s, c) => s + (c.loot || 0), 0);
+                let riskDrop = (policeLurking ? 8 : 3) * (burials.length - 1);
+                let score = gain * 0.58 + riskDrop + (lateGame ? 3 * burials.length : 0) - loss * 1.5;
+                if (score > 0) score *= syn.bury;
+                plans.push({ type: 'multi_bury', burials, cost, score });
             }
         }
     }
 
     // D) 建别馆：把手牌变成埋尸坑与收入引擎
-    let buildCands = self.hand.filter(c => c.role !== 'peasant' && c.role !== 'police');
+    const wheelbarrowSpots = self.objects.some(o => o.effect === 'build_from_room')
+        ? occupied.filter(s => !s.occupant.hasCoffee && canBuildAnnex(s.occupant, self)) : [];
+    let buildCands = buildables0.concat(wheelbarrowSpots.map(s => s.occupant))
+        .filter(c => uncleCanPay(self, uncleNetCost(self, 'build', c), c.id));
     if (buildCands.length > 0) {
         let cand = buildCands.slice().sort((a, b) => annexBuildValue(self, b) - annexBuildValue(self, a))[0];
         let bCost = uncleNetCost(self, 'build', cand);
-        if (uncleCanPay(self, bCost, cand.id)) {
-            let loss = uncleHelperLoss(self, 'build', bCost, cand.id);
-            let needSlots = self.corpses.length > freeBury ? 5 + self.corpses.length * 2 : 0; // 急需埋尸坑（压尸越多越急）
-            // 把估值拆成「即时现金」(任何阶段全额) 与「慢回报引擎」(后期大幅打折)，避免后期把白送的+现金别馆也压成负分
-            let abv = annexBuildValue(self, cand);
-            let inst = annexInstantCash(cand);
-            let strat = Math.max(0, abv - inst * 0.9);
-            let realAnnexes = self.annexes.length - 1; // 去掉初始大篷车
-            let establish = (realAnnexes < 2 && !lateGame) ? 4.5 : 0; // 还没立起引擎→强力催建首座/次座
-            let buildProf = prof.room * 0.4 + 0.6;     // 性格影响（轻；不再把建造意愿压死）
-            let dScore = (inst * 0.95 + strat * (lateGame ? 0.4 : 0.9) - loss * 1.3 + needSlots + establish) * buildProf;
-            if (dScore > 0) dScore *= syn.build; // 协同：车间让继续扩建更划算
-            plans.push({ type: 'build', card: cand, cost: bCost, score: dScore });
-        }
+        let loss = uncleHelperLoss(self, 'build', bCost, cand.id);
+        let needSlots = self.corpses.length > freeBury ? 5 + self.corpses.length * 2 : 0; // 急需埋尸坑（压尸越多越急）
+        // 把估值拆成「即时现金」(任何阶段全额) 与「慢回报引擎」(后期大幅打折)，避免后期把白送的+现金别馆也压成负分
+        let abv = annexBuildValue(self, cand);
+        let inst = annexInstantCash(cand);
+        let strat = Math.max(0, abv - inst * 0.9);
+        let realAnnexes = self.annexes.length - 1; // 去掉起始谷仓
+        let establish = (realAnnexes < 2 && !lateGame) ? 4.5 : 0; // 还没立起引擎→强力催建首座/次座
+        let buildProf = prof.room * 0.4 + 0.6;     // 性格影响（轻；不再把建造意愿压死）
+        let dScore = (inst * 0.95 + strat * (lateGame ? 0.4 : 0.9) - loss * 1.3 + needSlots + establish) * buildProf;
+        if (dScore > 0) dScore *= syn.build; // 协同：车间让继续扩建更划算
+        const wheelbarrowSpot = wheelbarrowSpots.find(s => s.occupant === cand);
+        plans.push({ type: 'build', card: cand, cost: bCost, score: dScore, wheelbarrowSpot });
     }
 
-    // E) 占房（早期权重高、后期几乎不扩张；边际递减——房子越多，再占一间越不值）
-    let ownedRoomCount = seatOwnedRoomCount(self);
-    if (neutralRoom && ownedRoomCount < 4) {
-        plans.push({ type: 'room', score: Math.max(2, 6 - (ownedRoomCount - 1) * 1.2) * prof.room * pm.room });
-    }
-    // F) 布置客房服务（早期建立稳定收入引擎）
-    if (unservicedMine) plans.push({ type: 'room_service', room: unservicedMine, score: 5 * prof.service * pm.service });
     // G) 兜底：跳过（真规则：没有"白拿支票"这种行动——洗钱只是现金换支票）
     plans.push({ type: 'pass', score: 1 });
     // H) 现金接近上限就洗钱落袋（阈值随性格不同；现金不足 10F 洗不了）
@@ -2887,12 +2700,11 @@ function aiStrategicAction(self) {
         let fromEl = anchor(plan.spot.anchorId);
         plan.spot.clear();
         victim.isDead = true;
-        self.corpses.push(victim); // 真规则：尸体面朝下放在面前，埋了才有钱，警察来了要罚！
+        const inWell = storeUncleVictim(self, victim);
         let denial = isOpp(plan.spot) ? '，顺手断了对手的财路！' : '。';
         let killSyn = (uncleDiscount(self, ["熊笼"]) > 0 && Math.random() < 0.5) ? '（熊笼帮忙省了帮工，这单几乎没本钱）' : '';
-        aiThink(self, `${self.name}${payLine(pay)}在${plan.spot.label}干掉了 ${victim.name}${denial}尸体（${victim.loot}F 油水）还没埋。${killSyn}`);
-        playEffect('kill', victim.name, fromEl);
-        flyCard(fromEl, selfEl(), '💀 ' + victim.name.split(' (')[0]);
+        aiThink(self, `${self.name}${payLine(pay)}在${plan.spot.label}干掉了 ${victim.name}${denial}${inWell ? "井中取走一半油水。" : "尚待埋葬。"}${killSyn}`);
+        playEffect('kill', victim.name, fromEl, victim, selfEl());
         uncleSay(self, 'kill');
     } else if (plan.type === 'multi_kill') {
         let pay = uncleSpendHelpers(self, 'kill', plan.cost);
@@ -2903,24 +2715,23 @@ function aiStrategicAction(self) {
             let fromEl = anchor(spot.anchorId);
             spot.clear();
             victim.isDead = true;
-            self.corpses.push(victim);
+            storeUncleVictim(self, victim);
             killed.push(victim);
-            playEffect('kill', victim.name, fromEl);
-            flyCard(fromEl, selfEl(), '💀 ' + victim.name.split(' (')[0]);
+            playEffect('kill', victim.name, fromEl, victim, selfEl());
         });
         let totalLoot = killed.reduce((s, c) => s + (c.loot || 0), 0);
-        aiThink(self, `${self.name}${payLine(pay)}借[肉铺]一口气处理了 ${killed.length} 名住客（合计 ${totalLoot}F 油水），尸体都先压在面前。`);
+        aiThink(self, `${self.name}${payLine(pay)}借[肉铺]一口气处理了 ${killed.length} 名住客（合计 ${totalLoot}F 油水）。`);
         uncleSay(self, 'kill');
     } else if (plan.type === 'bribe') {
         let pay = uncleSpendHelpers(self, 'bribe', plan.cost);
         let t = plan.spot.occupant;
         let fromEl = anchor(plan.spot.anchorId);
         plan.spot.clear();
+        delete t.hasCoffee;
         self.hand.push(t); // 真规则：拉拢的客人进手牌，成为帮工/建材，明早要付工资
         let denial = isOpp(plan.spot) ? '，免得落到对手手里。' : '，收为己用。';
         aiThink(self, `${self.name}${payLine(pay)}收买了${plan.spot.label}的 ${t.name} 入伙${denial}`);
-        playEffect('bribe', t.name, fromEl);
-        flyCard(fromEl, selfEl(), '🤝 ' + t.name.split(' (')[0]);
+        playEffect('bribe', t.name, fromEl, t, selfEl());
         uncleSay(self, 'bribe');
     } else if (plan.type === 'multi_bribe') {
         let pay = uncleSpendHelpers(self, 'bribe', plan.cost);
@@ -2930,10 +2741,10 @@ function aiStrategicAction(self) {
             let t = spot.occupant;
             let fromEl = anchor(spot.anchorId);
             spot.clear();
+            delete t.hasCoffee;
             self.hand.push(t);
             recruited.push(t);
-            playEffect('bribe', t.name, fromEl);
-            flyCard(fromEl, selfEl(), '🤝 ' + t.name.split(' (')[0]);
+            playEffect('bribe', t.name, fromEl, t, selfEl());
         });
         aiThink(self, `${self.name}${payLine(pay)}借[商铺]连续收买了 ${recruited.length} 名住客：${recruited.map(c => c.name.split(' (')[0]).join('、')}。`);
         uncleSay(self, 'bribe');
@@ -2941,64 +2752,60 @@ function aiStrategicAction(self) {
         let take = Math.min(plan.take || 2, bistro.length);
         for (let i = 0; i < take; i++) self.hand.push(bistro.pop());
         aiThink(self, `${self.name}从小酒馆免费雇来 ${take} 名农民打下手。`);
-        playEffect('bribe', '农民×' + take, selfEl() || document.querySelector('.ai-status-box'));
+        playEffect('bribe', '农民×' + take, document.getElementById('bistro-count'), self.hand.at(-1), selfEl());
     } else if (plan.type === 'bury') {
         let pay = uncleSpendHelpers(self, 'bury', plan.cost);
         let ci = self.corpses.findIndex(c => c.id === plan.corpse.id);
         if (ci !== -1) self.corpses.splice(ci, 1);
-        self.buriedCount = (self.buriedCount || 0) + (plan.corpse.specialBurial === 'twins' ? 2 : 1);
         let buryRank = getCardRank(plan.corpse, 'bury');
-        let loot = plan.corpse.loot + (buryRank >= 1 && uncleConsumeObject(self, 'bury_bonus') ? 2 * buryRank : 0); // 道具[金牙]：2F×埋葬等级
+        const loot = plan.corpse.loot + (buryRank >= 1 && uncleConsumeObject(self, 'bury_bonus') ? 2 * buryRank : 0); // 道具[金牙]：2F×埋葬等级
+        let gained;
         if (plan.slotIsOwn) {
             tuckCorpse(plan.slot, plan.corpse);
-            addUncleCash(self, loot);
-            aiThink(self, `${self.name}${payLine(pay)}把 ${plan.corpse.name} 埋进了自家 [${plan.slot.card.annexName}]，搜出 ${loot}F。`);
+            gained = addUncleCash(self, loot);
+            aiThink(self, `${self.name}${payLine(pay)}把${cardName(plan.corpse)}埋进自家「${annexLabel(plan.slot.card)}」，到账 ${cashReceipt(gained, loot)}。`);
         } else {
-            // 埋到其他玩家别馆下：与别馆所有者平分赃款（原版规则）
-            let mine = Math.ceil(loot / 2), yours = loot - mine;
-            let marker = selfKey === 'player' ? { buriedByPlayer: true } : { buriedByUncle: self.idx };
-            plan.slot.buried.push({ ...plan.corpse, ...marker });
-            if (plan.corpse.specialBurial === 'twins') plan.slot.buried.push({ name: '双胞胎之二', loot: 0, isTwinPlaceholder: true, color: plan.corpse.color, ...marker });
-            if (selfKey === 'player') playerExtraBuried += (plan.corpse.specialBurial === 'twins' ? 2 : 1);
-            addUncleCash(self, mine);
-            if (plan.rivalOwner === 'player') {
-                addPlayerCash(yours);
-                logMessage("AI", `${self.name}把 ${plan.corpse.name} 埋进了你的 [${plan.slot.card.annexName}] 下——按规矩与你平分：他 ${mine}F，你 ${yours}F。`, "ai");
-            } else if (plan.rivalOwner) {
-                addUncleCash(plan.rivalOwner, yours);
-                logMessage("AI", `${self.name}把 ${plan.corpse.name} 埋进了${plan.rivalOwner.name}的 [${plan.slot.card.annexName}] 下——两人平分：${mine}F / ${yours}F。`, "ai");
-            }
+            // 生石灰使馆主不分成，金牙额外收益始终归使用者。
+            const yours = uncleConsumeObject(self, 'quicklime') ? 0 : Math.floor(plan.corpse.loot / 2);
+            const mine = loot - yours;
+            tuckCorpse(plan.slot, plan.corpse);
+            gained = addUncleCash(self, mine);
+            const owner = plan.rivalOwner === 'player' ? player : plan.rivalOwner;
+            const ownerGained = addSeatCash(owner, yours);
+            const who = owner === player && !spectatorMode ? '你' : seatNameOf(owner);
+            logMessage("AI", `${self.name}把${cardName(plan.corpse)}埋进${who}的「${annexLabel(plan.slot.card)}」，自己到账 ${cashReceipt(gained, mine)}，${who}到账 ${cashReceipt(ownerGained, yours)}。`, "ai");
         }
-        playEffect('bury', `+${loot}F`, selfEl() || document.querySelector('.ai-status-box'));
+        playEffect('bury', `+${gained}F`, selfEl(), plan.corpse, plan.slotIsOwn ? selfEl() : actorAnchorEl(plan.rivalOwner === 'player' ? 'player' : plan.rivalOwner.idx));
         uncleSay(self, 'bury');
     } else if (plan.type === 'multi_bury') {
         let pay = uncleSpendHelpers(self, 'bury', plan.cost);
         let buried = [];
-        let totalLoot = 0;
+        let totalLoot = 0, totalGained = 0;
         plan.burials.forEach(b => {
             let ci = self.corpses.findIndex(c => c.id === b.corpse.id);
             if (ci === -1) return;
             let corpse = self.corpses.splice(ci, 1)[0];
-            self.buriedCount = (self.buriedCount || 0) + (corpse.specialBurial === 'twins' ? 2 : 1);
             let buryRank = getCardRank(corpse, 'bury');
             let loot = corpse.loot + (buryRank >= 1 && uncleConsumeObject(self, 'bury_bonus') ? 2 * buryRank : 0);
             tuckCorpse(b.slot, corpse);
-            addUncleCash(self, loot);
+            totalGained += addUncleCash(self, loot);
             totalLoot += loot;
             buried.push(corpse);
         });
-        aiThink(self, `${self.name}${payLine(pay)}借[地下墓室]连续埋了 ${buried.length} 具尸体，合计落袋 ${totalLoot}F。`);
-        playEffect('bury', `+${totalLoot}F`, selfEl() || document.querySelector('.ai-status-box'));
+        aiThink(self, `${self.name}${payLine(pay)}借[地下墓室]连续埋了 ${buried.length} 具尸体，合计到账 ${cashReceipt(totalGained, totalLoot)}。`);
+        playEffect('bury', `+${totalGained}F`, selfEl(), buried[0], selfEl());
         uncleSay(self, 'bury');
     } else if (plan.type === 'build') {
         let pay = uncleSpendHelpers(self, 'build', plan.cost, plan.card.id);
-        let hi = self.hand.findIndex(h => h.id === plan.card.id);
-        if (hi !== -1) self.hand.splice(hi, 1);
+        if (plan.wheelbarrowSpot) {
+            uncleConsumeObject(self, 'build_from_room');
+            plan.wheelbarrowSpot.clear();
+        } else self.hand.splice(self.hand.indexOf(plan.card), 1);
         self.annexes.push({ card: plan.card, buried: [] });
         uncleAnnexImmediateEffect(self, plan.card);
         // 长线台词：前期建引擎建筑时说出规划意图（让人感觉它"知道前期建什么"）
         let an = plan.card.annexName || '';
-        let isEngine = ["花园", "客房服务", "酒厂", "熊笼", "会客厅", "车间", "酒窖", "温室"].some(k => an.includes(k));
+        let isEngine = isDistillery(an) || ["花园", "客房服务", "熊笼", "会客厅", "车间", "酒窖", "温室"].some(k => an.includes(k));
         let buildSyn = '';
         if (isEngine && getRoundPhase() !== 'late' && Math.random() < 0.6) {
             if (an.includes("熊笼")) buildSyn = '（往后每一刀都省一名帮工——接下来就该多动刀了）';
@@ -3006,33 +2813,42 @@ function aiStrategicAction(self) {
             else if (an.includes("车间")) buildSyn = '（扩建更便宜了，产业要一座接一座）';
             else if (an.includes("酒窖")) buildSyn = '（埋人省帮工——尸体再多也不怕了）';
             else if (an.includes("花园") || an.includes("客房服务")) buildSyn = '（每一轮都进账，越早建越赚）';
-            else if (an.includes("酒厂")) buildSyn = '（工资省下来，养得起更多人手）';
+            else if (isDistillery(an)) buildSyn = '（工资省下来，养得起更多人手）';
             else if (an.includes("温室")) buildSyn = '（之后每张支票都更值钱，得勤洗钱了）';
         }
-        aiThink(self, `${self.name}${payLine(pay)}把手里的 ${plan.card.name} 改建成了 [${plan.card.annexName}]。${buildSyn}`);
+        const origin = plan.wheelbarrowSpot?.label ?? '手里';
+        aiThink(self, `${self.name}${payLine(pay)}把${origin}的 ${plan.card.name} 改建成了 [${plan.card.annexName}]。${buildSyn}`);
         uncleSay(self, 'build');
-        playEffect('build', plan.card.annexName, selfEl() || document.querySelector('.ai-status-box'));
-    } else if (plan.type === 'room') {
-        neutralRoom.key = selfKey; syncAIKeys();
-        aiThink(self, `旅馆暂时没什么肥羊，${self.name}强占了 ${neutralRoom.id} 号中立客房，扩张地盘等下一拨客人。`);
-    } else if (plan.type === 'room_service') {
-        setRoomService(unservicedMine, selfKey); syncAIKeys();
-        aiThink(self, `${self.name}给 ${unservicedMine.id} 号房布置了客房服务，坐收稳定油水。`);
+        playEffect('build', plan.card.annexName, plan.wheelbarrowSpot
+            ? document.getElementById(plan.wheelbarrowSpot.anchorId) : selfEl(), plan.card, selfEl());
     } else if (plan.type === 'launder') {
         self.cash = Math.max(0, self.cash - 10);
         self.checks += 1;
         aiThink(self, `现金攒得差不多了，${self.name}把 10F 洗成支票存好，落袋为安。`);
         playEffect('launder', '', selfEl() || document.querySelector('.ai-wealth-box'));
-        studyFollowExchange(self); // 名流[书房]：其他拥有者可跟随兑票
     } else {
         aiThink(self, `${self.name}扫了一眼大堂，决定这次按兵不动。`);
     }
 
-    renderUI();
-    setTimeout(advanceTurn, 1100);
+    const complete = () => {
+        renderUI();
+        setTimeout(advanceTurn, 1100);
+    };
+    if (self.checks > checksBefore) studyFollowExchange(self, complete);
+    else complete();
 }
 
-// 叔叔使用姑妈道具（找到即消耗；AI 只主动使用一部分常用道具）
+function storeUncleVictim(seat, corpse) {
+    if (!uncleConsumeObject(seat, 'well')) {
+        seat.corpses.push(corpse);
+        return false;
+    }
+    const amount = Math.floor(corpse.loot / 2);
+    removedStack.push(corpse);
+    addSeatCash(seat, amount);
+    logMessage('道具', `${seatNameOf(seat)}将${cardName(corpse)}放入井中，获得 ${amount}F。`, 'ai');
+    return true;
+}
 function uncleConsumeObject(self, effect) {
     let i = (self.objects || []).findIndex(o => o.effect === effect);
     if (i === -1) return null;
@@ -3043,24 +2859,22 @@ function uncleConsumeObject(self, effect) {
 }
 
 // 名流[书房/公证人]（正版效果）：其他玩家用现金兑支票时，书房拥有者可立即也用 10F 兑 1 张支票（不占行动）
-function studyFollowExchange(exchanger) {
-    let exchangerKey = exchanger === 'player' || (exchanger && exchanger.idx === 'player') ? 'player' : (exchanger && exchanger.idx);
-    // 玩家拥有书房、且这次兑票的人不是玩家
-    if (exchangerKey !== 'player' && player.annexes.some(a => a.card.annexName.includes("书房")) && player.cash >= 10) {
-        player.cash -= 10;
-        player.checks += 1;
-        logMessage("玩家", `[书房] ${exchanger.name}兑了支票——你跟着免费兑换：10F 现金 → 1 张支票。`, "player");
-        playEffect('launder', '', document.querySelector('.player-wealth-box'));
+function studyFollowExchange(exchanger, next = () => {}) {
+    const source = exchanger === 'player' ? player : exchanger;
+    const owner = [player, ...aiUncles].find(seat =>
+        seat !== source && seat.cash >= 10 && uncleDiscount(seat, ['书房']));
+    if (!owner) return next();
+    function exchange() {
+        owner.cash -= 10;
+        owner.checks++;
+        logMessage('书房', `${seatNameOf(owner)}用 10F 现金跟随兑换了一张支票。`, 'player');
+        playEffect('launder', '', seatAnchorEl(owner));
+        next();
     }
-    // 某个叔叔拥有书房、且兑票的人不是他
-    aiUncles.forEach(u => {
-        if (u === exchanger || u.idx === exchangerKey) return;
-        if ((u.annexes || []).some(a => a.card.annexName.includes("书房")) && u.cash >= 10) {
-            u.cash -= 10;
-            u.checks += 1;
-            logMessage("AI", `${u.name}的[书房]生效：跟着把 10F 现金兑成了支票。`, "ai");
-        }
-    });
+    if (owner !== player || spectatorMode) return exchange();
+    showGameChoices('书房 · 跟随兑换', `${source.name}兑换了支票。你可以立即用 10F 换一张支票，无需消耗行动。`, [{
+        name: '兑换一张支票', desc: `现金 ${owner.cash}F → ${owner.cash - 10}F`, select: exchange
+    }], '保留现金', next);
 }
 
 // ==========================================
@@ -3068,6 +2882,8 @@ function studyFollowExchange(exchanger) {
 // ==========================================
 function runPhaseMorning() {
     currentPhase = 'morning';
+    setActionPanel('清晨结算', '依次处理调查、房租和工资。');
+    renderUI();
     updateHeaderStatus("清晨结算", "morning");
     logMessage("系统", `--- 第 ${roundNum} 轮：清晨阶段 (清理大堂) ---`, "system");
     setTimeout(morningStepEvent, 800);
@@ -3076,199 +2892,169 @@ function runPhaseMorning() {
 function morningStepEvent() {
     resolveCarnieEvent();
     renderUI();
-    setTimeout(morningStepPolice, 800);
+    resolveTimedObjects('investigation', () => setTimeout(morningStepPolice, 800));
+}
+
+function requiresInvestigation() {
+    return roundEffects.forceInvestigation ||
+        (!roundEffects.skipInvestigation && allOccupiedSpots().some(s => s.occupant.role === 'police'));
 }
 
 function morningStepPolice() {
-    // 原版：拖车视同客房——警察住进拖车同样触发调查
-    let policeInRooms = allOccupiedSpots().some(s => s.occupant.role === 'police') || roundEffects.forceInvestigation;
+    let policeInRooms = requiresInvestigation();
     
     if (policeInRooms) {
-        logMessage("警察", "🚓 警察在大堂展开调查！发现未掩埋的尸体...", "police");
+        logMessage("警察", "警察在旅馆展开调查。", "police");
         playEffect('police');
-
-        // 【自制】[法庭]：调查时先获得 2F；[诊所]：每座让你少处理 1 具未埋尸体
-        let judgeCount = player.annexes.filter(a => a.card.annexName.includes("法庭")).length;
-        if (judgeCount > 0) {
-            addPlayerCash(2 * judgeCount);
-            logMessage("玩家", `【自制】[法庭] 警察调查时你先获得 ${2 * judgeCount}F。`, "player");
-        }
-        let doctorCount = player.annexes.filter(a => a.card.annexName.includes("诊所")).length;
-
-        if (player.corpses.length > 0) {
-            let protectedCount = Math.min((roundEffects.protectedCorpses || 0) + doctorCount, player.corpses.length);
-            let exposedCount = player.corpses.length - protectedCount;
-            let penalty = exposedCount * 10;
-            logMessage("警察", `您被搜出 ${exposedCount} 具尸体！需要支付 ${penalty}F 遣散费给掘墓人。`, "warn");
-            
-            let playerTotalVal = player.cash + (player.checks * 10);
-            if (playerTotalVal >= penalty) {
-                deductPlayerTotal(penalty);
-                logMessage("玩家", `你支付了 ${penalty}F 封口费。${exposedCount} 具暴露尸体被强行移出本局。`, "player");
-                uncleReact('playerFined');
-            } else {
-                player.cash = 0;
-                player.checks = 0;
-                logMessage("玩家", "你付不起封口费，所有的赃款被没收！暴露尸体被直接拖走。", "warn");
-            }
-            let protectedCorpses = protectedCount > 0 ? player.corpses.slice(0, protectedCount) : [];
-            player.corpses.slice(protectedCount).forEach(c => removedStack.push(c));
-            player.corpses = protectedCorpses;
-            if (protectedCount > 0) {
-                logMessage("玩家", `${protectedCount} 具尸体受道具保护，留在未埋尸体堆中。`, "player");
-            }
-        } else {
-            logMessage("玩家", "您名下没有未埋的尸体，治安官查无实据。", "player");
-        }
-        
-        aiUncles.forEach(u => {
-            // 【自制】[法庭]：叔叔拥有时调查同样先获得 2F（与玩家对称）
-            let uJudge = (u.annexes || []).filter(a => a.card.annexName.includes("法庭")).length;
-            if (uJudge > 0) {
-                addUncleCash(u, 2 * uJudge);
-                logMessage("AI", `【自制】${u.name}的[法庭]在调查时先收 ${2 * uJudge}F。`, "ai");
-            }
-            if (u.corpses.length === 0) return;
-            // 道具自保：[水井/诊所类]先处理掉一具；[雪堆]再让一具免于本轮罚款
-            if (uncleConsumeObject(u, 'remove_corpse')) {
-                removedStack.push(u.corpses.shift());
-            }
-            let protectedN = 0;
-            if (u.corpses.length > 0 && uncleConsumeObject(u, 'hide_corpse')) {
-                u.corpses[0].hiddenBySnow = true;
-                protectedN = 1;
-            }
-            // 【自制】[诊所]：叔叔的诊所同样每座保护 1 具（与玩家对称）
-            protectedN = Math.min(protectedN + (u.annexes || []).filter(a => a.card.annexName.includes("诊所")).length, u.corpses.length);
-            let exposed = u.corpses.length - protectedN;
-            if (exposed <= 0) {
-                if (u.corpses.length > 0) logMessage("AI", `${u.name}的尸体被道具藏住了，治安官一无所获。`, "ai");
-                return;
-            }
-            let penalty = exposed * 10;
-            let uTotalVal = u.cash + (u.checks * 10);
-            if (uTotalVal >= penalty) {
-                deductUncleTotal(u, penalty);
-            } else {
-                u.cash = 0;
-                u.checks = 0;
-            }
-            u.corpses.splice(protectedN).forEach(c => removedStack.push(c)); // 受保护的留在面前
-            logMessage("AI", `${u.name}被搜出 ${exposed} 具尸体，掏了 ${penalty}F 封口费给掘墓人。`, "ai");
+        // 先等玩家确定支付方式，再结算其他席位，避免选择时提前退房。
+        inspectSeat(player, () => {
+            aiUncles.forEach(u => inspectSeat(u));
+            finishInvestigation();
         });
     } else {
-        logMessage("系统", "本轮没有警察查夜，相安无事。", "system");
+        logMessage("系统", "本轮免于调查。", "system");
+        finishInvestigation();
     }
-    
+}
+
+function finishInvestigation() {
     renderUI();
     setTimeout(morningStepRent, 1000);
 }
 
+// 每具 10F。支票按整张使用，资产不足时尽付所有现金和支票。
+function gravediggerOptions(seat, count) {
+    const total = Math.min(count * 10, seat.cash + seat.checks * 10);
+    const minChecks = Math.max(0, Math.ceil((total - seat.cash) / 10));
+    const maxChecks = Math.min(count, seat.checks);
+    const options = [];
+    for (let checks = minChecks; checks <= maxChecks; checks++) {
+        options.push({ cash: total - checks * 10, checks });
+    }
+    return options;
+}
+
+// 终局默认尽量用现金，保留温室计算时仍持有的支票。
+function payGravedigger(seat, exposed, payment = gravediggerOptions(seat, exposed.length)[0]) {
+    if (!exposed.length) return;
+    if (seat === player && !spectatorMode) window.InnLedger?.fine(exposed.length);
+    seat.cash -= payment.cash;
+    seat.checks -= payment.checks;
+    removedStack.push(...exposed);
+    seat.corpses = seat.corpses.filter(c => !exposed.includes(c));
+    const paid = payment.cash + 10 * payment.checks;
+    const due = 10 * exposed.length;
+    const who = seat === player ? (spectatorMode ? player.name : '你') : seat.name;
+    logMessage("掘墓人", `${who}移出 ${exposed.length} 具尸体，应付 ${due}F，实付 ${paid}F（现金 ${payment.cash}F、支票 ${payment.checks} 张）。${paid < due ? '余款免除。' : ''}`, "warn");
+}
+
+function inspectSeat(seat, next) {
+    const human = seat === player && !spectatorMode;
+    const who = human ? '你' : seat.name;
+    const courts = uncleDiscount(seat, ['法庭']);
+    if (courts) {
+        addSeatCash(seat, 2 * courts);
+        logMessage("系统", `【自制】${who}的法庭在调查前获得 ${2 * courts}F。`, "system");
+    }
+    const exposedTarget = visibleUnburiedCorpses(seat)[0];
+    if (!human && exposedTarget && uncleConsumeObject(seat, 'remove_corpse')) {
+        const corpse = seat.corpses.splice(seat.corpses.indexOf(exposedTarget), 1)[0];
+        removedStack.push(corpse);
+        const loot = Math.floor((corpse.loot || 0) / 2);
+        addSeatCash(seat, loot);
+        logMessage("AI", `${who}使用墓碑移出 ${cardName(corpse)}，获得 ${loot}F。`, "ai");
+    }
+    const visible = visibleUnburiedCorpses(seat);
+    if (!human && visible.length && uncleConsumeObject(seat, 'hide_corpse')) {
+        visible.shift().hiddenBySnow = true;
+    }
+    const exposed = visible.slice(uncleDiscount(seat, ['诊所']));
+    const hidden = seat.corpses.length - exposed.length;
+    if (hidden) logMessage("系统", `${who}有 ${hidden} 具尸体受保护，留在未埋尸体堆中。`, "system");
+    if (!exposed.length) {
+        if (human && !hidden) logMessage("玩家", "你没有未埋的尸体。", "player");
+        next?.();
+        return;
+    }
+
+    const options = gravediggerOptions(seat, exposed.length);
+    function settle(payment) {
+        payGravedigger(seat, exposed, payment);
+        if (human) uncleReact('playerFined');
+        next?.();
+    }
+    if (!human || options.length === 1) {
+        // 清晨 AI 优先保留付工资所需的现金。
+        settle(options[options.length - 1]);
+        return;
+    }
+    showGameChoices('支付掘墓费',
+        `发现 ${exposed.length} 具未埋尸体，需付 ${exposed.length * 10}F。你有 ${seat.cash}F 现金和 ${seat.checks} 张支票。稍后发工资只能使用现金。`,
+        options.map(payment => ({
+            name: [payment.cash && `现金 ${payment.cash}F`, payment.checks && `支票 ${payment.checks} 张`].filter(Boolean).join(' + '),
+            desc: `付后剩余 ${seat.cash - payment.cash}F 现金、${seat.checks - payment.checks} 张支票`,
+            select: () => settle(payment)
+        }))
+    );
+}
+
 function morningStepRent() {
     logMessage("系统", "房客退房结算房租...", "system");
-    let gardenCount = player.annexes.filter(a => a.card.annexName.includes("花园")).length;
-    if (gardenCount > 0) {
-        addPlayerCash(gardenCount * 2);
-        logMessage("玩家", `别馆 [花园] 在退房阶段带来额外 ${gardenCount * 2}F。`, "player");
-        playEffect('rent', `+${gardenCount * 2}F`, document.querySelector('.player-wealth-box'));
+    const seats = [player, ...aiUncles];
+    const rent = 1 + (roundEffects.extraRent || 0);
+
+    function payRent(seat, amount, reason, anchor) {
+        const gained = addSeatCash(seat, amount);
+        const human = seat === player && !spectatorMode;
+        const who = human ? '你' : seatNameOf(seat);
+        logMessage(human ? '玩家' : 'AI', `${who}的${reason}到账 ${cashReceipt(gained, amount)}。`, human ? 'player' : 'ai');
+        playEffect('rent', `+${gained}F`, anchor || seatAnchorEl(seat));
     }
 
-    // 叔叔的[蛋糕]道具：退房阶段自己房间有等级≥1住客时打出（2F × 最高住宿等级）
-    aiUncles.forEach(u => {
-        let myGuests = rooms.filter(r => isAIRoom(r) && r.key === u.idx && r.occupant && getCardRank(r.occupant, 'bribe') >= 1);
-        if (myGuests.length > 0) {
-            let best = myGuests.reduce((m, r) => getCardRank(r.occupant, 'bribe') > getCardRank(m.occupant, 'bribe') ? r : m, myGuests[0]);
-            if (uncleConsumeObject(u, 'extra_rent')) {
-                let gain = 2 * getCardRank(best.occupant, 'bribe');
-                addUncleCash(u, gain);
-                logMessage("AI", `${u.name}的[蛋糕]招待了 ${best.occupant.name}，离店时多收 ${gain}F。`, "ai");
-            }
-        }
-    });
-
-    // 玩家[蛋糕]兑现：被招待的住客「离店」时支付 2F×等级（中途被杀/被拉拢的不会走到这里=作废）
-    function payCakeIfTreated(card) {
-        let ci = (roundEffects.cakeTargets || []).findIndex(t => t.id === card.id);
-        if (ci !== -1) {
-            let t = roundEffects.cakeTargets.splice(ci, 1)[0];
-            addPlayerCash(2 * t.rank);
-            logMessage("道具", `[蛋糕] ${t.name} 离店——你获得 ${2 * t.rank}F。`, "player");
-            playEffect('rent', `+${2 * t.rank}F`, document.querySelector('.player-wealth-box'));
-        }
-        delete card.hasCoffee; // [咖啡]随住客离店一并弃置
+    function payGardens(seat) {
+        const gardens = uncleDiscount(seat, ['花园']);
+        if (gardens) payRent(seat, 2 * gardens, '花园收益');
     }
 
-    rooms.forEach(room => {
-        if (room.occupant) {
-            let rent = 1 + (roundEffects.extraRent || 0);
-            if (room.key === 'player') {
-                addPlayerCash(rent);
-                logMessage("玩家", `由于房客退租，您的 ${room.id} 号房间为您提供 ${rent}F 租金。`, "player");
-                playEffect('rent', `+${rent}F`, document.getElementById('room-' + room.id));
-            } else if (isAIRoom(room)) {
-                let u = uncleOfRoom(room);
-                addUncleCash(u, rent);
-                logMessage("AI", `${u.name}名下 ${room.id} 号客房退租，他获得 ${rent}F。`, "ai");
-            }
-
-            payCakeIfTreated(room.occupant);
-            exitStack.push(room.occupant);
-            room.occupant = null;
+    function checkOut(spot) {
+        const card = spot.occupant;
+        // 蛋糕在黄昏锁定住客，只有该旅客正常退房才生效。
+        const index = roundEffects.cakeTargets.findIndex(t => t.id === card.id);
+        if (index !== -1) {
+            const { seat, rank } = roundEffects.cakeTargets.splice(index, 1)[0];
+            payRent(seat, 2 * rank, `蛋糕收益（${cardName(card)}离店）`);
         }
-    });
-
-    // 拖车退房（原版：每辆有旅客的拖车给所有者 1F；视同客房享受旺季加成）
-    player.annexes.forEach(a => {
-        if (a.card.isTrailer && a.occupant) {
-            let rent = 1 + (roundEffects.extraRent || 0);
-            addPlayerCash(rent);
-            logMessage("玩家", `你的拖车「${a.card.name.split(' (')[0]}」住客退房，获得 ${rent}F。`, "player");
-            playEffect('rent', `+${rent}F`, document.getElementById('player-annexes'));
-            payCakeIfTreated(a.occupant);
-            exitStack.push(a.occupant);
-            a.occupant = null;
-        }
-    });
-    aiUncles.forEach(u => (u.annexes || []).forEach(a => {
-        if (a.card.isTrailer && a.occupant) {
-            let rent = 1 + (roundEffects.extraRent || 0);
-            addUncleCash(u, rent);
-            logMessage("AI", `${u.name}的拖车住客退房，他获得 ${rent}F。`, "ai");
-            payCakeIfTreated(a.occupant);
-            exitStack.push(a.occupant);
-            a.occupant = null;
-        }
-    }));
-
-    // 叔叔的[花园]别馆：退房阶段每座 +2F（与人类同款效果）
-    aiUncles.forEach(u => {
-        let g = (u.annexes || []).filter(a => a.card.annexName.includes("花园")).length;
-        if (g > 0) {
-            addUncleCash(u, 2 * g);
-            logMessage("AI", `${u.name}的 [花园] 在退房阶段带来 ${2 * g}F。`, "ai");
-        }
-    });
-
-    // 名流[实验室/外科医生]：退房时若对手仍有未埋尸体，每座实验室获得 3F
-    let labCount = player.annexes.filter(a => a.card.annexName.includes("实验室")).length;
-    if (labCount > 0 && aiUncles.some(u => visibleUnburiedCorpses(u).length > 0)) {
-        addPlayerCash(3 * labCount);
-        logMessage("玩家", `[实验室] 退房时对手仍有未埋尸体，你获得 ${3 * labCount}F。`, "player");
-        playEffect('rent', `+${3 * labCount}F`, document.querySelector('.player-wealth-box'));
+        delete card.hasCoffee;
+        exitStack.push(card);
+        spot.occupant = null;
     }
-    // 对称：叔叔的[实验室]——若「其他任一玩家(含人类与其它叔叔)」仍有未埋尸体，每座 +3F
-    aiUncles.forEach(u => {
-        let labs = (u.annexes || []).filter(a => a.card.annexName.includes("实验室")).length;
-        if (labs > 0 && (visibleUnburiedCorpses(player).length > 0 || aiUncles.some(x => x !== u && visibleUnburiedCorpses(x).length > 0))) {
-            addUncleCash(u, 3 * labs);
-            logMessage("AI", `${u.name}的[实验室]：退房时有对手仍有未埋尸体，他获得 ${3 * labs}F。`, "ai");
+
+    payGardens(player);
+    for (const room of rooms) {
+        if (!room.occupant) continue;
+        const owner = isHumanRoom(room) ? player : uncleOfRoom(room);
+        if (owner) payRent(owner, rent, `${room.id} 号房租金`, document.getElementById('room-' + room.id));
+        checkOut(room);
+    }
+    for (const seat of seats) {
+        for (const slot of seat.annexes) {
+            if (!slot.card.isTrailer || !slot.occupant) continue;
+            payRent(seat, rent, `拖车「${cardName(slot.card)}」租金`);
+            checkOut(slot);
         }
-    });
+    }
+    aiUncles.forEach(payGardens);
+    for (const seat of seats) {
+        const labs = uncleDiscount(seat, ['实验室']);
+        if (labs && seats.some(other => other !== seat && visibleUnburiedCorpses(other).length)) {
+            payRent(seat, 3 * labs, '实验室收益');
+        }
+    }
 
     if (roundEffects.pickpockets) {
-        player.cash = Math.max(0, player.cash - 2);
-        aiUncles.forEach(u => u.cash = Math.max(0, u.cash - 2));
-        logMessage("事件", "扒手横行：所有人各损失 2F 现金。", "warn");
+        const lost = Math.ceil(player.cash / 2);
+        [player, ...aiUncles].forEach(seat => { seat.cash = Math.floor(seat.cash / 2); });
+        logMessage("事件", `扒手横行：每人失去一半现金，向上取整。你损失了 ${lost}F。`, "warn");
         playEffect('object');
     }
     // [破保险箱]事件（官方时点：房客退房之后才扣支票）
@@ -3281,6 +3067,142 @@ function morningStepRent() {
 
     renderUI();
     setTimeout(morningStepWages, 1000);
+}
+
+// 扩展规则第 10、17–20 页。按主理人起的座次依次决定，同一时点
+// 每用掉一张牌便重新计算合法目标，避免咖啡与毒药等效果发生冲突。
+function timedObjectTargets(seat, effect, phase) {
+    const others = [player, ...aiUncles].filter(s => s !== seat);
+    const options = [];
+    const option = (name, desc, score, apply) => options.push({ name, desc, score, apply });
+    if (phase === 'welcome') {
+        if (effect === 'force_police') {
+            const score = Math.max(...others.map(s => s.corpses.length)) - seat.corpses.length;
+            option('举报信', '清晨所有人都要为暴露的尸体付费。', score, () => {
+                roundEffects.forceInvestigation = true;
+            });
+        } else if (effect === 'claim_corpse') {
+            for (const corpse of seat.corpses) for (const other of others) {
+                option(cardName(corpse) + ' → ' + seatNameOf(other), '转交一具未埋尸体', 15 - corpse.loot, () => {
+                    seat.corpses.splice(seat.corpses.indexOf(corpse), 1);
+                    other.corpses.push(corpse);
+                });
+            }
+        } else if (['poison', 'coffee', 'extra_rent'].includes(effect)) {
+            for (const spot of allOccupiedSpots()) {
+                const guest = spot.occupant;
+                const rank = getCardRank(guest, 'bribe');
+                const title = spot.label + ' · ' + cardName(guest);
+                if (effect === 'poison') {
+                    const owner = actorSeat(spot.ownerKey);
+                    if (guest.hasCoffee || !owner) continue;
+                    option(title, '尸体归' + seatNameOf(owner) + ' · ' + guest.loot + 'F',
+                        owner === seat ? guest.loot - 10 : 0, () => {
+                            spot.clear();
+                            guest.isDead = true;
+                            owner.corpses.push(guest);
+                        });
+                } else if (effect === 'coffee' && !guest.hasCoffee) {
+                    option(title, '立刻获得 ' + rank + 'F', rank, () => {
+                        guest.hasCoffee = true;
+                        addSeatCash(seat, rank);
+                    });
+                } else if (effect === 'extra_rent') {
+                    option(title, '清晨退房时获得 ' + 2 * rank + 'F', rank, () => {
+                        roundEffects.cakeTargets.push({ id: guest.id, rank, seat });
+                    });
+                }
+            }
+        }
+    } else if (phase === 'investigation') {
+        if (effect === 'hide_corpse') {
+            const danger = requiresInvestigation() || others.some(other => uncleDiscount(other, ['实验室']));
+            for (const corpse of visibleUnburiedCorpses(seat)) {
+                option(cardName(corpse), '藏入雪堆 · ' + corpse.loot + 'F', danger ? corpse.loot : 0, () => {
+                    corpse.hiddenBySnow = true;
+                });
+            }
+        } else if (effect === 'remove_corpse' && requiresInvestigation()) {
+            for (const owner of [seat, ...others]) for (const corpse of visibleUnburiedCorpses(owner)) {
+                const amount = Math.floor(corpse.loot / 2);
+                option(seatNameOf(owner) + ' · ' + cardName(corpse), '免掘墓费，你获得 ' + amount + 'F',
+                    amount + (owner === seat ? 10 : 0), () => {
+                        owner.corpses.splice(owner.corpses.indexOf(corpse), 1);
+                        removedStack.push(corpse);
+                        addSeatCash(seat, amount);
+                    });
+            }
+        }
+    } else if (phase === 'end' && effect === 'catchup') {
+        const max = Math.max(...others.map(annexBuriedCount));
+        if (annexBuriedCount(seat) < max) {
+            const leaders = others.filter(other => annexBuriedCount(other) === max);
+            const limit = leaders.length === 1 ? 6 : 3;
+            const amount = leaders.reduce((sum, other) => sum + Math.min(limit, other.cash), 0);
+            option(leaders.map(seatNameOf).join('、'), '向埋尸最多的对手收取 ' + amount + 'F', amount, () => {
+                for (const other of leaders) other.cash -= Math.min(limit, other.cash);
+                addSeatCash(seat, amount);
+            });
+        }
+    }
+    return options;
+}
+
+function addSeatCash(seat, amount) {
+    if (!seat) return 0;
+    const before = seat.cash;
+    seat.cash = Math.max(0, Math.min(40, before + amount));
+    const gained = seat.cash - before;
+    if (amount > gained) routeSafeOverflow(seat === player ? 'player' : seat.idx, amount - gained);
+    return gained;
+}
+
+function resolveTimedObjects(phase, next, index = 0) {
+    if (!expansionOptions.objects || index >= turnOrder.length) return next();
+    const seat = actorSeat(turnOrder[(firstActorIdx + index) % turnOrder.length]);
+    const human = seat === player && !spectatorMode;
+    const pass = () => resolveTimedObjects(phase, next, index + 1);
+    const available = seat.objects.map(obj => ({
+        obj, targets: timedObjectTargets(seat, obj.effect, phase)
+    })).filter(item => item.targets.length);
+    if (!available.length) return pass();
+    function use(obj, target) {
+        seat.objects.splice(seat.objects.indexOf(obj), 1);
+        target.apply();
+        logMessage('道具', `${seatNameOf(seat)}使用了「${obj.name}」 · ${target.name}`, human ? 'player' : 'ai');
+        playEffect('object', obj.name, seatAnchorEl(seat));
+        renderUI();
+        resolveTimedObjects(phase, next, index);
+    }
+    if (!human) {
+        for (const { obj, targets } of available) {
+            const best = targets.sort((a, b) => b.score - a.score)[0];
+            if (best.score > 0) return use(obj, best);
+        }
+        return pass();
+    }
+    const label = { welcome: '迎客完成', investigation: '调查前', end: '本轮结束' }[phase];
+    const skip = { welcome: '进入夜晚', investigation: '继续结算', end: '结束本轮' }[phase];
+    function chooseObject() {
+        const choices = available.map(({ obj, targets }) => ({
+            name: obj.name, desc: obj.desc, select() {
+                if (targets.length === 1 && obj.effect === 'force_police') return use(obj, targets[0]);
+                showGameChoices(obj.name, obj.desc, targets.map(target => ({
+                    name: target.name, desc: target.desc, select: () => use(obj, target)
+                })), '返回', chooseObject);
+            }
+        }));
+        showGameChoices(label + ' · 姑妈道具', '选择一张道具使用，或保留至之后的回合。', choices, skip, pass);
+    }
+    chooseObject();
+}
+
+function resolveAfterWageEvents(next) {
+    if (roundEffects.cirrhosis && bistro.length) {
+        removedStack.push(bistro.pop());
+        logMessage("事件", "酒精中毒：发薪后小酒馆一名农民被移出本局。", "warn");
+    }
+    resolveTimedObjects('end', next);
 }
 
 function morningStepWages() {
@@ -3307,21 +3229,6 @@ function morningStepWages() {
         });
     }
 
-    // 叔叔的[告解室]道具：埋尸落后于"埋尸最多者"时，从那个领先者身上拿 6F（领先者可能是你！）
-    aiUncles.forEach(u => {
-        if (!(u.objects || []).some(o => o.effect === 'catchup')) return;
-        let rivals = [{ label: '你', buried: playerBuriedCount(), seat: 'player' }]
-            .concat(aiUncles.filter(x => x !== u).map(x => ({ label: x.name, buried: uncleDisposedCount(x), seat: x })));
-        let leader = rivals.sort((a, b) => b.buried - a.buried)[0];
-        if (leader && uncleDisposedCount(u) < leader.buried) {
-            uncleConsumeObject(u, 'catchup');
-            let taken;
-            if (leader.seat === 'player') { taken = Math.min(6, player.cash); player.cash -= taken; }
-            else { taken = Math.min(6, leader.seat.cash); leader.seat.cash -= taken; }
-            addUncleCash(u, taken);
-            logMessage("AI", `${u.name}的[告解室]生效：从${leader.label}身上拿走 ${taken}F！`, "ai");
-        }
-    });
 
     // 名流[药房/药剂师]（原版）：退房时若「另一名玩家」手中帮工 ≥3 张，每座药房获得 2F
     let pharmCount = player.annexes.filter(a => a.card.annexName.includes("药房")).length;
@@ -3338,70 +3245,128 @@ function morningStepWages() {
         }
     });
 
-    let HandSize = player.hand.length;
-    if (HandSize > 0) {
-        let distillerCount = player.annexes.filter(a => a.card.annexName.includes("酒厂")).length;
-        let actualWages = Math.max(0, HandSize - distillerCount) + (HandSize * (roundEffects.wageSurcharge || 0));
-        
-        logMessage("玩家", `手牌共有帮手 ${HandSize} 人。享受酒厂免税额度 -${distillerCount}人。共需付 ${actualWages}F。`, "player");
-        
-        if (player.cash >= actualWages) {
-            player.cash -= actualWages;
-            logMessage("玩家", `你成功支付了 ${actualWages}F 帮工薪酬。`, "player");
-            playEffect('wage', `-${actualWages}F`, document.querySelector('.player-wealth-box'));
-        } else {
-            let paid = player.cash;
-            let unpaidCount = actualWages - paid;
-            player.cash = 0;
-            let sortedHand = [...player.hand].sort((a, b) => {
-                if (a.role === 'peasant' && b.role !== 'peasant') return -1;
-                if (b.role === 'peasant' && a.role !== 'peasant') return 1;
-                return a.rank - b.rank;
-            });
-            let dismissed = sortedHand.slice(0, unpaidCount);
-            dismissed.forEach(c => {
-                player.hand = player.hand.filter(h => h.id !== c.id);
-                if (c.role === 'peasant') bistro.push(c);
-                else exitStack.push(c);
-            });
-            showBanner('💸 发不起工资！', `现金只有 ${paid}F——${dismissed.length} 名没拿到工资的帮工离开了你（工资只能用现金付，支票不行）`, 'wage');
-            logMessage("玩家", `现金不足，只支付了 ${paid}F。${dismissed.length} 名未拿到工资的帮工离开（${dismissed.map(c => c.name.split(' ')[0]).join('、')}）。`, "warn");
-        }
-    } else {
-        logMessage("玩家", "您手头没有帮手，无需支付清晨工资。", "player");
-    }
-
-    // 真规则：叔叔们也要付工资（1F/张，酒厂减免；付不起的帮工按农民优先、低等级优先被解雇）
-    aiUncles.forEach(u => {
-        let hs = (u.hand || []).length;
-        if (hs === 0) return;
-        let distiller = (u.annexes || []).filter(a => a.card.annexName.includes("酒厂")).length;
-        let wages = Math.max(0, hs - distiller) + (hs * (roundEffects.wageSurcharge || 0));
-        if (wages <= 0) return;
-        if (u.cash >= wages) {
-            u.cash -= wages;
-            logMessage("AI", `${u.name}付了 ${wages}F 工资养着手下 ${hs} 名帮工。`, "ai");
-        } else {
-            let paid = u.cash;
-            let unpaid = wages - paid;
-            u.cash = 0;
-            let sorted = [...u.hand].sort((a, b) => {
-                if (a.role === 'peasant' && b.role !== 'peasant') return -1;
-                if (b.role === 'peasant' && a.role !== 'peasant') return 1;
-                return annexBuildValue(u, a) - annexBuildValue(u, b); // 付不起时先放走没建造价值的，保住引擎建材
-            });
-            let dismissed = sorted.slice(0, unpaid);
-            dismissed.forEach(c => {
-                u.hand = u.hand.filter(h => h.id !== c.id);
-                if (c.role === 'peasant') bistro.push(c);
-                else exitStack.push(c);
-            });
-            logMessage("AI", `${u.name}发不出工资（只付了 ${paid}F），${dismissed.length} 名帮工愤而离去。`, "ai");
-        }
+    settleMorningWages(player, () => {
+        aiUncles.forEach(u => settleMorningWages(u));
+        finishMorningWages();
     });
+}
 
-    renderUI();
-    setTimeout(checkGameEndOrNextRound, 1000);
+function finishMorningWages() {
+    roundEffects.wagesSettled = true;
+    resolveAfterWageEvents(() => {
+        renderUI();
+        setTimeout(checkGameEndOrNextRound, 1000);
+    });
+}
+
+// 酒厂免去一名帮工的全部工资，敲诈事件只影响其余帮工。
+function wageBill(seat, rate = 1 + (roundEffects.wageSurcharge || 0)) {
+    const exempt = Math.min(seat.hand.length, seat.annexes.filter(a => isDistillery(a.card.annexName)).length);
+    const due = (seat.hand.length - exempt) * rate;
+    const paid = Math.min(seat.cash, due);
+    const keep = exempt + Math.floor(paid / rate);
+    return { rate, exempt, due, paid, keep };
+}
+
+function renderWageForecast() {
+    const label = document.getElementById('hand-count');
+    const count = `${player.hand.length} 张`;
+    label.style.color = '';
+    if (!player.hand.length || roundEffects.wagesSettled || currentPhase === 'gameover') {
+        label.innerText = count;
+        return;
+    }
+    // 黄昏和夜晚预估事件费用时，仍需旅馆中有嘉年华住客。
+    const event = currentEvent && anyCarnieInPlay() ? currentEvent.id : null;
+    if (event === 'fiasco' || roundEffects.fiasco) {
+        label.innerText = count + ' · 惨败生效时，帮工全部离开';
+        return;
+    }
+    const {due} = wageBill(player, event === 'extortion' ? 2 : undefined);
+    const short = Math.max(0, due - player.cash);
+    label.innerText = count + ` · 预计工资 ${due}F` + (short ? ` · 现金还差 ${short}F` : '');
+    if (short) label.style.color = '#ff9985';
+}
+
+function settleMorningWages(seat, next) {
+    if (!seat.hand.length) return next?.();
+    const human = seat === player && !spectatorMode;
+    const bill = wageBill(seat);
+    const unpaid = seat.hand.length - bill.keep;
+    function settle(dismissed) {
+        seat.cash -= bill.paid;
+        seat.hand = seat.hand.filter(c => !dismissed.includes(c));
+        for (const card of dismissed) {
+            (card.role === 'peasant' ? bistro : exitStack).push(card);
+        }
+        const who = human ? '你' : seat.name;
+        const discount = bill.exempt ? `酒厂免去 ${bill.exempt} 人的工资，` : '';
+        const left = unpaid ? `${dismissed.map(cardName).join('、')} 因未获全薪而离开。` : '';
+        logMessage(human ? "玩家" : "AI", `${who}的${discount}工资应付 ${bill.due}F，实付 ${bill.paid}F。${left}`, unpaid ? 'warn' : (human ? 'player' : 'ai'));
+        if (human && unpaid) showBanner('现金不足', `${unpaid} 名帮工离开，保留 ${bill.keep} 人`, 'wage');
+        else if (human && bill.paid) playEffect('wage', `-${bill.paid}F`, document.querySelector('.player-wealth-box'));
+        next?.();
+    }
+    // 全是农民时任意留用组合都相同，直接结算，避免无意义的选择。
+    if (!unpaid || !bill.keep || seat.hand.every(card => card.role === 'peasant')) {
+        settle(seat.hand.slice(0, unpaid));
+    } else if (human) {
+        choosePaidHelpers(seat, bill, settle);
+    } else {
+        // AI 优先放走农民和建造价值低的帮工。
+        const sorted = seat.hand.slice().sort((a, b) => {
+            if ((a.role === 'peasant') !== (b.role === 'peasant')) return a.role === 'peasant' ? -1 : 1;
+            return annexBuildValue(seat, a) - annexBuildValue(seat, b);
+        });
+        settle(sorted.slice(0, unpaid));
+    }
+}
+
+function choosePaidHelpers(seat, bill, settle) {
+    const modal = document.getElementById('choice-modal');
+    const list = document.getElementById('choice-list');
+    const confirm = document.getElementById('choice-skip');
+    const kept = new Set();
+    const discount = bill.exempt ? `酒厂免去 ${bill.exempt} 人的工资。` : '';
+    document.getElementById('choice-title').textContent = `选择保留的 ${bill.keep} 名帮工`;
+    document.getElementById('choice-hint').textContent =
+        `现金 ${seat.cash}F，每人 ${bill.rate}F，应付 ${bill.due}F。工资不能用支票支付。${discount}未保留的农民回酒馆，其他帮工进入离店堆。`;
+    function updateCount() {
+        confirm.textContent = `确认留用（${kept.size} / ${bill.keep}）`;
+        confirm.disabled = kept.size !== bill.keep;
+    }
+    list.replaceChildren();
+    for (const card of seat.hand) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'pay-card dropped';
+        button.setAttribute('aria-pressed', 'false');
+        button.innerHTML = `<span class="pay-name">${cardName(card)}</span>
+            <span class="pay-cost">${getRankDisplay(card)}</span>
+            <span class="pay-desc">${annexLabel(card) || ROLE_NAMES[card.role]}</span>
+            <span class="pay-state">离开</span>`;
+        button.onclick = () => {
+            const selected = !kept.has(card);
+            if (selected) kept.add(card);
+            else kept.delete(card);
+            button.className = 'pay-card ' + (selected ? 'kept' : 'dropped');
+            button.setAttribute('aria-pressed', String(selected));
+            button.querySelector('.pay-state').textContent = selected ? '✓ 留用' : '离开';
+            updateCount();
+        };
+        list.appendChild(button);
+    }
+    confirm.hidden = false;
+    confirm.onclick = () => {
+        if (confirm.disabled) return;
+        confirm.disabled = true;
+        confirm.onclick = null;
+        modal.classList.add('hidden');
+        settle(seat.hand.filter(c => !kept.has(c)));
+    };
+    updateCount();
+    modal.classList.remove('hidden');
+    if (modal.open) list.firstElementChild?.focus();
 }
 
 function checkGameEndOrNextRound() {
@@ -3422,143 +3387,94 @@ function checkGameEndOrNextRound() {
 }
 
 function triggerGameOver() {
+    if (currentPhase === 'gameover') return;
     currentPhase = 'gameover';
     updateHeaderStatus("游戏结束", "gameover");
-    logMessage("系统", "====== 旅客牌堆清空！游戏结束！开始清算资产！ ======", "warn");
+    logMessage("系统", "旅客牌堆耗尽，开始终局结算。", "system");
 
+    // 最后一次迎客人数不足时不进入夜晚或清晨，余客也要先计入离店堆。
     allOccupiedSpots().forEach(spot => {
         exitStack.push(spot.occupant);
         spot.clear();
     });
-    
-    if (player.corpses.length > 0) {
-        let penalty = player.corpses.length * 10;
-        let total = player.cash + player.checks * 10;
-        if (total >= penalty) {
-            deductPlayerTotal(penalty);
-        } else {
-            player.cash = 0;
-            player.checks = 0;
-        }
-        player.corpses.forEach(c => removedStack.push(c));
-        player.corpses = [];
+    const seats = [player, ...aiUncles];
+    for (const seat of seats) payGravedigger(seat, seat.corpses);
+    const colorCounts = {};
+    for (const card of exitStack) colorCounts[card.color] = (colorCounts[card.color] || 0) + 1;
+    for (const seat of seats) awardFinalAnnexBonuses(seat, colorCounts);
+    renderUI();
+    showFinalStandings(finalStandings(seats));
+}
+
+function awardFinalAnnexBonuses(seat, colorCounts) {
+    const who = seat === player ? (spectatorMode ? player.name : '你') : seat.name;
+    for (const {card} of seat.annexes) {
+        const name = card.annexName;
+        let bonus = 0;
+        if (name.includes("温室")) bonus = seat.checks * 3;
+        else if (name.includes("公园")) bonus = (colorCounts['artisan-red'] || 0) * 4;
+        else if (name.includes("杂货铺")) bonus = (colorCounts['merchant-blue'] || 0) * 4;
+        else if (name.includes("主教区")) bonus = (colorCounts['religious-purple'] || 0) * 4;
+        else if (name.includes("马厩")) bonus = (colorCounts['noble-green'] || 0) * 4;
+        else if (name.includes("议事厅")) bonus = seat.checks * 2;
+        else if (name.includes("画廊")) bonus = annexColorCount(seat) * 2;
+        if (!bonus) continue;
+        const before = seat.cash;
+        addSeatCash(seat, bonus);
+        const gained = seat.cash - before;
+        const capped = gained < bonus ? `（应得 ${bonus}F，现金上限 40F）` : '';
+        logMessage("结算", `${who}的${annexLabel(card)}入账 ${gained}F${capped}。`, "system");
     }
-    
-    aiUncles.forEach(u => {
-        if (u.corpses && u.corpses.length > 0) {
-            let penalty = u.corpses.length * 10;
-            if (u.cash + u.checks * 10 >= penalty) deductUncleTotal(u, penalty);
-            else { u.cash = 0; u.checks = 0; }
-            u.corpses.forEach(c => removedStack.push(c)); u.corpses = [];
-        }
+}
+
+function finalStandings(seats) {
+    // 跨埋按别馆主人计数。财富和尸体数都相同的席位共享名次。
+    const rows = seats.map(seat => ({
+        name: seat === player ? (spectatorMode ? '观察席AI' : '你') : seat.name,
+        isHuman: seat === player && !spectatorMode,
+        cash: seat.cash,
+        checks: seat.checks,
+        total: seat.cash + seat.checks * 10,
+        buried: annexBuriedCount(seat)
+    }));
+    rows.sort((a, b) => b.total - a.total || b.buried - a.buried);
+    rows.forEach((row, i) => {
+        const prev = rows[i - 1];
+        const tied = prev && prev.total === row.total && prev.buried === row.buried;
+        row.rank = tied ? prev.rank : i + 1;
     });
-    
-    let colorCounts = { 'artisan-red': 0, 'merchant-blue': 0, 'religious-purple': 0, 'noble-green': 0 };
-    exitStack.forEach(c => {
-        if (colorCounts[c.color] !== undefined) colorCounts[c.color]++;
-    });
+    return rows;
+}
 
-    function awardFinalPlayerBonus(label, bonus) {
-        if (bonus <= 0) return;
-        addPlayerCash(bonus);
-        logMessage("玩家", `${label}：局终获得 ${bonus}F（推进财富轨，仍受 40F 上限限制）。`, "player");
-    }
-
-    function awardFinalUncleBonus(u, label, bonus) {
-        if (bonus <= 0) return;
-        addUncleCash(u, bonus);
-        logMessage("AI", `${u.name}的${label}：局终获得 ${bonus}F（推进财富轨，仍受 40F 上限限制）。`, "ai");
-    }
-
-    // 1. 玩家局终别馆奖励：规则书要求推进财富轨，因此仍受 40F 上限限制
-    let greenhouseCount = player.annexes.filter(a => a.card.annexName.includes("温室")).length;
-    if (greenhouseCount > 0) {
-        let bonus = player.checks * 3 * greenhouseCount;
-        awardFinalPlayerBonus("别馆 [温室] 每张支票 +3F", bonus);
-    }
-
-    // 【自制】[议事厅]：局终每张支票额外 2F；[画廊]：每种颜色别馆 2F
-    let senatorCount = player.annexes.filter(a => a.card.annexName.includes("议事厅")).length;
-    if (senatorCount > 0) {
-        let bonus = player.checks * 2 * senatorCount;
-        awardFinalPlayerBonus("【自制】[议事厅] 每张支票 +2F", bonus);
-    }
-    let galleryCount = player.annexes.filter(a => a.card.annexName.includes("画廊")).length;
-    if (galleryCount > 0) {
-        let distinctColors = new Set(player.annexes.map(a => a.card.color)).size;
-        let bonus = distinctColors * 2 * galleryCount;
-        awardFinalPlayerBonus(`【自制】[画廊] ${distinctColors} 种颜色别馆`, bonus);
-    }
-    
-    player.annexes.forEach(a => {
-        let annexName = a.card.annexName;
-        if (annexName.includes("公园")) {
-            let bonus = colorCounts['artisan-red'] * 4;
-            awardFinalPlayerBonus(`别馆 [公园] 离店堆 ${colorCounts['artisan-red']} 张红色卡牌`, bonus);
-        }
-        if (annexName.includes("杂货铺")) {
-            let bonus = colorCounts['merchant-blue'] * 4;
-            awardFinalPlayerBonus(`别馆 [杂货铺] 离店堆 ${colorCounts['merchant-blue']} 张蓝色卡牌`, bonus);
-        }
-        if (annexName.includes("主教区")) {
-            let bonus = colorCounts['religious-purple'] * 4;
-            awardFinalPlayerBonus(`别馆 [主教区] 离店堆 ${colorCounts['religious-purple']} 张紫色卡牌`, bonus);
-        }
-        if (annexName.includes("马厩")) {
-            let bonus = colorCounts['noble-green'] * 4;
-            awardFinalPlayerBonus(`别馆 [马厩] 离店堆 ${colorCounts['noble-green']} 张绿色卡牌`, bonus);
-        }
-    });
-    
-    // 2. 各 AI 叔叔局终别馆奖励，同样先推进财富轨再计总资产
-    aiUncles.forEach(u => {
-        (u.annexes || []).forEach(a => {
-            let an = a.card.annexName || '';
-            if (an.includes("温室")) awardFinalUncleBonus(u, "[温室] 每张支票 +3F", u.checks * 3);
-            if (an.includes("议事厅")) awardFinalUncleBonus(u, "【自制】[议事厅] 每张支票 +2F", u.checks * 2);
-            if (an.includes("画廊")) awardFinalUncleBonus(u, "【自制】[画廊] 颜色别馆", new Set(u.annexes.map(x => x.card.color)).size * 2);
-            if (an.includes("公园")) awardFinalUncleBonus(u, "[公园] 红色离店牌", colorCounts['artisan-red'] * 4);
-            if (an.includes("杂货铺")) awardFinalUncleBonus(u, "[杂货铺] 蓝色离店牌", colorCounts['merchant-blue'] * 4);
-            if (an.includes("主教区")) awardFinalUncleBonus(u, "[主教区] 紫色离店牌", colorCounts['religious-purple'] * 4);
-            if (an.includes("马厩")) awardFinalUncleBonus(u, "[马厩] 绿色离店牌", colorCounts['noble-green'] * 4);
-        });
-    });
-
-    let playerTotal = player.cash + player.checks * 10;
-    function uncleTotal(u) {
-        return u.cash + u.checks * 10;
-    }
-    // 平局判定（原版）：比较「各自别馆下面」的尸体数量；跨埋会算在别馆主人名下
-    let playerBuried = annexBuriedCount(player);
-    let standings = [{ name: '您', total: playerTotal, isHuman: true, tiebreak: playerBuried }];
-    aiUncles.forEach(u => standings.push({ name: u.name, total: uncleTotal(u), isHuman: false, tiebreak: annexBuriedCount(u) }));
-    standings.sort((a, b) => (b.total - a.total) || (b.tiebreak - a.tiebreak));
-    let winner = standings[0];
-    let playerWon = winner.isHuman;
-
-    // 动态 N 列计分板
-    let header = `<div class="score-row header"><span>排名 / 玩家</span><span>总资产</span></div>`;
-    let rowsHtml = standings.map((s, i) =>
-        `<div class="score-row ${s.isHuman ? 'you' : ''} ${i === 0 ? 'total' : ''}">
-            <span>${i + 1}. ${s.name}${s.isHuman ? '（你）' : ''}${i === 0 ? ' 👑' : ''}</span>
-            <span>${s.total} F</span>
+function showFinalStandings(rows) {
+    const leaders = rows.filter(row => row.rank === 1);
+    const winner = leaders[0];
+    const tie = leaders.length > 1;
+    const header = '<div class="score-row header"><span>排名与资产明细</span><span>总资产</span></div>';
+    const board = document.querySelector('#gameover-modal .score-board');
+    if (board) board.innerHTML = header + rows.map(s =>
+        `<div class="score-row ${s.isHuman ? 'you' : ''} ${s.rank === 1 ? 'total' : ''}">
+            <span>${s.rank}. ${s.name}<br><small>现金 ${s.cash}F · 支票 ${s.checks * 10}F · 已埋 ${s.buried} 具</small></span>
+            <span>${s.total}F</span>
         </div>`).join('');
-    let board = document.querySelector('#gameover-modal .score-board');
-    if (board) board.innerHTML = header + rowsHtml;
 
     let verdict;
-    if (playerWon) {
-        verdict = "恭喜！您财富登顶，成为当地最令人侧目的黑店之王！👑";
+    if (tie) {
+        verdict = `${leaders.map(s => s.name).join('、')} 同为 ${winner.total}F，别馆下各有 ${winner.buried} 具尸体，本局平局。`;
+    } else if (rows[1]?.total === winner.total) {
+        verdict = `总资产同为 ${winner.total}F，${winner.name}的别馆下尸体最多（${winner.buried} 具），赢得本局。`;
     } else {
-        verdict = `很遗憾，${winner.name} 以 ${winner.total}F 的资产盖过了所有人，您未能登顶。💀`;
+        verdict = `${winner.name}以 ${winner.total}F 的总资产获胜。`;
     }
-
     document.getElementById('game-verdict').innerText = verdict;
+    if (window.InnLedger && !spectatorMode) {
+        const report = InnLedger.finish(player, rows);
+        window.InnBook?.results(report);
+    }
     document.getElementById('gameover-modal').classList.remove('hidden');
-
-    if (playerWon === true) { playSound('win'); confettiRain(); }
-    else if (playerWon === false) { playSound('lose'); }
-    else { playSound('object'); }
+    if (spectatorMode || tie) return;
+    if (winner.isHuman) { playSound('win'); confettiRain(); }
+    else playSound('lose');
 }
 
 // ==========================================
@@ -3588,21 +3504,13 @@ function routeSafeOverflow(fromKey, overflow) {
         }
     }
 }
-function addPlayerCash(amount) {
-    if (amount <= 0) { player.cash = Math.max(0, Math.min(40, player.cash + amount)); return; }
-    let gained = Math.max(0, Math.min(amount, 40 - player.cash));
-    player.cash += gained;
-    routeSafeOverflow('player', amount - gained);
+function addPlayerCash(amount) { return addSeatCash(player, amount); }
+function addUncleCash(u, amount) { return addSeatCash(u?.idx === 'player' ? player : u, amount); }
+function addAICash(amount) { return addUncleCash(ai, amount); }
+
+function cashReceipt(gained, amount) {
+    return gained < amount ? `${gained}F（应得 ${amount}F，受 40F 上限少收 ${amount - gained}F）` : `${gained}F`;
 }
-function addUncleCash(u, amount) {
-    if (!u) return;
-    if (u.idx === 'player') { addPlayerCash(amount); return; }
-    if (amount <= 0) { u.cash = Math.max(0, Math.min(40, u.cash + amount)); return; }
-    let gained = Math.max(0, Math.min(amount, 40 - u.cash));
-    u.cash += gained;
-    routeSafeOverflow(u.idx, amount - gained);
-}
-function addAICash(amount) { addUncleCash(ai, amount); }
 
 // 把尸体塞入别馆下；双胞胎额外塞一张占位，使其占 2 个埋尸位、计为 2 具尸体
 function tuckCorpse(slot, corpse) {
@@ -3612,44 +3520,23 @@ function tuckCorpse(slot, corpse) {
     }
 }
 
-// 埋尸掠夺结算（含金牙加成与大胡子女士的平分特殊埋葬）
-function awardBuryLoot(corpse, annexName, autoBishop) {
-    let loot = corpse.loot + consumeGoldTeeth(corpse);
-    let prefix = autoBishop ? '（大主教技能）' : '';
-    if (corpse.specialBurial === 'bearded') {
-        let mine = Math.ceil(loot / 2);
-        let theirs = loot - mine;
-        addPlayerCash(mine);
-        // 原版：须将另一半分给「你指定的另一名玩家」——最优策略是分给最弱的对手（现金最少的叔叔）
-        let receiver = aiUncles.slice().sort((a, b) => a.cash - b.cash)[0] || ai;
-        addUncleCash(receiver, theirs); // 走统一入账：若你有[保险库]，对方溢出 40F 的部分仍被你截获
-        logMessage("玩家", `${prefix}大胡子女士被埋入 ${annexName}，与对手平分油水：你得 ${mine}F，${receiver.name} 得 ${theirs}F。`, "player");
-    } else {
-        addPlayerCash(loot);
-        logMessage("玩家", `${prefix}将 ${corpse.name} 的尸体埋入 ${annexName} 下，掠夺 ${loot}F！`, "player");
-        if (loot >= 15) uncleReact('playerBigLoot'); // 大额进账，桌边有人眼红
-    }
-    playEffect('bury', `+${loot}F`, document.getElementById('player-annexes'));
+// 分别选择地点，整批行动只支付一次。金牙的额外收益归使用者。
+function executeBurial(plan) {
+    const { corpse, uncleIdx, annexIndex } = plan;
+    const slot = burialSlot(plan);
+    const owner = aiUncles[uncleIdx];
+    player.corpses.splice(player.corpses.indexOf(corpse), 1);
+    tuckCorpse(slot, corpse);
+    const share = owner && !consumeQuicklime(corpse) ? Math.floor(corpse.loot / 2) : 0;
+    const mine = corpse.loot - share + consumeGoldTeeth(corpse);
+    const gained = addPlayerCash(mine);
+    const theirs = owner && share ? addUncleCash(owner, share) : 0;
+    if (owner) uncleReact('playerBuryInMine', owner);
+    else if (gained >= 15) uncleReact('playerBigLoot');
+    logMessage("玩家", `${cardName(corpse)}埋入${owner?.name ?? '你的'}「${annexLabel(slot.card)}」，你得 ${cashReceipt(gained, mine)}${share ? '，馆主得 ' + cashReceipt(theirs, share) : ''}。`, "player");
+    const to = owner ? document.getElementById('uncle-box-' + uncleIdx) : document.querySelectorAll('#player-annexes .annex-slot-container')[annexIndex];
+    playEffect('bury', `+${gained}F${gained < mine ? ' · 已达上限' : ''}`, document.getElementById('corpse-' + corpse.id), corpse, to);
 }
-
-function deductPlayerTotal(amount) {
-    while (amount >= 10 && player.checks > 0) {
-        player.checks -= 1;
-        amount -= 10;
-    }
-    if (amount > player.cash && player.checks > 0) {
-        player.checks -= 1;
-        player.cash += 10;
-    }
-    player.cash = Math.max(0, player.cash - amount);
-}
-
-function deductUncleTotal(u, amount) {
-    while (amount >= 10 && u.checks > 0) { u.checks -= 1; amount -= 10; }
-    if (amount > u.cash && u.checks > 0) { u.checks -= 1; u.cash += 10; }
-    u.cash = Math.max(0, u.cash - amount);
-}
-function deductAITotal(amount) { deductUncleTotal(ai, amount); }
 
 // ==========================================
 // 界面更新渲染 (UI Renderer)
@@ -3700,30 +3587,10 @@ function renderSeatOrder() {
         let cls = 'seat-chip' + (a === 'player' ? ' human' : '')
             + (idx === firstActorIdx ? ' host' : '')
             + (inAction && idx === activeActorIdx ? ' active' : '');
-        chips.push(`<span class="${cls}">${idx === firstActorIdx ? '🏠' : ''}${label}</span>`);
+        chips.push(`<span class="${cls}" data-seat="${a}">${idx === firstActorIdx ? '🏠' : ''}${label}</span>`);
     }
     bar.innerHTML = `<span style="color:#78909c">本轮座次:</span> ` + chips.join('<span class="seat-arrow">→</span>')
         + (inAction ? ` <span style="color:#78909c;margin-left:8px">动作 ${actionNumber}/2</span>` : '');
-}
-
-// 桌面感：一张牌从 fromEl 飞到 toEl（纯演出，prefers-reduced-motion 时自动跳过）
-function flyCard(fromEl, toEl, label) {
-    try {
-        if (!fromEl || !toEl || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        let f = fromEl.getBoundingClientRect(), t = toEl.getBoundingClientRect();
-        if (!f.width || !t.width) return;
-        let el = document.createElement('div');
-        el.className = 'fly-card';
-        el.innerText = label || '';
-        el.style.left = (f.left + f.width / 2 - 32) + 'px';
-        el.style.top = (f.top + f.height / 2 - 44) + 'px';
-        document.body.appendChild(el);
-        requestAnimationFrame(() => {
-            el.style.transform = `translate(${t.left + t.width / 2 - (f.left + f.width / 2)}px, ${t.top + t.height / 2 - (f.top + f.height / 2)}px) scale(0.6)`;
-            el.style.opacity = '0.1';
-        });
-        setTimeout(() => el.remove(), 750);
-    } catch (e) { /* 演出失败不影响逻辑 */ }
 }
 
 // 对手牌桌区：像坐在桌边一样看到每个叔叔的手牌(背面)、别馆田园、未埋尸体
@@ -3733,20 +3600,20 @@ function renderExtraUncles() {
     if (!box) return;
     if (aiUncles.length === 0) { box.innerHTML = ''; box.classList.add('hidden'); return; }
     box.classList.remove('hidden');
-    let buryMode = pendingAction.type === 'bury' && pendingAction.targetCorpse;
+    let buryMode = !isAwaitingPayment() && pendingAction.type === 'bury' && pendingAction.targetCorpse;
     let corpse = pendingAction.targetCorpse;
-    let need = corpse ? burialSlotsNeeded(corpse) : 1;
+
 
     box.innerHTML = `<h4><i data-lucide="users"></i> 对手牌桌</h4>` + aiUncles.map(u => {
         let handBacks = (u.hand || []).slice(0, 9).map(() => `<span class="mini-back">🂠</span>`).join('')
             + ((u.hand || []).length > 9 ? `<span class="mini-more">+${u.hand.length - 9}</span>` : '');
         let annexChips = (u.annexes || []).map((a, ai2) => {
             let cap = getAnnexCapacity(a.card);
-            let canBuryHere = buryMode && !(a.card.isTrailer && a.occupant)
-                && effectiveBuried(a) + need <= cap;
-            let chipCls = 'uncle-annex-chip' + (canBuryHere ? ' clickable highlight' : '');
-            let occ = a.card.isTrailer && a.occupant ? ` 🛏${cardName(a.occupant).slice(0, 4)}` : '';
-            let click = canBuryHere ? ` onclick="handleUncleAnnexSlotSelect(${u.idx}, ${ai2})"` : '';
+            let canBuryHere = buryMode && canReserveBurial(a, corpse, false);
+            const selectable = canSelectTrailer(a);
+            let chipCls = 'uncle-annex-chip' + (canBuryHere || selectable ? ' clickable highlight' : '');
+            let occ = a.card.isTrailer && a.occupant ? ` 🛏${cardName(a.occupant).slice(0, 4)}${guestTreatments(a.occupant)}` : '';
+            let click = canBuryHere ? ` onclick="handleUncleAnnexSlotSelect(${u.idx}, ${ai2})"` : selectable ? ` onclick="selectTrailer(${u.idx}, ${ai2})"` : '';
             return `<span class="${chipCls}"${click} title="${a.card.annexDesc || ''}">${a.card.annexName.split(' (')[0]} ⚰${effectiveBuried(a)}/${cap}${occ}</span>`;
         }).join('');
         let corpseBacks = u.corpses.map(() => `<span class="mini-corpse">🩸</span>`).join('');
@@ -3757,7 +3624,7 @@ function renderExtraUncles() {
         <div class="uncle-card${isActing ? ' active-turn thinking' : ''}" id="uncle-box-${u.idx}">
             <div class="uncle-head"><span class="uncle-name">${u.name}</span><span class="uncle-diff">${shortDiffName(u.difficulty)}</span></div>
             <div class="uncle-stats">
-                <span>💰 ${u.cash}F</span><span>🎫 ${formatChecks(u.checks)}</span><span>⚰️ 已埋 ${uncleDisposedCount(u)}</span>
+                <span>💰 ${u.cash}F</span><span>🎫 ${formatChecks(u.checks)}</span><span>⚰️ 馆内 ${annexBuriedCount(u)}</span>
             </div>
             <div class="uncle-zone"><label>手牌</label><div class="zone-cards">${handBacks || '<span class="zone-empty">无</span>'}</div></div>
             <div class="uncle-zone"><label>别馆</label><div class="zone-cards">${annexChips || '<span class="zone-empty">无</span>'}</div></div>
@@ -3768,22 +3635,7 @@ function renderExtraUncles() {
 
 // 玩家把尸体埋进叔叔的别馆（原版：可埋别人家、平分尸体口袋里的钱）
 function handleUncleAnnexSlotSelect(uncleIdx, annexIndex) {
-    if (pendingAction.type !== 'bury' || !pendingAction.targetCorpse || warnIfAwaitingPayment()) return;
-    let u = aiUncles[uncleIdx];
-    let slot = u && u.annexes[annexIndex];
-    if (!slot) return;
-    let corpse = pendingAction.targetCorpse;
-    let need = burialSlotsNeeded(corpse);
-    if ((slot.card.isTrailer && slot.occupant) || effectiveBuried(slot) + need > getAnnexCapacity(slot.card)) {
-        logMessage("系统", "对方这座别馆埋不下。", "warn");
-        return;
-    }
-    pendingAction.targets = [corpse];
-    pendingAction.target = { corpse, uncleIdx, annexIndex };
-    let actualCost = actionCostForTargets('bury', corpse);
-    logMessage("玩家", `准备把尸体埋进 ${u.name} 的 [${slot.card.annexName}]（赃款与他平分）。需要支付 ${actualCost} 张帮工牌。`, "player");
-    if (actualCost === 0) finishPlayerAction();
-    else requestPaymentCards(actualCost);
+    handleAnnexSlotSelect(annexIndex, uncleIdx);
 }
 
 // 50F 支票（扩展）：随时可用 5 张 10F 支票兑换 1 张 50F、不占行动——数字版自动捆票显示
@@ -3793,7 +3645,25 @@ function formatChecks(n) {
     return `支票 ${n * 10}F (50F×${fifty}${ten ? ` + 10F×${ten}` : ''})`;
 }
 
+const ROLE_NAMES = {
+    artisan: '工匠', merchant: '商贩', religious: '神职', noble: '贵族',
+    police: '警察', peasant: '农民', carnie: '嘉年华', notable: '名流'
+};
+
+function guestTreatments(guest) {
+    const marks = [];
+    if (guest.hasCoffee) marks.push(T('咖啡', 'Coffee'));
+    if (roundEffects.cakeTargets?.some(target => target.id === guest.id)) marks.push(T('蛋糕', 'Cake'));
+    return marks.join(' · ');
+}
+
 function renderUI() {
+    hideCardTip();
+    if (window.InnLedger && !spectatorMode) {
+        const standings = InnLedger.status?.challenge?.id === 'crown' ? finalStandings([player, ...aiUncles]) : undefined;
+        window.InnBook?.track(InnLedger.update(player, standings));
+    }
+    const choosingTargets = !isAwaitingPayment() && !pendingAction.roomChoices;
     document.getElementById('player-cash').innerText = player.cash;
     document.getElementById('player-checks').innerText = formatChecks(player.checks);
     document.getElementById('ai-cash').innerText = ai.cash;
@@ -3827,24 +3697,29 @@ function renderUI() {
         if (currentPhase === 'welcome' && pendingWelcomeCard && isHumanHost() && isOpenRoom(room) && !room.occupant) {
             doorDiv.classList.add('clickable', 'highlight');
             doorDiv.onclick = () => handleWelcomeRoomSelect(room.id);
-        } else if (pendingAction.type === 'bribe' && room.occupant) {
-            doorDiv.classList.add('clickable');
+        } else if (pendingAction.roomChoices?.includes(room)) {
+            doorDiv.classList.add('clickable', 'highlight');
+            doorDiv.onclick = () => chooseBuildRoom(room);
+        } else if (choosingTargets && pendingAction.type === 'bribe' && room.occupant) {
+            doorDiv.classList.add('clickable', 'highlight');
             doorDiv.onclick = () => handleBribeSelect(room.occupant);
-        } else if (pendingAction.type === 'build' && objectEffects.buildFromRoom && room.occupant && room.occupant.role !== 'peasant' && room.occupant.role !== 'police') {
-            doorDiv.classList.add('clickable');
+        } else if (choosingTargets && pendingAction.type === 'build' && validBuildTarget(room.occupant)) {
+            doorDiv.classList.add('clickable', 'highlight');
             doorDiv.onclick = () => handleBuildSelect(room.occupant);
-        } else if (pendingAction.type === 'kill' && room.occupant) {
-            doorDiv.classList.add('clickable');
+        } else if (choosingTargets && pendingAction.type === 'kill' && room.occupant && !room.occupant.hasCoffee) {
+            doorDiv.classList.add('clickable', 'highlight');
             doorDiv.onclick = () => handleKillSelect(room.occupant);
         }
         
         let keyClass = isHumanRoom(room) ? 'key-player' : (isAIRoom(room) ? 'key-ai' : `key-${room.key}`);
         let keyLetter = isHumanRoom(room) ? 'P' : (isAIRoom(room) ? 'U' + (room.key + 1) : (room.key === 'neutral' ? 'N' : 'X'));
 
-        let markerHtml = `<div class="room-key-icon ${keyClass}">${keyLetter}</div>`;
+        const owner = isHumanRoom(room) ? actorName('player') : isAIRoom(room) ? actorName(room.key) : room.key === 'neutral' ? '公共客房' : '未开放';
+        let markerHtml = `<div class="room-key-icon ${keyClass}" title="${owner}">${keyLetter}</div>`;
         if (roomHasService(room)) {
             let serviceClass = room.serviceOwner === 'player' ? 'service-player' : (typeof room.serviceOwner === 'number' ? 'service-ai' : '');
-            markerHtml += `<div class="room-service-icon service-icon ${serviceClass}">S</div>`;
+            const owner = room.serviceOwner ?? room.key;
+            markerHtml += `<div class="room-service-icon service-icon ${serviceClass}" title="客房服务收入归${actorName(owner)}">S·${owner === 'player' ? 'P' : owner + 1}</div>`;
         }
         
         if (!isOpenRoom(room)) {
@@ -3858,8 +3733,9 @@ function renderUI() {
             `;
         } else if (room.occupant) {
             let card = room.occupant;
+            const treatments = guestTreatments(card);
             doorDiv.innerHTML = `
-                <div class="room-badge">${room.id} 号客房</div>
+                <div class="room-badge">${room.id} 号${treatments ? ' ' + treatments : '客房'}</div>
                 <div class="room-markers">${markerHtml}</div>
                 <div class="card ${card.color}">
                     <div class="card-header">
@@ -3868,7 +3744,7 @@ function renderUI() {
                     </div>
                     <div class="card-body">
                         <span class="card-name">${cardName(card)}</span>
-                        <span class="card-role-label">${card.role}</span>
+                        <span class="card-role-label">${T(ROLE_NAMES[card.role] || card.role, card.role)}</span>
                         <div class="card-loot">${card.loot}F</div>
                     </div>
                     <div class="card-footer">
@@ -3881,6 +3757,7 @@ function renderUI() {
             let cardEl = doorDiv.querySelector('.card');
             cardEl.insertAdjacentHTML('afterbegin', cardArtHTML(card));
             attachCardTip(cardEl, card, 'room');
+            if (pendingAction.targets.some(target => target.id === card.id)) cardEl.classList.add('selected');
             if (doorDiv.onclick) {
                 cardEl.onclick = doorDiv.onclick;
                 doorDiv.onclick = null;
@@ -3916,12 +3793,16 @@ function renderUI() {
             } else {
                 cardDiv.classList.add('clickable', 'highlight');
                 cardDiv.onclick = () => selectHelperCard(card);
+                const outcome = paymentOutcome(card);
+                cardDiv.dataset.outcome = outcome;
+                cardDiv.setAttribute('aria-description', outcome);
+                cardDiv.setAttribute('aria-pressed', String(pendingAction.selectedHelpers.includes(card)));
             }
             if (pendingAction.selectedHelpers.some(h => h.id === card.id)) {
                 cardDiv.classList.add('selected');
             }
-        } else if (pendingAction.type === 'build' && card.role !== 'peasant' && card.role !== 'police') {
-            cardDiv.classList.add('clickable');
+        } else if (choosingTargets && pendingAction.type === 'build' && canBuildAnnex(card)) {
+            cardDiv.classList.add('clickable', 'highlight');
             cardDiv.onclick = () => handleBuildSelect(card);
         }
         
@@ -3932,7 +3813,7 @@ function renderUI() {
             </div>
             <div class="card-body">
                 <span class="card-name">${cardName(card)}</span>
-                <span class="card-role-label">${card.role}</span>
+                <span class="card-role-label">${T(ROLE_NAMES[card.role] || card.role, card.role)}</span>
                 <div class="card-loot">${card.loot}F</div>
             </div>
             <div class="card-footer">
@@ -3944,20 +3825,7 @@ function renderUI() {
         attachCardTip(cardDiv, card, 'hand');
         handDiv.appendChild(cardDiv);
     });
-    // 工资预报：手牌就是明早的账单——现金不够时提前亮红灯，别等帮工散伙才发现
-    let distC = player.annexes.filter(a => a.card.annexName.includes("酒厂")).length;
-    let wageDue = Math.max(0, player.hand.length - distC) + (player.hand.length * (roundEffects.wageSurcharge || 0));
-    let handCountEl = document.getElementById('hand-count');
-    if (player.hand.length === 0) {
-        handCountEl.innerText = '0 张';
-        handCountEl.style.color = '';
-    } else if (player.cash < wageDue) {
-        handCountEl.innerText = `${player.hand.length} 张 · 明早工资 ${wageDue}F ⚠️现金不足，发不出工资的帮工会离开！`;
-        handCountEl.style.color = '#ef5350';
-    } else {
-        handCountEl.innerText = `${player.hand.length} 张 · 明早工资 ${wageDue}F`;
-        handCountEl.style.color = '';
-    }
+    renderWageForecast();
     
     const annexesDiv = document.getElementById('player-annexes');
     annexesDiv.innerHTML = '';
@@ -3967,26 +3835,15 @@ function renderUI() {
 
         let isTrailerSlot = !!slot.card.isTrailer;
         // 埋尸：仅当坑位真的放得下才可点击（满坑不再误导玩家；占用中的拖车不能埋；大胡子不能埋自家别馆）
-        if (pendingAction.type === 'bury' && pendingAction.targetCorpse) {
-            let needSlots = burialSlotsNeeded(pendingAction.targetCorpse);
-            let hasRoom = effectiveBuried(slot) + needSlots <= getAnnexCapacity(slot.card);
-            let beardedBlock = pendingAction.targetCorpse.specialBurial === 'bearded';
-            if (!(isTrailerSlot && slot.occupant) && hasRoom && !beardedBlock) {
+        if (choosingTargets && pendingAction.type === 'bury' && pendingAction.targetCorpse) {
+            if (canReserveBurial(slot, pendingAction.targetCorpse, true)) {
                 slotContainer.classList.add('clickable', 'highlight');
                 slotContainer.onclick = () => handleAnnexSlotSelect(index);
             }
         }
-        // 迎客：无尸空拖车是必填的入住目标
-        else if (currentPhase === 'welcome' && pendingWelcomeCard && isHumanHost()
-            && isTrailerSlot && !slot.occupant && slot.buried.length === 0) {
+        else if (canSelectTrailer(slot)) {
             slotContainer.classList.add('clickable', 'highlight');
-            slotContainer.onclick = () => handleWelcomeTrailerSelect(index);
-        }
-        // 刺杀/拉拢：拖车住客视同客房旅客，可被选为目标
-        else if ((pendingAction.type === 'kill' || pendingAction.type === 'bribe') && isTrailerSlot && slot.occupant) {
-            slotContainer.classList.add('clickable', 'highlight');
-            let occ = slot.occupant;
-            slotContainer.onclick = () => (pendingAction.type === 'kill' ? handleKillSelect(occ) : handleBribeSelect(occ));
+            slotContainer.onclick = () => selectTrailer('player', index);
         }
 
         let card = slot.card;
@@ -4002,7 +3859,7 @@ function renderUI() {
         let occupantHtml = '';
         if (isTrailerSlot && slot.occupant) {
             let o = slot.occupant;
-            occupantHtml = `<div class="trailer-occupant" title="拖车住客（清晨退房 +1F；可被刺杀/拉拢）">🛏 ${cardName(o)} · ${o.loot}F</div>`;
+            occupantHtml = `<div class="trailer-occupant" title="拖车住客">🛏 ${cardName(o)} · ${o.loot}F ${guestTreatments(o)}</div>`;
         }
 
         slotContainer.innerHTML = `
@@ -4035,8 +3892,9 @@ function renderUI() {
         cardDiv.id = `corpse-${card.id}`;
         cardDiv.className = `card ${card.color} dead`;
         
-        if (pendingAction.type === 'bury' && !pendingAction.targetCorpse) {
-            cardDiv.classList.add('clickable');
+        if (choosingTargets && pendingAction.type === 'bury' && !pendingAction.targetCorpse) {
+            cardDiv.classList.add('clickable', 'highlight');
+            if (pendingAction.targets.some(target => target.id === card.id)) cardDiv.classList.add('selected');
             cardDiv.onclick = () => handleCorpseSelect(card);
         }
         
@@ -4057,9 +3915,9 @@ function renderUI() {
     document.getElementById('player-corpse-count').innerText = player.corpses.length;
     
     // 渲染酒馆中的农民指示
-    let bistroSection = document.querySelector('.deck-status-box .deck-stat:nth-child(3)');
+    const bistroSection = document.getElementById('bistro-count').closest('.deck-stat');
     if (bistroSection) {
-        // 在指示物下渲染出可以点击拉拢的农民卡牌（如果是Bribe阶段）
+        bistroSection.classList.add('bistro-box');
         let peasantContainer = document.getElementById('peasant-bribe-list');
         if (!peasantContainer) {
             peasantContainer = document.createElement('div');
@@ -4072,32 +3930,25 @@ function renderUI() {
         }
         peasantContainer.innerHTML = '';
         
-        if ((pendingAction.type === 'bribe' || pendingAction.type === 'kill') && bistro.length > 0) {
-            // 取出一张农民样例卡渲染，允许点击（原版规则：农民既可被拉拢，也可被刺杀）
-            let peasantSample = bistro[0];
-            let peasantBtn = document.createElement('button');
-            peasantBtn.id = `peasant-${peasantSample.id}`;
-            peasantBtn.className = 'btn btn-secondary';
-            peasantBtn.style.padding = '4px 8px';
-            peasantBtn.style.fontSize = '11px';
-            peasantBtn.innerText = pendingAction.type === 'bribe' ? `收买农民 (一次 2 名)` : `刺杀农民`;
-
-            if (pendingAction.targets.some(t => t.role === 'peasant')) {
-                peasantBtn.classList.add('active');
-                peasantBtn.style.borderColor = '#c62828';
-                peasantBtn.style.color = '#fff';
+        if (choosingTargets && (pendingAction.type === 'bribe' || pendingAction.type === 'kill') && bistro.length > 0) {
+            const bribe = pendingAction.type === 'bribe';
+            const limit = bribe ? Math.min(peasantBribeLimit(player), bistro.length) : 1;
+            const sample = bistro[0];
+            for (let count = 1; count <= limit; count++) {
+                const button = document.createElement('button');
+                button.className = 'btn btn-secondary';
+                button.textContent = bribe ? `拉拢 ${count} 人` : '刺杀农民';
+                button.onclick = () => bribe ? handleBribeSelect(sample, count) : handleKillSelect(sample);
+                peasantContainer.appendChild(button);
             }
-
-            peasantBtn.onclick = () => (pendingAction.type === 'bribe' ? handleBribeSelect(peasantSample) : handleKillSelect(peasantSample));
-            peasantContainer.appendChild(peasantBtn);
         }
     }
     
     // 真规则 AI 状态：手牌（只给你看张数——牌背）/ 别馆与埋尸 / 客房 / 未埋尸体
     document.getElementById('ai-stat-bribe').innerText = `${(ai.hand || []).length} 张`;
     let aiSlots = (ai.annexes || []).reduce((s, a) => s + getAnnexCapacity(a.card), 0);
-    let aiBuried = (ai.annexes || []).reduce((s, a) => s + a.buried.length, 0);
-    document.getElementById('ai-stat-kill').innerText = `${(ai.annexes || []).length} 座 (埋${aiBuried}/${aiSlots})`;
+    const aiUsed = ai.annexes.reduce((s, a) => s + effectiveBuried(a), 0);
+    document.getElementById('ai-stat-kill').innerText = `${(ai.annexes || []).length} 座 (占用 ${aiUsed}/${aiSlots})`;
     syncAIKeys();
     document.getElementById('ai-stat-rooms').innerText = `${ai.keys.length} 间`;
     document.getElementById('ai-stat-corpses').innerText = `${ai.corpses.length} 具`;
@@ -4112,7 +3963,7 @@ function renderUI() {
         if (travelerDeck.length > 0) {
             // 入店牌堆正面朝上：牌堆顶旅客的身份可见
             let top = travelerDeck[travelerDeck.length - 1];
-            deckBack.innerHTML = `牌堆顶(正面): <strong>${top.name.split(' (')[0]}</strong>`;
+            deckBack.innerHTML = `牌堆顶(正面): <strong>${cardName(top)}</strong>`;
         } else {
             deckBack.innerText = '牌堆已空';
         }
@@ -4120,14 +3971,23 @@ function renderUI() {
     document.getElementById('exit-stack-count').innerText = exitStack.length;
     document.getElementById('bistro-count').innerText = bistro.length;
     const eventName = document.getElementById('event-card-name');
-    if (eventName) eventName.innerText = currentEvent ? currentEvent.name : (expansionOptions.carnieEvents ? '等待嘉年华' : '未加入');
+    if (eventName) {
+        eventName.innerText = currentEvent ? currentEvent.name : (expansionOptions.carnieEvents ? '等待嘉年华' : '未加入');
+        eventName.title = currentEvent?.desc || '';
+    }
     renderObjectCards();
-    
+    if (currentPhase === 'welcome' && pendingWelcomeCard && isHumanHost()) renderWelcomeCard();
+    document.querySelectorAll('#game-screen .clickable').forEach(el => {
+        if (!el.onclick) return;
+        el.tabIndex = 0;
+        el.setAttribute('role', 'button');
+    });
     refreshIcons();
 }
 
 // 原创派系徽记（纯 SVG，自绘，无任何第三方版权素材）
 const ROLE_EMBLEMS = {
+    barn: '<svg viewBox="0 0 64 64"><path d="M3 27 15 10l18-6 17 7 11 17-5 2-10-14-13-5-15 5L8 31z"/><path fill-rule="evenodd" d="M11 31 21 18l12-4 11 5 9 12v26H11zm12 25V32h19v24zm5-35h9v7h-9z"/><path stroke="currentColor" stroke-width="3" d="m23 32 19 24m-19 0 19-24"/></svg>',
     // 手工业者：锤子
     artisan: '<svg viewBox="0 0 64 64"><rect x="29" y="22" width="6" height="34" rx="2"/><path d="M16 12h24l6 8-6 8H16l5-8z"/></svg>',
     // 商贾：钱币（环形）
@@ -4152,12 +4012,20 @@ function getRoleEmblem(role) {
 // 卡面图：若本地存在 cards/<英文名>.png 则用作卡面，否则回退到原创徽记。
 // （cards/ 目录已 gitignore，玩家可放入自有 PNP 素材本地游玩，不随公开仓库发布）
 function cardImgKey(card) {
+    if (card.artKey) return card.artKey;
     let b = splitBilingual(card.name || '');
     let base = (b.en || b.zh || 'card').replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_+|_+$/g, '');
     return base || 'card';
 }
+// 同一局只探测一次缺失的本地卡图，后续重绘直接使用徽记。
+const missingArt = new Set();
 function cardArtHTML(card) {
-    return `<img class="card-art" src="cards/${cardImgKey(card)}.png" alt="" loading="lazy" onerror="this.remove()">` +
+    const key = cardImgKey(card);
+    const local = window.location?.protocol === 'file:' || ['localhost', '127.0.0.1', '[::1]'].includes(window.location?.hostname);
+    const image = (!local || card.role === 'barn' || missingArt.has(key)) ? '' :
+        `<img class="card-art" src="cards/${key}.png" alt="" loading="lazy" onerror="missingArt.add('${key}');this.remove()">`;
+    const portrait = card.role === 'barn' ? '' : '<div class="print-portrait" aria-hidden="true"></div>';
+    return image + portrait +
            `<div class="card-emblem">${getRoleEmblem(card.role)}</div>` +
            (card.fanMade ? `<div class="fan-badge" title="非官方同人卡（本数字版自制扩展）">同人</div>` : '');
 }
@@ -4167,7 +4035,7 @@ function cardArtHTML(card) {
 // ==========================================
 let lang = 'zh'; // 'zh' | 'en'
 
-// 卡名形如 "农民 (Cultivator)"：按语言取中文或英文部分
+// 卡名形如 "菜农 (Cultivator)"：按语言取中文或英文部分
 function splitBilingual(s) {
     if (!s) return { zh: '', en: '' };
     let m = s.match(/^(.*?)\s*\(([^()]*)\)\s*$/);
@@ -4189,7 +4057,7 @@ function discCount(name) { return player.annexes.filter(a => a.card.annexName.in
 function bribeCostInfo(card) { let raw = getCardRank(card, 'bribe'), d = discCount("会客厅"); return { raw, disc: d, net: Math.max(0, raw - d) }; }
 function killCostInfo(card) { let raw = getCardRank(card, 'kill'), d = discCount("熊笼") + discCount("熊戏笼"); return { raw, disc: d, net: Math.max(0, raw - d) }; }
 function buildCostInfo(card) { let raw = getCardRank(card, 'build'), d = discCount("车间"); return { raw, disc: d, net: Math.max(0, raw - d) }; }
-function buryCostInfo(card) { let raw = getCardRank(card, 'bury'), d = discCount("酒窖") + (objectEffects.buryDiscount || 0); return { raw, disc: d, net: Math.max(0, raw - d) }; }
+function buryCostInfo(card) { let raw = getCardRank(card, 'bury'), d = discCount("酒窖"); return { raw, disc: d, net: Math.max(0, raw - d) }; }
 
 function T(zh, en) { return lang === 'en' ? en : zh; }
 
@@ -4201,21 +4069,23 @@ function costRow(label, info) {
 function buildCardTip(card, ctx) {
     if (!card) return '';
     let rows = [`<div class="tip-name">${cardName(card)}</div>`];
+    if (card.specialBurial) rows.push(`<div class="tip-eff">${card.annexDesc}</div>`);
     let rankTxt = (card.buildRank !== undefined && card.buildRank !== card.rank)
-        ? T(`住等级 ${card.rank} / 建埋等级 ${card.buildRank}`, `inn rank ${card.rank} / annex rank ${card.buildRank}`)
+        ? T(`住等级 ${card.rank} / ${card.noAnnex ? '埋葬' : '建埋'}等级 ${card.buildRank}`, `inn rank ${card.rank} / ${card.noAnnex ? 'burial' : 'annex'} rank ${card.buildRank}`)
         : T(`等级 ${card.rank}`, `rank ${card.rank}`);
     rows.push(`<div class="tip-sub">${rankTxt} · ${T('身上油水', 'loot')} ${card.loot}F</div>`);
 
     if (ctx === 'room') {
         rows.push(costRow(T('拉拢（收为帮凶）', 'Bribe (recruit)'), bribeCostInfo(card)));
-        if (card.role !== 'peasant') rows.push(costRow(T('刺杀（变尸体）', 'Kill (→ corpse)'), killCostInfo(card)));
+        if (card.hasCoffee) rows.push(`<div class="tip-note">${T('咖啡保护中，可拉拢', 'Coffee protection. Bribery allowed.')}</div>`);
+        else if (card.role !== 'peasant') rows.push(costRow(T('刺杀（变尸体）', 'Kill (→ corpse)'), killCostInfo(card)));
         if (card.annexName) rows.push(`<div class="tip-eff"><b>${T('若日后建成别馆：', 'If later built as annex:')}</b> ${T(splitBilingual(card.annexName).zh, splitBilingual(card.annexName).en)}<br>${card.annexDesc || '—'}</div>`);
     } else if (ctx === 'hand') {
         if (card.role !== 'peasant' && card.role !== 'police' && card.annexName) {
             rows.push(costRow(T('建造此别馆', 'Build this annex'), buildCostInfo(card)));
             rows.push(`<div class="tip-eff"><b>${T('建成后效果：', 'Annex effect:')}</b> ${card.annexDesc || '—'}</div>`);
         } else {
-            rows.push(`<div class="tip-note">${T('农民/警察不能建成别馆', 'Peasants & police cannot become annexes')}</div>`);
+            rows.push(`<div class="tip-note">${T('这张牌没有别馆', 'This guest has no annex')}</div>`);
         }
         rows.push(`<div class="tip-note">${T('作为帮凶，每个清晨需付 1F 工资', 'As an accomplice, costs 1F wage each morning')}</div>`);
     } else if (ctx === 'corpse') {
@@ -4240,7 +4110,6 @@ function ensureCardTip() {
     }
     return tip;
 }
-let _tipEl = null;
 function showCardTip(card, ctx, anchorEl) {
     if (!card) return;
     const tip = ensureCardTip();
@@ -4248,8 +4117,12 @@ function showCardTip(card, ctx, anchorEl) {
     tip.classList.remove('hidden');
     const r = anchorEl.getBoundingClientRect();
     let x = r.right + 10, y = r.top;
-    if (x + 250 > window.innerWidth) x = r.left - 260;
-    if (x < 4) x = 4;
+    if (x + tip.offsetWidth + 8 > window.innerWidth) x = r.left - tip.offsetWidth - 10;
+    if (x < 8) {
+        // 窄屏优先贴近卡牌的上、下边，避免挡住当前查看的卡牌。
+        x = (window.innerWidth - tip.offsetWidth) / 2;
+        y = r.top > tip.offsetHeight + 16 ? r.top - tip.offsetHeight - 8 : r.bottom + 8;
+    }
     y = Math.max(8, Math.min(y, window.innerHeight - tip.offsetHeight - 8));
     tip.style.left = x + 'px';
     tip.style.top = y + 'px';
@@ -4260,9 +4133,33 @@ function hideCardTip() {
 }
 function attachCardTip(el, card, ctx) {
     if (!el || !card) return;
-    el.addEventListener('mouseenter', () => showCardTip(card, ctx, el));
-    el.addEventListener('mouseleave', hideCardTip);
+    // WebKit 的触摸序列可能以模拟鼠标 click 收尾，按最初的指针类型区分。
+    let touch = false;
+    el.addEventListener('pointerdown', e => { touch = e.pointerType === 'touch'; });
+    el.addEventListener('pointerenter', e => {
+        if (e.pointerType === 'mouse' && matchMedia('(any-hover: hover)').matches) showCardTip(card, ctx, el);
+    });
+    el.addEventListener('pointerleave', hideCardTip);
+    el.addEventListener('click', () => {
+        if (touch && el.isConnected && !el.closest('.clickable') && !isAwaitingPayment()) {
+            showCardTip(card, ctx, el);
+        }
+    });
 }
+
+document.addEventListener('scroll', hideCardTip, true);
+document.addEventListener('pointerdown', hideCardTip);
+document.addEventListener('keydown', e => {
+    if (document.querySelector('dialog[open]') || e.repeat) return;
+    if (e.key === 'Escape') {
+        hideCardTip();
+        if (pendingAction.type && isHumanTurn() && currentPhase.startsWith('action')) cancelPendingAction();
+    }
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('#game-screen .clickable[role="button"]')) {
+        e.preventDefault();
+        e.target.click();
+    }
+});
 
 function getAptitudeIcon(aptitude) {
     if (aptitude === 'bribe') return '<i style="width: 14px; height: 14px;" data-lucide="handshake" title="拉拢特长"></i>';
@@ -4297,133 +4194,17 @@ function renderObjectCards() {
     });
 }
 
-function restoreObjectAt(idx, obj) {
-    player.objects.splice(Math.min(idx, player.objects.length), 0, obj);
-    renderUI();
-}
-
+// 道具只能在各自的时点使用。点击清单查看规则，不预先消耗。
 function playObject(instanceId) {
-    let idx = player.objects.findIndex(o => o.instanceId === instanceId);
-    if (idx === -1) return;
-    let obj = player.objects[idx];
-    let mutatesBoard = ['poison', 'claim_corpse', 'remove_corpse', 'hide_corpse'].includes(obj.effect);
-    if (pendingAction.type && mutatesBoard) {
-        logMessage("道具", "请先完成或取消当前行动，再使用会改变场上目标的道具。", "warn");
-        return;
-    }
-    obj = player.objects.splice(idx, 1)[0];
-    logMessage("道具", `使用了 [${obj.name}]：${obj.desc}`, "player");
-    playEffect('object', obj.name, document.getElementById('player-objects-section'));
-
-    if (obj.effect === 'extra_rent') {
-        // 原版[蛋糕]：放在一名住客上，其离店时获得 2F × 住宿等级；若中途被杀/被拉拢则作废
-        let cands = allOccupiedSpots().map(s => s.occupant).filter(c => getCardRank(c, 'bribe') >= 1);
-        if (cands.length === 0) {
-            player.objects.splice(idx, 0, obj); // 没有可放置的住客：道具退回
-            logMessage("道具", "[蛋糕] 旅馆里没有等级≥1的住客可以招待，蛋糕先收回。", "player");
-            renderUI();
-            return;
-        }
-        let best = cands.reduce((m, c) => getCardRank(c, 'bribe') > getCardRank(m, 'bribe') ? c : m, cands[0]);
-        roundEffects.cakeTargets.push({ id: best.id, rank: getCardRank(best, 'bribe'), name: best.name });
-        logMessage("道具", `[蛋糕] 招待了 ${best.name}（等级 ${getCardRank(best, 'bribe')}）——他退房离店时你将获得 ${2 * getCardRank(best, 'bribe')}F。`, "player");
-    } else if (obj.effect === 'bury_bonus') {
-        objectEffects.goldTeeth = (objectEffects.goldTeeth || 0) + 1;
-        logMessage("道具", "[金牙] 已备好钳子——下一次埋葬等级≥1的尸体时，额外掠夺 2F × 其埋葬等级。", "player");
-    } else if (obj.effect === 'force_police') {
-        roundEffects.forceInvestigation = true;
-        roundEffects.letterPlayedThisRound = true; // 供[诬告信]事件判定
-    } else if (obj.effect === 'hide_corpse') {
-        let corpse = player.corpses.find(c => !c.hiddenBySnow);
-        if (!corpse) {
-            logMessage("道具", "[雪堆] 现在没有未埋尸体可隐藏，先收回。", "player");
-            restoreObjectAt(idx, obj);
-            return;
-        }
-        corpse.hiddenBySnow = true;
-        roundEffects.protectedCorpses += 1;
-    } else if (obj.effect === 'claim_corpse') {
-        // [地毯]（官方仅有澄清"迎客后：该尸体归你、如同你刚杀了他"，无完整卡面）——本数字版据此推断为：
-        // 把另一名玩家的 1 具未埋尸体卷走据为己有，供你之后埋葬掠夺。0F、情境性，区别于 3F 主动的[毒药]。
-        let best = null, bestU = null;
-        aiUncles.forEach(u => (u.corpses || []).forEach(c => { if (!best || (c.loot || 0) > (best.loot || 0)) { best = c; bestU = u; } }));
-        if (!best) {
-            player.objects.splice(idx, 0, obj);
-            logMessage("道具", "[地毯] 现在没有对手的未埋尸体可卷走，先收回。", "player");
-            renderUI();
-            return;
-        }
-        bestU.corpses.splice(bestU.corpses.indexOf(best), 1);
-        player.corpses.push(best);
-        logMessage("道具", `[地毯] 你把 ${bestU.name} 的未埋尸体 ${best.name}（${best.loot}F）卷进地毯据为己有——如同你刚杀了他。`, "warn");
-    } else if (obj.effect === 'coffee') {
-        // 原版[咖啡]：放在一名住客上，立得 1F × 住宿等级；该住客不能再被下毒
-        let cands = allOccupiedSpots().map(s => s.occupant).filter(c => getCardRank(c, 'bribe') >= 1 && !c.hasCoffee);
-        if (cands.length === 0) {
-            player.objects.splice(idx, 0, obj);
-            logMessage("道具", "[咖啡] 旅馆里没有等级≥1的住客可以招待，咖啡先收回。", "player");
-            renderUI();
-            return;
-        }
-        let best = cands.reduce((m, c) => getCardRank(c, 'bribe') > getCardRank(m, 'bribe') ? c : m, cands[0]);
-        best.hasCoffee = true;
-        addPlayerCash(getCardRank(best, 'bribe'));
-        logMessage("道具", `[咖啡] 招待了 ${best.name}：立刻获得 ${getCardRank(best, 'bribe')}F；他本轮不能被下毒。`, "player");
-    } else if (obj.effect === 'return_build') {
-        objectEffects.returnHelpersFor.build = true;
-    } else if (obj.effect === 'return_bribe') {
-        objectEffects.returnHelpersFor.bribe = true;
-    } else if (obj.effect === 'return_kill') {
-        objectEffects.returnHelpersFor.kill = true;
-    } else if (obj.effect === 'return_bury') {
-        objectEffects.returnHelpersFor.bury = true;
-    } else if (obj.effect === 'catchup') {
-        // 原版：从「处理尸体最多的玩家」身上拿 6F；若对方现金不足 6F，则拿走他的全部现金（零和转移，非银行发钱）
-        let playerBuried = playerBuriedCount();
-        let leader = aiUncles.slice().sort((a, b) => uncleDisposedCount(b) - uncleDisposedCount(a))[0];
-        let leaderBuried = leader ? uncleDisposedCount(leader) : 0;
-        if (leader && playerBuried < leaderBuried) {
-            let taken = Math.min(6, leader.cash);
-            leader.cash -= taken;
-            addPlayerCash(taken);
-            logMessage("道具", `[告解室] 你处理的尸体比 ${leader.name} 少，从他身上拿走 ${taken}F。`, "player");
-        } else {
-            logMessage("道具", "[告解室] 你处理的尸体不比任何对手少，本次没有收益。", "player");
-        }
-    } else if (obj.effect === 'remove_corpse') {
-        let corpse = player.corpses.shift();
-        if (corpse) {
-            removedStack.push(corpse);
-        } else {
-            logMessage("道具", "[墓碑] 现在没有未埋尸体可移走，先收回。", "player");
-            restoreObjectAt(idx, obj);
-            return;
-        }
-    } else if (obj.effect === 'poison') {
-        // 原版：喝过[咖啡]的住客不能被下毒。目标=旅馆中油水最高者，含拖车住客（用 allOccupiedSpots 而非只看 rooms）
-        let targets = allOccupiedSpots().filter(s => !s.occupant.hasCoffee);
-        targets.sort((a, b) => (b.occupant.loot || 0) - (a.occupant.loot || 0));
-        if (targets[0]) {
-            let victim = targets[0].occupant;
-            targets[0].clear();
-            victim.isDead = true;
-            player.corpses.push(victim);
-            logMessage("道具", `[毒药] 毒杀了油水最高的 ${victim.name}（${victim.loot}F），尸体归你。`, "warn");
-        } else {
-            logMessage("道具", "[毒药] 旅馆里没有可下毒的旅客。", "player");
-            restoreObjectAt(idx, obj);
-            return;
-        }
-    } else if (obj.effect === 'bury_discount') {
-        objectEffects.buryDiscount += 1;
-    } else if (obj.effect === 'well') {
-        objectEffects.well = true;
-    } else if (obj.effect === 'build_from_room') {
-        objectEffects.buildFromRoom = true;
-        logMessage("道具", "下一次建造时，你可以直接选择旅馆房间中的旅客。", "player");
-    }
-
-    renderUI();
+    const obj = player.objects.find(o => o.instanceId === instanceId);
+    if (!obj || spectatorMode) return;
+    const wheelbarrow = obj.effect === 'build_from_room';
+    const canStart = wheelbarrow && currentPhase.startsWith('action') && isHumanTurn() && !pendingAction.type;
+    const help = wheelbarrow ? '建造时可直接选择高亮的客房或拖车，确定建造后才消耗。'
+        : '符合使用条件时会自动询问，保留道具不会消耗行动。';
+    showGameChoices(obj.name + ' · ' + obj.timing, obj.desc, [{
+        name: canStart ? '开始建造' : '知道了', desc: help, select: () => { if (canStart) initiateBuild(); }
+    }], canStart ? '返回' : undefined, canStart ? () => {} : undefined);
 }
 
 // ==========================================
@@ -4449,7 +4230,7 @@ const TUTORIAL_PAGES = [
         title: "🌗 一轮分三个阶段",
         body: `<ul class="tut-list">
                  <li><strong>① 黄昏·迎客</strong>：本轮"主理人"把入店牌堆顶的旅客逐个安排进<strong>每一间开放客房</strong>（牌堆正面朝上）。开放客房 = 有钥匙的门：每人 1 间起始房 + 中立房（2~3 人 3 间、<strong>4 人全 8 间开放</strong>）。</li>
-                 <li><strong>② 夜晚·行动</strong>：你和叔叔<strong>各做 2 次行动</strong>（轮流）。这是博弈的核心。</li>
+                 <li><strong>② 夜晚·行动</strong>：从主理人开始，每人依次行动一次，再按相同顺序行动一次。</li>
                  <li><strong>③ 清晨·结算</strong>：警察调查 → 房客退房收租 → 给帮凶发工资。</li>
                </ul>
                <p>每轮结束后，<strong>主理人轮换</strong>到另一方。</p>`
@@ -4460,7 +4241,7 @@ const TUTORIAL_PAGES = [
                  <li><span class="tut-chip red">红</span> 手工业者 — 擅长<strong>建造别馆</strong></li>
                  <li><span class="tut-chip blue">蓝</span> 商贾 — 擅长<strong>拉拢帮凶</strong></li>
                  <li><span class="tut-chip purple">紫</span> 神职 — 擅长<strong>埋葬尸体</strong></li>
-                 <li><span class="tut-chip green">绿</span> 贵族 — 没特长，但<strong>身上油水最多</strong></li>
+                 <li><span class="tut-chip green">绿</span> 贵族 — 没有特长，多数别馆建成后会给你现金</li>
                  <li><span class="tut-chip grey">灰</span> 警察 — 擅长<strong>刺杀</strong>，但清晨留在店里会<strong>引来查案</strong></li>
                  <li><span class="tut-chip yellow">黄</span> 农民 — 等级 0 的<strong>廉价劳力</strong></li>
                </ul>`
@@ -4469,11 +4250,11 @@ const TUTORIAL_PAGES = [
         title: "🎲 五种行动",
         body: `<p>夜晚每次行动，从下面选<strong>一项</strong>：</p>
                <ul class="tut-list">
-                 <li><strong>拉拢</strong>：把客房里的旅客收进手牌，当你的"帮凶"。</li>
+                 <li><strong>拉拢</strong>：将一名旅客收入手牌，或从小酒馆免费拉拢 1 至 2 名农民。</li>
                  <li><strong>建造</strong>：把手牌里的旅客翻成"别馆"，享受它的能力。</li>
                  <li><strong>刺杀</strong>：把旅客就地变成尸体（放在你面前）。</li>
-                 <li><strong>埋尸</strong>：把尸体塞进别馆下，<strong>拿走他身上的油水</strong>。</li>
-                 <li><strong>洗钱/放弃</strong>：现金 ↔ 10F 支票互换。</li>
+                 <li><strong>埋尸</strong>：埋在自己的别馆可独得收益，埋在对手的别馆要与馆主平分。</li>
+                 <li><strong>洗钱/放弃</strong>：选择一个方向兑换现金和 10F 支票，也可以直接跳过。</li>
                </ul>
                <p class="tut-tip">💡 前四种行动的<strong>费用 = 目标的等级</strong>：要打出等量的帮凶牌；其中"特长"和本行动匹配的帮凶会<strong>回到手里</strong>，其余被弃掉。农民打出后回小酒馆。</p>`
     },
@@ -4481,9 +4262,9 @@ const TUTORIAL_PAGES = [
         title: "💰 怎么赚钱",
         body: `<ul class="tut-list">
                  <li><strong>抢劫</strong>：刺杀旅客 → 埋尸拿走他的油水（等级越高越值钱，最高 26F）。</li>
-                 <li><strong>别馆</strong>：建造贵族别馆立刻拿现金；工坊/酒厂/客房服务等提供持续被动。</li>
+                 <li><strong>别馆</strong>：多数贵族别馆建成时给你现金。车间减建造费，酒厂减工资。</li>
                  <li><strong>收租</strong>：清晨你名下客房有住客，每间收 1F。</li>
-                 <li><strong>存钱</strong>：现金上限 <strong>40F</strong>，多余的就洗成 10F 支票存起来（支票不占上限）。</li>
+                 <li><strong>存钱</strong>：现金上限 <strong>40F</strong>，提前兑成支票能腾出收款空间。支票不能用来发工资。</li>
                </ul>`
     },
     {
@@ -4494,9 +4275,9 @@ const TUTORIAL_PAGES = [
     },
     {
         title: "🏆 怎么获胜",
-        body: `<p>两个季度的旅客牌堆都耗尽后，游戏结束。比拼<strong>总财富</strong>：</p>
-               <p style="text-align:center;font-size:15px;color:#ffca28;">现金 + 支票(每张10F) + 别馆终局加成</p>
-               <p>比所有叔叔都有钱，你就是这片乡野最令人侧目的<strong>黑店之王</strong>！👑（平局时埋尸多者胜）</p>
+        body: `<p>第二次用完入店堆，完成本轮后结算。如果迎客后旅客数少于玩家人数，直接结算。每具未埋尸体先付 10F，再计别馆奖励。</p>
+               <p style="text-align:center;font-size:15px;color:#ffca28;">现金（含别馆奖励，上限 40F）+ 支票总额</p>
+               <p><strong>总财富最高者获胜。</strong>同分时比较各自别馆下的尸体数，更多者胜。仍相同则并列。</p>
                <p class="tut-tip">💡 叔叔们与你同规则同资源：盯着对手牌桌上的<strong>手牌数、未埋尸体和别馆</strong>，像在真桌上一样读他们的局势。你还可以把尸体<strong>埋进对手的别馆</strong>——按规矩与他平分赃款。</p>`
     }
 ];
@@ -4523,10 +4304,10 @@ function renderTutorial() {
     document.getElementById('tutorial-body').innerHTML = p.body;
     document.getElementById('tutorial-step-label').innerText = `第 ${tutorialPage + 1} / ${TUTORIAL_PAGES.length} 步`;
     document.getElementById('tutorial-dots').innerHTML =
-        TUTORIAL_PAGES.map((_, i) => `<span class="tut-dot ${i === tutorialPage ? 'on' : ''}" onclick="tutorialPage=${i};renderTutorial();"></span>`).join('');
+        TUTORIAL_PAGES.map((_, i) => `<button type="button" aria-label="第 ${i + 1} 步" aria-current="${i === tutorialPage ? 'step' : 'false'}" class="tut-dot ${i === tutorialPage ? 'on' : ''}" onclick="tutorialPage=${i};renderTutorial();"></button>`).join('');
     document.getElementById('tutorial-prev').disabled = tutorialPage === 0;
     document.getElementById('tutorial-next').innerHTML = tutorialPage === TUTORIAL_PAGES.length - 1
-        ? '开始游戏 <i data-lucide="play"></i>'
+        ? '完成教程 <i data-lucide="check"></i>'
         : '下一步 <i data-lucide="chevron-right"></i>';
     refreshIcons();
 }
@@ -4546,6 +4327,7 @@ function ensureEffectLayer() {
     if (!layer) {
         layer = document.createElement('div');
         layer.id = 'effect-layer';
+        layer.setAttribute('aria-hidden', 'true');
         document.body.appendChild(layer);
     }
     return layer;
@@ -4554,6 +4336,7 @@ function ensureEffectLayer() {
 // 居中过场横幅（开局 / 季度更替 / 新一轮），带音效
 function showBanner(title, subtitle, soundType) {
     const layer = ensureEffectLayer();
+    layer.querySelector('.fx-banner')?.remove();
     const banner = document.createElement('div');
     banner.className = 'fx-banner';
     banner.innerHTML = `<div class="fx-banner-title">${title}</div>${subtitle ? `<div class="fx-banner-sub">${subtitle}</div>` : ''}`;
@@ -4573,22 +4356,6 @@ function getAudioCtx() {
     }
     if (audioCtx.state === 'suspended') { try { audioCtx.resume(); } catch (e) {} }
     return audioCtx;
-}
-
-// 单个音符
-function _tone(ctx, t0, freq, dur, opts = {}) {
-    const { type = 'triangle', gain = 0.07, slideTo = null, attack = 0.008 } = opts;
-    const osc = ctx.createOscillator();
-    const g = ctx.createGain();
-    osc.type = type;
-    osc.frequency.setValueAtTime(freq, t0);
-    if (slideTo) osc.frequency.exponentialRampToValueAtTime(Math.max(20, slideTo), t0 + dur);
-    g.gain.setValueAtTime(0.0001, t0);
-    g.gain.exponentialRampToValueAtTime(gain, t0 + attack);
-    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-    osc.connect(g).connect(ctx.destination);
-    osc.start(t0);
-    osc.stop(t0 + dur + 0.02);
 }
 
 // 一段噪声（用于刀刺、铲土、锤击等打击质感）
@@ -4616,223 +4383,68 @@ function playSound(type) {
     const ctx = getAudioCtx();
     if (!ctx) return;
     const t = ctx.currentTime;
+    // 纸张、落印、敲门等短音效只用滤波噪声。声音与粒子的开关彼此独立。
+    const hit = (after, length, filter, gain, mode = 'lowpass') =>
+        _noise(ctx, t + after, length, { filter, gain, type: mode });
     try {
         switch (type) {
-            case 'checkin': // 门铃叮咚
-                _tone(ctx, t, 660, 0.12, { type: 'sine', gain: 0.09 });
-                _tone(ctx, t + 0.10, 880, 0.20, { type: 'sine', gain: 0.09 });
+            case 'pick':
+                hit(0, .048, 2600, .065);
+                hit(.028, .055, 570, .12);
                 break;
-            case 'flip': // 翻牌：短促的纸张刮擦
-                _noise(ctx, t, 0.07, { gain: 0.06, filter: 2800, type: 'highpass' });
-                _tone(ctx, t + 0.02, 520, 0.07, { type: 'triangle', gain: 0.04, slideTo: 760 });
+            case 'checkin':
+                hit(0, .075, 1800, .08);
+                hit(.05, .19, 425, .33);
                 break;
-            case 'bribe': // 金币叮当（上行）
-                [880, 1040, 1320].forEach((f, i) => _tone(ctx, t + i * 0.06, f, 0.16, { type: 'triangle', gain: 0.055 }));
+            case 'flip': case 'round': case 'bribe':
+                hit(0, .15, 3400, .04, 'bandpass');
+                hit(.06, .09, 1450, .09);
                 break;
-            case 'kill': // 刀刺 + 低频闷击
-                _noise(ctx, t, 0.16, { gain: 0.18, filter: 900 });
-                _tone(ctx, t, 170, 0.24, { type: 'sawtooth', gain: 0.11, slideTo: 45 });
+            case 'kill':
+                hit(0, .16, 1900, .16, 'bandpass');
+                hit(.042, .31, 295, .42);
                 break;
-            case 'build': // 锤击三连
-                [0, 0.12, 0.24].forEach(d => {
-                    _noise(ctx, t + d, 0.06, { gain: 0.14, filter: 520 });
-                    _tone(ctx, t + d, 210, 0.08, { type: 'square', gain: 0.05, slideTo: 120 });
-                });
+            case 'build': case 'police':
+                hit(0, .15, 550, .24);
+                hit(.106, .22, 760, .26);
+                if (type === 'police') hit(.29, .26, 415, .35);
                 break;
-            case 'bury': // 铲土三下（低频噪声）
-                [0, 0.16, 0.32].forEach(d => _noise(ctx, t + d, 0.12, { gain: 0.13, filter: 340 }));
+            case 'bury':
+                hit(0, .25, 980, .095);
+                hit(.17, .33, 340, .27);
                 break;
-            case 'police': // 警笛来回
-                _tone(ctx, t, 740, 0.3, { type: 'square', gain: 0.06, slideTo: 460 });
-                _tone(ctx, t + 0.3, 460, 0.3, { type: 'square', gain: 0.06, slideTo: 740 });
-                _tone(ctx, t + 0.6, 740, 0.3, { type: 'square', gain: 0.06, slideTo: 460 });
+            case 'rent': case 'wage': case 'service': case 'launder':
+                hit(0, .065, 4500, .06, 'bandpass');
+                hit(.032, .12, 2800, .1, 'bandpass');
+                hit(.08, .08, 1150, .105);
                 break;
-            case 'rent': // 收银机 cha-ching
-                _noise(ctx, t, 0.04, { gain: 0.05, filter: 3200, type: 'highpass' });
-                _tone(ctx, t, 990, 0.10, { type: 'triangle', gain: 0.08 });
-                _tone(ctx, t + 0.08, 1320, 0.18, { type: 'triangle', gain: 0.08 });
+            case 'object': case 'carnie':
+                hit(0, .12, 2050, .09);
+                hit(.042, .3, 4600, .04, 'bandpass');
                 break;
-            case 'wage': // 金币落下（下行）
-                [660, 520, 392].forEach((f, i) => _tone(ctx, t + i * 0.07, f, 0.14, { type: 'triangle', gain: 0.055 }));
+            case 'win': case 'seal':
+                hit(0, .14, 3300, .05, 'bandpass');
+                hit(.095, .07, 1900, .17);
+                hit(.1, .33, 420, .45);
                 break;
-            case 'object': // 魔法闪光（上行琶音）
-                [523, 659, 784, 1047].forEach((f, i) => _tone(ctx, t + i * 0.05, f, 0.16, { type: 'sine', gain: 0.05 }));
-                break;
-            case 'carnie': // 马戏团口风琴小调
-                [523, 587, 659, 784, 659, 784, 880].forEach((f, i) => _tone(ctx, t + i * 0.09, f, 0.12, { type: 'square', gain: 0.045 }));
-                break;
-            case 'win':
-                [523, 659, 784, 1047].forEach((f, i) => _tone(ctx, t + i * 0.12, f, 0.3, { type: 'triangle', gain: 0.07 }));
-                break;
-            case 'lose':
-                [440, 392, 330, 262].forEach((f, i) => _tone(ctx, t + i * 0.14, f, 0.32, { type: 'sawtooth', gain: 0.06 }));
-                break;
-            case 'launder': // 数钱/洗钱：轻快的金属叮叮
-                [988, 1175, 988, 784].forEach((f, i) => _tone(ctx, t + i * 0.05, f, 0.09, { type: 'triangle', gain: 0.05 }));
-                break;
-            case 'gamestart': // 开局：低沉不祥的钟
-                _tone(ctx, t, 130, 0.9, { type: 'sine', gain: 0.09 });
-                _tone(ctx, t + 0.02, 196, 0.9, { type: 'sine', gain: 0.06 });
-                _noise(ctx, t, 0.5, { gain: 0.04, filter: 600 });
-                break;
-            case 'season': // 季度更替：低沉的锣
-                _tone(ctx, t, 110, 1.1, { type: 'sine', gain: 0.1, slideTo: 90 });
-                _tone(ctx, t, 165, 1.1, { type: 'triangle', gain: 0.05 });
-                break;
-            case 'round': // 新一轮：柔和的过场音
-                _tone(ctx, t, 392, 0.18, { type: 'sine', gain: 0.05 });
-                _tone(ctx, t + 0.10, 587, 0.22, { type: 'sine', gain: 0.05 });
+            case 'gamestart': case 'season': case 'lose':
+                hit(0, .65, 750, .16);
+                hit(.21, .52, 250, .37);
                 break;
             default:
-                _tone(ctx, t, 440, 0.1, { gain: 0.06 });
+                hit(0, .12, 1150, .15);
         }
-    } catch (err) { /* 音频异常时静默忽略，不永久关闭音效 */ }
+    } catch { /* 音频设备暂不可用时继续对局。 */ }
 }
 
 // ==========================================
 // 视觉特效引擎：飘字 + 粒子 + 锚定到具体房间/资产
 // ==========================================
-function effectAnchor(anchorEl) {
-    if (anchorEl && typeof anchorEl.getBoundingClientRect === 'function') {
-        const r = anchorEl.getBoundingClientRect();
-        if (r.width || r.height) return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
-    }
-    return { x: window.innerWidth / 2, y: window.innerHeight * 0.42 };
-}
-
-function spawnParticles(x, y, opts = {}) {
-    const layer = ensureEffectLayer();
-    const { count = 12, glyphs = ['•'], colors = ['#fff'], spread = 80, rise = -70, size = 15, gravity = false, dur = 900 } = opts;
-    for (let i = 0; i < count; i++) {
-        const p = document.createElement('div');
-        p.className = 'fx-particle';
-        p.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
-        const dx = (Math.random() - 0.5) * spread * 2;
-        const dy = gravity ? Math.abs(rise) * (0.5 + Math.random()) : rise * (0.5 + Math.random());
-        p.style.left = x + 'px';
-        p.style.top = y + 'px';
-        p.style.fontSize = (size * (0.7 + Math.random() * 0.7)).toFixed(0) + 'px';
-        p.style.color = colors[Math.floor(Math.random() * colors.length)];
-        p.style.setProperty('--dx', dx.toFixed(1) + 'px');
-        p.style.setProperty('--dy', dy.toFixed(1) + 'px');
-        p.style.setProperty('--rot', (Math.random() * 720 - 360).toFixed(0) + 'deg');
-        p.style.animationDuration = (dur * (0.7 + Math.random() * 0.5)).toFixed(0) + 'ms';
-        layer.appendChild(p);
-        setTimeout(() => p.remove(), dur + 400);
-    }
-}
-
-function shakeScreen() {
-    document.body.classList.add('screen-shake');
-    setTimeout(() => document.body.classList.remove('screen-shake'), 360);
-}
-
-function glowEl(anchorEl, cls) {
-    if (!anchorEl || !anchorEl.classList) return;
-    anchorEl.classList.add(cls);
-    setTimeout(() => anchorEl.classList.remove(cls), 850);
-}
-
-function sirenFlash() {
-    const layer = ensureEffectLayer();
-    const f = document.createElement('div');
-    f.className = 'fx-siren';
-    layer.appendChild(f);
-    setTimeout(() => f.remove(), 1500);
-}
-
 function confettiRain() {
-    const layer = ensureEffectLayer();
-    const colors = ['#ef5350', '#ffca28', '#66bb6a', '#42a5f5', '#ab47bc', '#ff7043', '#26c6da'];
-    for (let i = 0; i < 30; i++) {
-        const c = document.createElement('div');
-        c.className = 'fx-confetti';
-        c.style.left = (Math.random() * 100).toFixed(1) + 'vw';
-        c.style.background = colors[Math.floor(Math.random() * colors.length)];
-        c.style.animationDelay = (Math.random() * 0.4).toFixed(2) + 's';
-        c.style.animationDuration = (1.4 + Math.random() * 1.2).toFixed(2) + 's';
-        layer.appendChild(c);
-        setTimeout(() => c.remove(), 2900);
-    }
+    window.TableFX?.celebrate();
 }
 
-const EFFECT_META = {
-    checkin: { label: '入住', icon: '🔑' },
-    bribe:   { label: '收买', icon: '🪙' },
-    kill:    { label: '刺杀', icon: '🔪' },
-    build:   { label: '建造', icon: '🔨' },
-    bury:    { label: '埋尸', icon: '⛏️' },
-    police:  { label: '警察突查', icon: '🚨' },
-    rent:    { label: '收租', icon: '💰' },
-    wage:    { label: '付工资', icon: '💸' },
-    object:  { label: '道具', icon: '✨' },
-    carnie:  { label: '嘉年华', icon: '🎪' },
-    launder: { label: '洗钱', icon: '🏦' }
-};
-
-function playEffect(type, detail = '', anchorEl = null) {
+function playEffect(type, detail = '', anchorEl = null, card = null, destination = null) {
     playSound(type);
-    const layer = ensureEffectLayer();
-    const { x, y } = effectAnchor(anchorEl);
-    const meta = EFFECT_META[type] || { label: type, icon: '' };
-
-    // 锚定飘字
-    const burst = document.createElement('div');
-    burst.className = `effect-burst effect-${type} anchored`;
-    burst.style.left = x + 'px';
-    burst.style.top = (y - 8) + 'px';
-    burst.textContent = `${meta.icon} ${meta.label}${detail ? ' · ' + detail : ''}`;
-    layer.appendChild(burst);
-    setTimeout(() => burst.remove(), 1000);
-
-    // 粒子 / 场景特效
-    switch (type) {
-        case 'checkin':
-            spawnParticles(x, y, { count: 10, glyphs: ['✨', '🔑', '·'], colors: ['#ffe082', '#ffca28'], spread: 60, rise: -70, size: 16 });
-            glowEl(anchorEl, 'glow-checkin');
-            break;
-        case 'bribe':
-            spawnParticles(x, y, { count: 12, glyphs: ['🪙', '💵', '◦'], colors: ['#64b5f6', '#90caf9'], spread: 70, rise: -95, size: 16 });
-            glowEl(anchorEl, 'glow-bribe');
-            break;
-        case 'kill':
-            spawnParticles(x, y, { count: 20, glyphs: ['🩸', '●', '✶'], colors: ['#b71c1c', '#ef5350', '#7f0000'], spread: 95, rise: -45, size: 16, gravity: true });
-            glowEl(anchorEl, 'glow-kill');
-            shakeScreen();
-            break;
-        case 'build':
-            spawnParticles(x, y, { count: 14, glyphs: ['🧱', '▪', '▫'], colors: ['#a5d6a7', '#8d6e63', '#bcaaa4'], spread: 80, rise: -55, size: 14, gravity: true });
-            glowEl(anchorEl, 'glow-build');
-            break;
-        case 'bury':
-            spawnParticles(x, y, { count: 16, glyphs: ['●', '◦', '▪'], colors: ['#6d4c41', '#8d6e63', '#4e342e'], spread: 70, rise: -32, size: 13, gravity: true });
-            glowEl(anchorEl, 'glow-bury');
-            break;
-        case 'police':
-            sirenFlash();
-            shakeScreen();
-            spawnParticles(x, y, { count: 10, glyphs: ['🚨', '❗'], colors: ['#ef5350', '#42a5f5'], spread: 90, rise: -60, size: 18 });
-            break;
-        case 'rent':
-            spawnParticles(x, y, { count: 12, glyphs: ['💰', '🪙', '＄'], colors: ['#fff176', '#ffd54f'], spread: 55, rise: -95, size: 15 });
-            glowEl(anchorEl, 'glow-rent');
-            break;
-        case 'wage':
-            spawnParticles(x, y, { count: 12, glyphs: ['💸', '🪙', '↓'], colors: ['#bcaaa4', '#8d6e63'], spread: 55, rise: 80, size: 15, gravity: true });
-            break;
-        case 'object':
-            spawnParticles(x, y, { count: 16, glyphs: ['✨', '★', '✦', '❉'], colors: ['#ffcc80', '#ce93d8', '#80deea', '#fff59d'], spread: 90, rise: -75, size: 16 });
-            break;
-        case 'carnie':
-            confettiRain();
-            spawnParticles(x, y, { count: 14, glyphs: ['🎪', '🎠', '🎟️'], colors: ['#ffb74d', '#ba68c8', '#4dd0e1'], spread: 100, rise: -80, size: 16 });
-            break;
-        case 'launder':
-            spawnParticles(x, y, { count: 12, glyphs: ['🪙', '🏦', '＄'], colors: ['#ffd54f', '#b0bec5'], spread: 60, rise: -70, size: 15 });
-            break;
-    }
+    window.TableFX?.play(type, detail, anchorEl, card, destination);
 }
-
-window.onload = function() {
-    refreshIcons();
-};

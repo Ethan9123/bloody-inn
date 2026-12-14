@@ -1,0 +1,189 @@
+/* Match the register's ink, brass and red leather. */
+html:has(dialog.modal[open]) { overflow: hidden; }
+dialog.modal:not([open]) { display: none; }
+dialog.modal::backdrop { background: rgb(3 8 14 / 75%); backdrop-filter: blur(5px); }
+dialog.modal {
+    --brass: #dfbc83;
+    --ivory: #fbefd9;
+    --line: rgb(198 162 107 / 30%);
+    width: 100%;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: clamp(10px, 3vw, 32px);
+    border: 0;
+    background: transparent;
+    color: #d4dce0;
+}
+
+.modal .modal-content {
+    width: 100%;
+    max-height: 100%;
+    overflow: auto;
+    padding: clamp(20px, 4vw, 34px);
+    border: 1px solid #917553;
+    border-radius: 8px;
+    background: linear-gradient(155deg, #182630, #0e1822 68%);
+    box-shadow: inset 0 0 0 5px #0e1822, inset 0 0 0 6px var(--line), 0 16px 70px #0009;
+}
+
+.modal :is(.modal-content, .tutorial-body, .help-scroll-area) {
+    scrollbar-width: thin;
+    scrollbar-color: #816e50 transparent;
+    overscroll-behavior: contain;
+}
+
+.modal :focus-visible { outline: 2px solid #ffdc9c; outline-offset: 3px; }
+.modal .close-btn {
+    top: 11px;
+    right: 11px;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    font: 28px Georgia, serif;
+    color: var(--ivory);
+    background: none;
+    opacity: .82;
+}
+.modal .close-btn:hover { color: var(--brass); opacity: 1; }
+.modal h2, .modal #tutorial-title {
+    color: var(--ivory);
+    font-size: clamp(18px, 3vw, 23px);
+    letter-spacing: .04em;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+}
+.modal :is(h2 svg, .tutorial-step-label, .draft-step-label, .payment-total strong, .launder-stat strong) {
+    color: var(--brass);
+}
+.modal .lucide { width: 1.12em; height: 1.12em; flex: none; }
+.modal p, .modal .help-scroll-area ul {
+    color: #c5d0d7;
+    font-size: 14px;
+    line-height: 1.75;
+}
+.modal .btn {
+    min-height: 44px;
+    padding: 10px 16px;
+    justify-content: center;
+    font-size: 15px;
+    border-radius: 4px;
+}
+.modal .btn-primary {
+    background: linear-gradient(#ac393a, #822329);
+    border: 1px solid #cd7763;
+    color: #fff5e4;
+    box-shadow: inset 0 0 0 2px #671d25;
+}
+.modal .btn-primary:hover:not(:disabled) { background: #af3438; }
+.modal .btn-secondary { border-color: var(--line); color: var(--ivory); }
+.modal .btn:disabled { opacity: .55; cursor: not-allowed; }
+.modal .modal-footer .btn { width: 100%; }
+
+/* Keep instructions and navigation visible while reading long pages. */
+.modal .help-content, .modal .tutorial-content { display: flex; flex-direction: column; }
+.modal .help-content { max-width: 710px; }
+.help-content h2 { padding-right: 28px; }
+.modal .help-scroll-area { max-height: none; line-height: 1.75; }
+.help-scroll-area h3 { font-size: 17px; color: var(--brass); }
+.help-scroll-area h3:first-child { margin-top: 0; }
+.help-scroll-area ul:first-of-type { list-style: none; }
+.help-scroll-area ol { margin-left: 1.4em; font-size: 14px; }
+.help-scroll-area .badge { display: inline-block; font: 600 12px/1.6 var(--font-body); }
+.modal .tutorial-content { max-width: 600px; height: min(550px, 100%); }
+.modal .tutorial-body { flex: 1; min-height: 0; overflow: auto; font-size: 15px; }
+.modal .tutorial-body p { font-size: inherit; color: inherit; }
+.modal .tutorial-body strong { color: var(--ivory); }
+.modal .tut-list li { border-color: var(--line); border-radius: 3px; }
+.tutorial-body:has(.tut-tip) .tut-list li { padding-block: 3px; margin-bottom: 3px; }
+.modal .tutorial-body:not(:has(.tut-list)) { font-size: clamp(14px, 2.6vmin, 16px); }
+.tutorial-body:not(:has(.tut-list)) p { line-height: 1.9; margin-bottom: 16px; }
+.modal .tutorial-body .tut-tip {
+    background: rgb(198 162 107 / 8%);
+    color: #ebcf9e;
+    border-color: var(--line);
+    font-size: 14px;
+}
+.modal .tutorial-dots { margin: 8px 0; gap: 0; }
+.modal .tut-dot {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    background: none;
+    border: 0;
+    transform: none;
+}
+.tut-dot::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    transform: rotate(45deg);
+    border: 1px solid #a4906d;
+}
+.tut-dot:hover::before, .tut-dot.on::before { background: var(--brass); }
+
+/* Objects, payments and final standings. */
+.modal .draft-content h2 { justify-content: center; }
+.modal .draft-cards, .modal .payment-cards { gap: 10px; }
+.modal .draft-card, .modal .pay-card {
+    flex: 1 1 140px;
+    max-width: 220px;
+    border-radius: 5px;
+    font: 14px/1.5 var(--font-body);
+    align-content: start;
+}
+.modal .draft-card { border-color: var(--line); }
+.modal .draft-card:hover { transform: none; border-color: var(--brass); }
+.modal .pay-card { grid-template-rows: auto auto 1fr auto; }
+#payment-cards .pay-card { cursor: default; }
+#choice-skip[hidden] { display: none; }
+#choice-list .draft-card { grid-template-rows: auto 1fr; min-height: 72px; }
+#choice-list .draft-desc { grid-column: 1 / -1; }
+.modal .pay-card.kept { border-color: var(--brass); background: rgb(198 162 107 / 10%); }
+.modal .pay-card.dropped { opacity: .9; }
+.modal :is(.draft-cost, .pay-cost), .modal .pay-card.kept .pay-state { color: var(--brass); }
+.modal :is(.draft-desc, .pay-card .pay-desc) { font-size: 13px; color: #c5d0d7; }
+.modal .launder-box { padding: 16px; border-color: var(--line); }
+.modal .launder-actions .btn { font-size: 14px; padding: 10px 6px; }
+.modal .score-row { grid-template-columns: 1fr auto; background: #0d1822; font-size: 15px; }
+.modal .score-row.header { background: #0a121a; color: #b9c6ce; }
+.modal .score-row.total { background: #352e27; color: var(--brass); border-color: var(--line); }
+.modal .result-verdict { color: var(--ivory); text-shadow: none; font-size: 18px; text-wrap: balance; }
+
+@media (max-width: 540px) {
+    .modal .tutorial-content { height: min(580px, 100%); }
+    .modal .tutorial-body { font-size: 14px; }
+    .modal .draft-hint { font-size: 13px; line-height: 1.6; margin-bottom: 12px; }
+    .modal .draft-card, .modal .pay-card {
+        flex-basis: 100%;
+        max-width: none;
+        grid-template-columns: 1fr auto;
+        grid-template-rows: auto auto;
+        gap: 2px 10px;
+        padding: 9px 10px;
+        align-items: center;
+    }
+    .modal :is(.draft-cost, .pay-cost) { grid-area: 1 / 2; text-align: right; }
+    .modal .draft-name, .modal .pay-name { grid-area: 1 / 1; }
+    .modal .draft-timing, .modal .pay-state { grid-area: 2 / 2; color: #c5d0d7; font-size: 12px; }
+    .modal .launder-actions { flex-direction: column; gap: 8px; }
+}
+
+@media (max-height: 500px) {
+    dialog.modal { padding: 8px; }
+    .modal .modal-content { padding: 16px 20px; }
+    .modal .close-btn { top: 8px; right: 8px; }
+    .modal h2, .modal #tutorial-title { padding-bottom: 6px; margin-bottom: 8px; font-size: 18px; }
+    .modal .tutorial-dots { margin-block: 4px; }
+    .modal .pay-card { padding-block: 8px; gap: 3px; }
+    .modal .score-row { padding-block: 6px; }
+    .modal :is(.score-board, .result-verdict, .draft-hint, .payment-cards) { margin-bottom: 8px; }
+}
+
+@media (max-height: 315px) {
+    .modal .tutorial-content, .modal .help-content { display: block; height: auto; }
+    .modal .tutorial-body, .modal .help-scroll-area { overflow: visible; }
+}

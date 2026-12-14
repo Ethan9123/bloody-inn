@@ -1,0 +1,201 @@
+/* Printed cards. The upper field carries the profession, the lower field carries the rules. */
+:root {
+    --grain: url("assets/grain.svg");
+    --pigment: #695441;
+    --portrait-x: 0%;
+    --portrait-y: 0%;
+    --sheet: #e8cd93;
+}
+.artisan-red      { --pigment: #a82f1d; }
+.merchant-blue    { --pigment: #1c668a; }
+.religious-purple { --pigment: #64437e; }
+.noble-green      { --pigment: #326c49; }
+.police-grey      { --pigment: #505c69; }
+.peasant-yellow   { --pigment: #bd761f; }
+.carnie-orange    { --pigment: #c1491c; }
+.notable-gold     { --pigment: #956c15; }
+
+#game-screen {
+    --ink: #111719;
+    --paper: #f7e8c5;
+    --brass: #edbf74;
+    --rule: #b1854c60;
+    background: linear-gradient(110deg,#071214d6,#1a1816c9), url("assets/inn.webp") center / cover fixed, #0f1717;
+}
+#game-screen .glass {
+    background: #101e22f3;
+    box-shadow: 0 2px 4px #0003;
+}
+#game-screen :is(.game-header, .seat-order-bar) { background: #0f171af7; }
+#game-screen .room-door { background: #0b1316d6; border-color: #ac835960; }
+#game-screen .room-door.closed-room {
+    background: repeating-linear-gradient(116deg,transparent 0 9px,#cd995208 9px 10px), #1c201c70;
+}
+#game-screen .card {
+    --field: linear-gradient(165deg,#21110244,transparent 52%,#2414043d) top / 100% 68px no-repeat;
+    background: var(--grain), var(--field), linear-gradient(var(--pigment) 68px, var(--sheet) 68px);
+    border: solid 3px #171210;
+    box-shadow: 0 3px 6px #0007, 0 0 0 1px #cfaa6c73;
+    border-radius: 5px;
+    isolation: isolate;
+    transition: transform .18s cubic-bezier(.21,.84,.36,1.36), box-shadow .16s, filter .14s;
+}
+#game-screen .card:has(.card-art)::after {
+    background: linear-gradient(#130a0580,transparent 28% 72%,#1c070752);
+    height: 68px;
+}
+#game-screen .card-art { height: 68px; opacity: .98; }
+#game-screen .card:not(:has(.card-art)) .card-emblem {
+    top: 7px;
+    opacity: 1;
+    color: #f4d293;
+    border: 2px solid;
+    background: #170f0d73;
+    transform: rotate(-6deg);
+    box-shadow: 1px 2px #23140896, inset 0 0 0 2px #31190766;
+}
+#game-screen .card .card-header { min-height: 68px; padding: 2px; }
+#game-screen .card .card-rank, #game-screen .card .card-icon-aptitude:not(:empty) {
+    background: var(--grain), #221916ed;
+    color: #ffdc8b;
+    box-shadow: 0 1px 1px #0008;
+    border: 1px solid #ffcf8066;
+}
+#game-screen .card .card-body {
+    padding: 6px 6px 4px;
+    border-top: 2px solid #2a1813;
+    color: #24190d;
+    align-items: center;
+}
+#game-screen .card .card-name,
+#game-screen .card .annex-title,
+#game-screen .card .card-loot { text-shadow: none; }
+#game-screen .card .card-name { color: #251b11; font-weight: 900; }
+#game-screen .card .card-role-label { color: #594122; }
+#game-screen .card .card-loot {
+    font: 800 13px/20px Georgia, var(--font-body);
+    min-width: 27px;
+    text-align: center;
+    color: #372003;
+    background: #ebad38;
+    box-shadow: inset 0 0 0 1px #ffd57b, 0 1px #643d1e;
+    border: 1px solid #654119;
+    border-radius: 50%;
+    padding-inline: 3px;
+}
+#game-screen .card .card-footer {
+    padding: 5px 6px;
+    background: #ffedbf47;
+    border-top: 1px solid #61442566;
+    line-height: 1.47;
+}
+#game-screen .card .annex-title { color: #722b16; font-weight: 900; }
+#game-screen .card .annex-ability { color: #362615; }
+#game-screen .annex-slot-container .card-body span[style] { color: #693419 !important; margin-top: 0 !important; }
+#game-screen .card.dead {
+    background: var(--grain),linear-gradient(#382521 68px, #cbb28a 68px) !important;
+    border-color: #230e09 !important;
+}
+#game-screen .card.dead .card-body { margin: 0; padding-bottom: 6px; flex: 1; }
+#game-screen .card.dead .card-header::after {
+    content: '已故';
+    transform: rotate(-12deg);
+    color: #fff2dc;
+    background: #932c1a;
+    font: bold 12px/18px var(--font-body);
+    border: 1px solid #e5a678;
+    padding: 0 4px;
+    margin: 4px;
+}
+#game-screen .card.dead .card-role-label { color: #782816; }
+#game-screen :is(.room-door.highlight, .annex-slot-container.highlight, .card.highlight) {
+    box-shadow: 0 0 0 2px #f1c06f, 0 0 13px #c56c2640;
+}
+#game-screen .card.selected {
+    outline: 3px solid #fff0bc;
+    outline-offset: -4px;
+    box-shadow: 0 0 0 3px #cd3923, 0 5px 8px #0009 !important;
+    transform: translateY(-4px) rotate(-1deg);
+}
+#game-screen .card.selected::before {
+    content: '✓';
+    position: absolute;
+    z-index: 3;
+    top: 28px;
+    right: 9px;
+    width: 27px;
+    border-radius: 50%;
+    border: 2px solid #fff0bd;
+    font: 900 19px/27px Arial,sans-serif;
+    text-align: center;
+    color: #fff7d0;
+    background: #a42618;
+    box-shadow: 0 2px 6px #150501aa;
+}
+#game-screen .btn-action { transition: transform .14s, background-color .15s, border-color .15s; }
+@media (hover: hover) and (pointer: fine) {
+    html:not(.quiet-table) #game-screen :is(.card.clickable,.card.highlight,.clickable > .card):hover {
+        transform: translateY(-4px) rotate(-.8deg);
+        filter: brightness(1.08);
+    }
+}
+html:not(.quiet-table) #game-screen :is(.clickable,.btn-action,.card.highlight):active,
+html:not(.quiet-table) :is(.draft-card,#btn-start):active {
+    transform: translateY(1px) scale(.97);
+    transition: transform .055s ease-out;
+}
+.quiet-table #game-screen .card:is(:hover,.selected) { transform: none; }
+#game-screen .chapel-option { display: flex; align-items: center; gap: 6px; min-height: 30px; cursor: pointer; }
+.chapel-option input { width: 17px; height: 17px; accent-color: #b98138; }
+#choice-list button.pay-card { cursor: pointer; }
+#choice-list button.pay-card:is(:hover, :focus-visible) { border-color: #edbf74; outline: 1px solid #edbf74; }
+
+
+/* A user-provided card scan takes precedence over the original profession portrait. */
+.merchant-blue, .peasant-yellow { --portrait-x: 33.3333%; }
+.religious-purple, .carnie-orange { --portrait-x: 66.6667%; }
+.noble-green, .notable-gold { --portrait-x: 100%; }
+.police-grey, .peasant-yellow, .carnie-orange, .notable-gold { --portrait-y: 100%; }
+.print-portrait {
+    position: absolute;
+    width: 82px;
+    height: 82px;
+    top: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: url("assets/professions.webp") var(--portrait-x) var(--portrait-y) / 400% 200%;
+    mask-image: linear-gradient(90deg, transparent, black 22% 78%, transparent);
+}
+.card-art + .print-portrait { display: none; }
+#game-screen .card:not(:has(.card-art)) .print-portrait + .card-emblem {
+    inset: 37px 5px auto auto;
+    width: 25px;
+    height: 25px;
+    border-width: 1px;
+    padding: 3px;
+    background: #281912af;
+}
+#game-screen .card.dead .print-portrait { filter: grayscale(.85); }
+#game-screen .card > .print-portrait { clip-path: inset(0 0 10px); }
+#game-screen .room-service-icon { width: auto; min-width: 26px; padding-inline: 3px; }
+#game-screen .wf-traveler {
+    position: relative;
+    padding-right: 72px;
+    border-left: 4px solid var(--pigment);
+    background: linear-gradient(90deg,#101719 30%,transparent 150%), var(--pigment);
+    color: #ffeabd;
+    overflow: hidden;
+}
+#game-screen .incoming-portrait {
+    position: absolute;
+    right: 0;
+    width: 72px;
+    height: 100%;
+    top: 0;
+    mask-image: linear-gradient(90deg,transparent,#000 25%);
+}
+#game-screen .incoming-portrait .card-art { height: 100%; }
+#game-screen .incoming-portrait .card-emblem { display: none; }
+#game-screen .incoming-portrait .print-portrait { top: 50%; transform: translate(-50%,-50%); }
+.print-flight .print-portrait { width: 100%; height: auto; aspect-ratio: 1; top: 4%; }
+.print-flight .print-portrait ~ .card-emblem { display: none; }

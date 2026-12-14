@@ -1,0 +1,160 @@
+/* Overlays share screen coordinates with the board, independent of panel scroll. */
+#effect-layer { display: block; overflow: hidden; contain: strict; }
+#effect-layer > :is(.print-flight,.print-fleck,.print-strike,.print-callout) {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+#effect-layer .fx-banner {
+    position: absolute;
+    top: min(17%, 138px);
+    width: max-content;
+    max-width: min(92%, 490px);
+    padding: 12px 28px;
+    background: #101416f5;
+    border: solid #c0904e;
+    border-width: 2px 0;
+    border-radius: 1px;
+    box-shadow: 0 5px 24px #0008;
+    white-space: normal;
+    animation-duration: 1.25s;
+}
+#effect-layer .fx-banner-title { font-size: clamp(18px, 2vw, 26px); color: #ffe1a4; text-shadow: none; }
+#effect-layer .fx-banner-sub { color: #edd6ac; font-size: 14px; margin-top: 3px; }
+.print-flight {
+    width: 92px;
+    height: 128px;
+    transform-style: preserve-3d;
+    z-index: 2;
+}
+.print-flight:is(.keep,.bistro,.spend) { width: 70px; height: 94px; z-index: 1; }
+.print-flight :is(.print-face, .print-back) {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border: 4px solid #181311;
+    outline: 1px solid #f4d28b;
+    border-radius: 5px;
+    box-shadow: 0 14px 16px #04050999;
+    background: var(--grain), var(--pigment);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+.print-flight .print-back { transform: rotateY(180deg); background: var(--grain), #222229; }
+.print-flight .card-art {
+    width: 100%;
+    height: 84%;
+    object-position: 50% 20%;
+    mask-image: linear-gradient(90deg, transparent 13%, black 28% 72%, transparent 87%);
+}
+.print-flight .card-emblem, .print-flight .print-back > :is(svg,span) {
+    position: absolute;
+    inset: 9% 0 auto;
+    width: 74%;
+    height: 60%;
+    margin: auto;
+    color: #f8d493;
+    font: 900 48px/1.4 Georgia, serif;
+    fill: currentColor;
+    opacity: 1;
+    text-align: center;
+}
+.print-flight .card-art + .card-emblem { display: none; }
+.print-flight .print-back span { color: #eb6946; }
+.print-flight b {
+    position: absolute;
+    inset: auto 0 0;
+    background: var(--grain), #edd098;
+    color: #231815;
+    text-align: center;
+    font: 800 13px/1.2 var(--font-body);
+    padding: 6px 1px;
+    overflow-wrap: anywhere;
+}
+.print-flight:is(.keep,.bistro,.spend) b { font-size: 11px; }
+.print-callout {
+    font: bold 15px/1.4 var(--font-body);
+    max-width: 185px;
+    z-index: 4;
+    text-align: center;
+    padding: 4px 13px;
+    background: var(--grain), #f5d89d;
+    color: #311a0d;
+    box-shadow: 0 3px 5px #0006;
+    border: 2px solid #251b15;
+    border-radius: 2px;
+}
+.print-callout:is(.kill,.police,.wage) { background: var(--grain), #912319; color: #fff0c9; }
+.print-callout:is(.keep,.spend,.bistro) { font-size: 13px; padding: 2px 7px; }
+.print-callout.keep { background: #1a5047; color: #fff1b8; }
+.print-strike {
+    width: 178px;
+    height: 21px;
+    z-index: 3;
+    background: #c0271a;
+    clip-path: polygon(0 66%,45% 25%,36% 21%,100% 0,48% 60%,96% 43%,27% 99%,39% 65%);
+}
+.print-fleck { z-index: 3; width: 8px; height: 8px; background: currentColor; }
+.print-fleck.coin {
+    width: 13px;
+    height: 13px;
+    border: 1px solid #f7e29e;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 2px #70451f99, 1px 2px #71421d;
+}
+.print-fleck.note { width: 20px; height: 12px; border: 2px double #807146; }
+.print-fleck.leaf { width: 12px; border-radius: 80% 0; }
+.print-fleck.grain { width: 4px; border-radius: 80%; }
+.print-fleck.chip { width: 15px; height: 5px; clip-path: polygon(0 23%,100% 0,65% 97%,16% 71%); }
+.print-fleck.spark { width: 2px; height: 11px; box-shadow: 0 0 6px currentColor; }
+.print-fleck.star { width: 13px; height: 13px; clip-path: polygon(50% 0,61% 37%,100% 50%,61% 63%,50% 100%,39% 63%,0 50%,39% 37%); }
+.print-fleck.ribbon { width: 7px; height: 14px; }
+.print-fleck.blot { width: 7px; height: 13px; border-radius: 80% 50% 95% 10%; }
+.print-fleck.dust { border-radius: 42%; filter: blur(1px); }
+.motion-switch svg { width: 19px; height: 19px; }
+#setup-screen .motion-switch { color: var(--gold); width: 30px; justify-content: center; }
+.motion-switch[aria-pressed="true"] .motion-off { display: none; }
+.motion-switch[aria-pressed="false"] svg { opacity: .65; }
+.quiet-table #game-screen *, .quiet-table .fx-banner, .quiet-table .draft-card {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+}
+@media (max-width: 600px) {
+    .print-flight { width: 76px; height: 105px; }
+    #game-screen .header-right .btn { padding-inline: 7px; }
+    #setup-screen .setup-tools { gap: 6px; }
+}
+
+
+.print-slip {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 3;
+    min-width: 100px;
+    padding: 7px 12px;
+    text-align: center;
+    background: var(--grain), #f2dda7;
+    color: #284435;
+    font: bold 24px Georgia,serif;
+    border: 4px double;
+    outline: 2px solid #f5e7bd;
+    box-shadow: 0 4px 12px #0008;
+}
+.print-slip.object { font: bold 17px var(--font-body); color: #572518; }
+#game-screen #player-hand .card[data-outcome] .card-header::after {
+    content: attr(data-outcome);
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    background: #161311f2;
+    color: #ffdfa9;
+    padding: 2px 7px;
+    font: 600 12px/17px var(--font-body);
+    border-top-right-radius: 4px;
+}
+#game-screen #player-hand .card[data-outcome$="回手"] .card-header::after {
+    background: #164d3a;
+    color: #ccffdb;
+}

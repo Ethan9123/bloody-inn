@@ -1,4 +1,17 @@
-﻿:root {
+@font-face {
+    font-family: "Cinzel";
+    src: url("assets/Cinzel.woff2") format("woff2");
+    font-weight: 400 900;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Outfit";
+    src: url("assets/Outfit.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+:root {
     --bg-dark: #0a0a0a;
     --bg-panel: rgba(20, 20, 20, 0.7);
     --border-color: rgba(255, 255, 255, 0.08);
@@ -12,8 +25,8 @@
     --color-peasant: #e65100;
     --color-neutral: #9e9e9e;
     
-    --font-heading: 'Cinzel', serif;
-    --font-body: 'Outfit', sans-serif;
+    --font-heading: 'Cinzel', Georgia, 'Songti SC', SimSun, serif;
+    --font-body: 'Outfit', 'PingFang SC', 'Microsoft YaHei', sans-serif;
     
     --transition-speed: 0.3s;
 }
@@ -36,6 +49,19 @@ body {
     line-height: 1.5;
     overflow-x: hidden;
 }
+
+.lucide {
+    width: 1.2em;
+    height: 1.2em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex: none;
+}
+.sound-switch[aria-pressed="true"] .lucide-volume-x,
+.sound-switch[aria-pressed="false"] .lucide-volume-2 { display: none; }
 
 /* 玻璃拟物风格容器 */
 .glass {
@@ -120,93 +146,10 @@ body {
     cursor: not-allowed;
 }
 
-.btn-toggle-group {
-    display: flex;
-    gap: 8px;
-    background: rgba(0, 0, 0, 0.2);
-    padding: 4px;
-    border-radius: 6px;
-    border: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-.btn-toggle {
-    background: transparent;
-    color: #888;
-    font-size: 13px;
-    padding: 6px 12px;
-}
-
-.btn-toggle.active {
-    background: rgba(255, 255, 255, 0.08);
-    color: #fff;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-}
-
 .btn-large {
     padding: 14px 28px;
     font-size: 16px;
     border-radius: 6px;
-}
-
-/* 1. 设置屏幕样式 */
-#setup-screen {
-    justify-content: center;
-    align-items: center;
-    background: radial-gradient(circle, #220505 0%, #000 100%);
-}
-
-.setup-container {
-    width: 90%;
-    max-width: 500px;
-    padding: 40px;
-    text-align: center;
-    border-color: rgba(198, 40, 40, 0.15);
-    box-shadow: 0 0 40px rgba(198, 40, 40, 0.1);
-}
-
-.game-title {
-    font-family: var(--font-heading);
-    font-size: 40px;
-    font-weight: 900;
-    color: #d32f2f;
-    letter-spacing: 0;
-    text-shadow: 0 0 15px rgba(211, 47, 47, 0.5);
-    margin-bottom: 4px;
-}
-
-.game-subtitle {
-    font-family: var(--font-heading);
-    font-size: 18px;
-    font-weight: 500;
-    color: #9e9e9e;
-    letter-spacing: 0;
-    margin-bottom: 30px;
-}
-
-.setup-box {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    text-align: left;
-}
-
-.setup-group {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.setup-group label {
-    font-size: 13px;
-    font-weight: 600;
-    color: #90a4ae;
-    text-transform: uppercase;
-    letter-spacing: 0;
-}
-
-#btn-start {
-    margin-top: 10px;
-    justify-content: center;
 }
 
 /* 2. 游戏头部样式 */
@@ -447,17 +390,7 @@ body {
 /* 5. 旅馆客房版图 */
 .inn-board-container {
     padding: 16px;
-    background-image:
-        linear-gradient(rgba(10, 10, 10, 0.72), rgba(10, 10, 10, 0.72)),
-        url("血腥旅馆简体中文PNP/board.jpg");
-    background-size: cover;
-    background-position: center;
     overflow: hidden;
-}
-
-.expansion-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
 }
 
 .inn-header h3 {
@@ -1020,6 +953,103 @@ body {
     font-weight: 700;
 }
 
+.commentary-box {
+    padding: 16px;
+    border-color: rgba(255, 202, 40, 0.14);
+}
+
+.commentary-box.muted {
+    opacity: 0.72;
+}
+
+.commentary-box h3 {
+    font-family: var(--font-heading);
+    font-size: 14px;
+    color: #ffd166;
+    margin-bottom: 12px;
+    letter-spacing: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.commentary-current {
+    background: rgba(255, 202, 40, 0.08);
+    border: 1px solid rgba(255, 202, 40, 0.16);
+    border-radius: 6px;
+    padding: 12px;
+}
+
+.cast-kicker {
+    color: #ffca28;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0;
+    margin-bottom: 6px;
+}
+
+.cast-main {
+    color: #f4f1e8;
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.cast-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.cast-details span {
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    color: #cfd8dc;
+    background: rgba(0, 0, 0, 0.22);
+    padding: 3px 7px;
+    font-size: 11px;
+    line-height: 1.2;
+}
+
+.commentary-feed {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 220px;
+    overflow-y: auto;
+    margin-top: 10px;
+    padding-right: 2px;
+}
+
+.cast-item {
+    display: grid;
+    grid-template-columns: 38px 1fr;
+    gap: 8px;
+    padding: 8px;
+    border-radius: 6px;
+    background: rgba(0, 0, 0, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.cast-time {
+    color: #78909c;
+    font-size: 10px;
+    padding-top: 2px;
+}
+
+.cast-item strong {
+    color: #eceff1;
+    font-size: 12px;
+}
+
+.cast-item p {
+    color: #aeb8c2;
+    font-size: 11px;
+    line-height: 1.4;
+    margin-top: 2px;
+}
+
 .ai-status-box {
     padding: 16px;
 }
@@ -1192,7 +1222,10 @@ body {
     box-shadow: 0 0 8px rgba(255, 202, 40, 0.45);
     animation: chip-pulse 1s ease-in-out infinite alternate;
 }
-@keyframes chip-pulse { from { transform: scale(1); } to { transform: scale(1.07); } }
+@keyframes chip-pulse {
+    from { box-shadow: 0 0 0 1px #f5bf62; }
+    to { box-shadow: 0 0 0 1px #f5bf62, 0 0 12px #ecb14b95; }
+}
 
 /* 回合聚光灯：当前行动者的牌桌区发光 + 思考指示 */
 .uncle-card.active-turn {
@@ -1231,60 +1264,6 @@ body {
 }
 .seat-chip.human { font-weight: 700; }
 .seat-arrow { color: #546e7a; }
-
-/* 卡牌飞行（桌面感：卡从一处飞到另一处） */
-.fly-card {
-    position: fixed;
-    z-index: 4000;
-    width: 64px;
-    height: 88px;
-    border-radius: 6px;
-    background: linear-gradient(145deg, #283593, #1a237e);
-    border: 2px solid #7986cb;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.6);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 10px;
-    color: #e8eaf6;
-    text-align: center;
-    padding: 4px;
-    pointer-events: none;
-    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s;
-}
-@media (prefers-reduced-motion: reduce) {
-    .fly-card { transition: none; display: none; }
-}
-
-/* 设置：叔叔②③难度下拉 */
-.extra-ai-diffs {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin-top: 10px;
-}
-.extra-ai-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-}
-.extra-ai-row label {
-    font-size: 13px;
-    color: #b0bec5;
-    margin: 0;
-}
-.extra-ai-row select {
-    flex: 0 0 auto;
-    min-width: 130px;
-    background: rgba(0, 0, 0, 0.35);
-    color: #eceff1;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 4px;
-    padding: 6px 8px;
-    font-size: 13px;
-}
-.extra-ai-row select:focus { outline: 1px solid #ef5350; }
 
 /* 财富轨：其他叔叔标记 */
 .marker.extra-uncle {
@@ -1593,48 +1572,6 @@ body {
     place-items: center;
 }
 
-.effect-burst {
-    font-family: var(--font-heading);
-    font-weight: 900;
-    font-size: 22px;
-    color: #fff;
-    padding: 12px 18px;
-    border-radius: 8px;
-    border: 1px solid rgba(255,255,255,0.22);
-    background: rgba(0,0,0,0.72);
-    box-shadow: 0 10px 30px rgba(0,0,0,0.45);
-    animation: effect-pop 0.95s ease forwards;
-}
-
-.effect-checkin { color: #ffe082; }
-.effect-bribe { color: #64b5f6; }
-.effect-kill { color: #ef5350; }
-.effect-build { color: #a5d6a7; }
-.effect-bury { color: #b39ddb; }
-.effect-police { color: #90caf9; }
-.effect-rent { color: #fff176; }
-.effect-wage { color: #bcaaa4; }
-.effect-object { color: #ffcc80; }
-.effect-carnie { color: #ffb74d; }
-
-@keyframes effect-pop {
-    0% { opacity: 0; transform: translateY(18px) scale(0.82); }
-    18% { opacity: 1; transform: translateY(0) scale(1); }
-    100% { opacity: 0; transform: translateY(-36px) scale(1.08); }
-}
-
-.screen-shake {
-    animation: screen-shake 0.34s ease;
-}
-
-@keyframes screen-shake {
-    0%, 100% { transform: translateX(0); }
-    20% { transform: translateX(-5px); }
-    40% { transform: translateX(4px); }
-    60% { transform: translateX(-3px); }
-    80% { transform: translateX(2px); }
-}
-
 @media (max-width: 1180px) {
     .main-layout {
         height: auto;
@@ -1685,10 +1622,6 @@ body {
 
     .card {
         width: min(140px, 100%);
-    }
-
-    .btn-toggle-group {
-        flex-direction: column;
     }
 }
 
@@ -1801,13 +1734,6 @@ body {
 /* ==========================================================================
    新手教程
    ========================================================================== */
-.setup-actions {
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-}
-.setup-actions .btn { flex: 1; min-width: 160px; }
-
 .tutorial-content {
     max-width: 560px;
     width: min(560px, 92vw);
@@ -1978,13 +1904,13 @@ body {
     max-width: 80vw;
     padding: 12px 14px;
     border-radius: 10px;
-    background: rgba(18, 14, 20, 0.97);
+    background: #0b1822fa;
     border: 1px solid rgba(255, 202, 40, 0.35);
     box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6);
     pointer-events: none;
     font-size: 12.5px;
     line-height: 1.55;
-    color: #cfd8dc;
+    color: #dbe0e5;
     backdrop-filter: blur(4px);
 }
 .card-tip.hidden { display: none; }
@@ -2065,87 +1991,6 @@ body {
 .payment-total strong { color: #ffca28; }
 
 /* ==========================================================================
-   动作特效：锚定飘字 / 粒子 / 警笛 / 彩纸 / 房间高亮
-   ========================================================================== */
-.effect-burst.anchored {
-    position: fixed;
-    transform: translate(-50%, -50%);
-    animation: effect-float 1s ease forwards;
-    white-space: nowrap;
-    font-size: 18px;
-    padding: 8px 14px;
-}
-@keyframes effect-float {
-    0%   { opacity: 0; transform: translate(-50%, -40%) scale(0.82); }
-    18%  { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-    100% { opacity: 0; transform: translate(-50%, -130%) scale(1.06); }
-}
-
-.fx-particle {
-    position: fixed;
-    transform: translate(-50%, -50%);
-    will-change: transform, opacity;
-    animation: fx-particle-move 0.9s ease-out forwards;
-    pointer-events: none;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
-    z-index: 3001;
-}
-@keyframes fx-particle-move {
-    0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.4) rotate(0deg); }
-    15%  { opacity: 1; }
-    100% { opacity: 0; transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, -60px))) scale(1.05) rotate(var(--rot, 180deg)); }
-}
-
-.fx-siren {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    animation: fx-siren-flash 1.4s ease-in-out;
-    z-index: 2999;
-    mix-blend-mode: screen;
-}
-@keyframes fx-siren-flash {
-    0%, 100%        { background: transparent; }
-    10%, 30%, 50%, 70% { background: rgba(239, 83, 80, 0.22); }
-    20%, 40%, 60%, 80% { background: rgba(66, 165, 245, 0.22); }
-}
-
-.fx-confetti {
-    position: fixed;
-    top: -16px;
-    width: 9px;
-    height: 14px;
-    border-radius: 2px;
-    pointer-events: none;
-    opacity: 0.92;
-    animation: fx-confetti-fall linear forwards;
-    z-index: 3001;
-}
-@keyframes fx-confetti-fall {
-    0%   { transform: translateY(-20px) rotate(0deg); opacity: 1; }
-    100% { transform: translateY(102vh) rotate(720deg); opacity: 0.85; }
-}
-
-/* 行动发生时，对应房间/资产区短暂高亮 */
-.glow-checkin, .glow-rent { animation: glow-gold 0.85s ease; }
-.glow-kill   { animation: glow-red 0.85s ease; }
-.glow-bribe  { animation: glow-blue 0.85s ease; }
-.glow-build  { animation: glow-green 0.85s ease; }
-.glow-bury   { animation: glow-brown 0.85s ease; }
-@keyframes glow-gold  { 0%,100% { box-shadow: none; } 40% { box-shadow: 0 0 0 3px rgba(255,202,40,0.85), 0 0 26px rgba(255,202,40,0.6); } }
-@keyframes glow-red   { 0%,100% { box-shadow: none; } 40% { box-shadow: 0 0 0 3px rgba(239,83,80,0.9), 0 0 28px rgba(183,28,28,0.7); } }
-@keyframes glow-blue  { 0%,100% { box-shadow: none; } 40% { box-shadow: 0 0 0 3px rgba(100,181,246,0.85), 0 0 24px rgba(66,165,245,0.6); } }
-@keyframes glow-green { 0%,100% { box-shadow: none; } 40% { box-shadow: 0 0 0 3px rgba(129,199,132,0.85), 0 0 24px rgba(102,187,106,0.6); } }
-@keyframes glow-brown { 0%,100% { box-shadow: none; } 40% { box-shadow: 0 0 0 3px rgba(141,110,99,0.9), 0 0 24px rgba(78,52,46,0.7); } }
-
-.setup-hint {
-    margin-top: 8px;
-    font-size: 11px;
-    color: #8a93a0;
-    line-height: 1.5;
-}
-
-/* ==========================================================================
    原创派系徽记（自绘 SVG 水印，零第三方版权素材）
    ========================================================================== */
 .card {
@@ -2191,9 +2036,7 @@ body {
 .wf-front .card-emblem { right: -8px; bottom: -8px; width: 56px; height: 56px; }
 
 @media (prefers-reduced-motion: reduce) {
-    .fx-particle, .fx-confetti, .fx-siren,
-    .effect-burst.anchored, .wf-inner,
-    .glow-checkin, .glow-kill, .glow-bribe, .glow-build, .glow-bury, .glow-rent {
+    .wf-inner {
         animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
     }
@@ -2215,12 +2058,4 @@ body {
     padding: 1px 4px;
     box-shadow: 0 1px 3px rgba(0,0,0,0.5);
     pointer-events: none;
-}
-.btn-fan {
-    border-style: dashed !important;
-    border-color: #ffb300 !important;
-}
-.btn-fan.active {
-    background: rgba(255, 179, 0, 0.18) !important;
-    color: #ffd54f !important;
 }

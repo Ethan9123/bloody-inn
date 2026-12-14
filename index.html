@@ -3,81 +3,145 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>血腥旅馆 - The Bloody Inn (与AI对战)</title>
-    <!-- 引入Google字体 -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <!-- 引入Lucide图标 -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <link rel="stylesheet" href="style.css?v=8">
+    <title>血腥旅馆 · The Bloody Inn | 非官方免费网页版</title>
+    <meta name="theme-color" content="#0b141c">
+    <link rel="preload" href="assets/inn.webp" as="image">
+    <link rel="stylesheet" href="style.css?v=11">
+    <link rel="stylesheet" href="setup.css">
+    <link rel="stylesheet" href="table.css">
+    <link rel="stylesheet" href="dialogs.css">
+    <link rel="stylesheet" href="print.css">
+    <link rel="stylesheet" href="table-fx.css">
+    <link rel="stylesheet" href="ledger.css">
 </head>
 <body>
-    <div id="setup-screen" class="screen">
-        <div class="setup-container glass">
-            <h1 class="game-title">THE BLOODY INN</h1>
-            <p class="game-subtitle">血 腥 旅 馆</p>
-            <div class="setup-box">
-                <div class="setup-group">
-                    <label>选择游戏长度</label>
-                    <div class="btn-toggle-group">
-                        <button id="btn-short-game" class="btn btn-toggle active" onclick="setGameLength('short')" title="按原版移除表：2人35张 / 3人42张 / 4人48张">短局</button>
-                        <button id="btn-long-game" class="btn btn-toggle" onclick="setGameLength('long')" title="按原版移除表：2人45张 / 3人54张 / 4人64张">长局</button>
+    <main id="setup-screen" class="screen">
+        <div class="inn-scene" aria-hidden="true"></div>
+        <header class="inn-title">
+            <h1>血腥旅馆</h1>
+            <div class="inn-subtitle" lang="en">The Bloody Inn</div>
+        </header>
+
+        <div class="setup-tools">
+            <button id="btn-tutorial" onclick="openTutorial()"><i data-lucide="book-open"></i>新手教程</button>
+            <div class="card-language" role="group" aria-label="卡牌与挑战语言" title="切换卡名、卡牌提示、挑战和成就语言">
+                <i data-lucide="languages"></i>
+                <button class="lang-btn active" data-lang="zh" aria-label="中文卡牌" onclick="setLang('zh')">中文</button>
+                <button class="lang-btn" data-lang="en" lang="en" aria-label="English cards, challenges and awards" onclick="setLang('en')">EN</button>
+            </div>
+            <button type="button" aria-label="出牌动效" class="motion-switch" aria-pressed="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+                    <path d="m14 3-2 6-6 2 6 2 2 6 2-6 6-2-6-2zM5 3v4M3 5h4m-2 10v6m-3-3h6"/>
+                    <path class="motion-off" d="M2 2l20 20"/>
+                </svg>
+            </button>
+            <button id="btn-sound" class="sound-switch" aria-label="音效" onclick="toggleExpansion('sound')">
+                <i data-lucide="volume-2"></i><i data-lucide="volume-x"></i>
+            </button>
+        </div>
+
+        <nav class="book-launch" aria-label="旅馆纪事">
+            <button id="open-challenges" aria-haspopup="dialog"></button>
+            <button id="open-achievements" aria-haspopup="dialog"></button>
+        </nav>
+        <section class="setup-panel" aria-labelledby="panel-title">
+            <div class="frame-corners" aria-hidden="true"></div>
+            <h2 class="panel-title" id="panel-title"><span>对局设置</span></h2>
+
+            <div class="match-options">
+                <div class="option-row">
+                    <span id="mode-label" class="option-label"><i data-lucide="dices"></i>对局模式</span>
+                    <div class="choices" role="group" aria-labelledby="mode-label">
+                        <button id="btn-player-mode" class="active" onclick="setSpectatorMode(false)"><i data-lucide="swords"></i>玩家对战</button>
+                        <button id="btn-spectator-mode" onclick="setSpectatorMode(true)"><i data-lucide="eye"></i>AI 观战</button>
                     </div>
                 </div>
-                <div class="setup-group">
-                    <label id="player-count-label">玩家人数（你 + AI 叔叔，座位随机）</label>
-                    <div class="btn-toggle-group">
-                        <button id="btn-pc-2" class="btn btn-toggle active" onclick="setPlayerCount(2)">2 人 (你+1)</button>
-                        <button id="btn-pc-3" class="btn btn-toggle" onclick="setPlayerCount(3)">3 人 (你+2)</button>
-                        <button id="btn-pc-4" class="btn btn-toggle" onclick="setPlayerCount(4)">4 人 (你+3)</button>
+                <div class="option-row">
+                    <span id="player-count-label" class="option-label"><i data-lucide="users-round"></i>玩家人数</span>
+                    <div class="choices" role="group" aria-labelledby="player-count-label">
+                        <button id="btn-pc-2" class="active" onclick="setPlayerCount(2)">2 人</button>
+                        <button id="btn-pc-3" onclick="setPlayerCount(3)">3 人</button>
+                        <button id="btn-pc-4" onclick="setPlayerCount(4)">4 人</button>
                     </div>
                 </div>
-                <div class="setup-group">
-                    <label>观战与解说</label>
-                    <div class="btn-toggle-group">
-                        <button id="btn-spectator-mode" class="btn btn-toggle" onclick="toggleSpectatorMode()" title="玩家席位交给学习叔叔控制，你只在一旁看 AI 互打。">AI观战模式</button>
-                        <button id="btn-live-cast" class="btn btn-toggle active" onclick="toggleLiveCast()" title="显示每位 AI 出手前的预测、理由、风险和备选行动。">旁白分析开启</button>
+                <div class="option-row">
+                    <span id="length-label" class="option-label"><i data-lucide="hourglass"></i>游戏长度</span>
+                    <div class="choices" role="group" aria-labelledby="length-label">
+                        <button id="btn-short-game" class="active" onclick="setGameLength('short')">短局<small id="short-count"></small></button>
+                        <button id="btn-long-game" onclick="setGameLength('long')">长局<small id="long-count"></small></button>
                     </div>
-                    <p class="setup-hint">观战模式下，“你”的座位会变成观察席 AI；你可以坐在旁边看不同难度 AI 互相下手。</p>
-                </div>
-                <div class="setup-group">
-                    <label>叔叔①难度</label>
-                    <div class="btn-toggle-group">
-                        <button id="btn-diff-silly" class="btn btn-toggle active" onclick="setDifficulty('silly')" title="保守随性、决策噪声大——和新手同桌的感觉">傻叔叔 (随性)</button>
-                        <button id="btn-diff-scheming" class="btn btn-toggle" onclick="setDifficulty('scheming')" title="爱拉拢抢人、专拆你的台">阴险叔叔 (爱抢人)</button>
-                        <button id="btn-diff-murderous" class="btn btn-toggle" onclick="setDifficulty('murderous')" title="嗜杀，敢屯尸体冒警察的险">嗜血叔叔 (嗜杀)</button>
-                        <button id="btn-diff-mastermind" class="btn btn-toggle" onclick="setDifficulty('mastermind')" title="审时度势：抢肥羊、断财路、扩地盘、稳落袋——与你同规则的老手">策略叔叔 (真人级)</button>
-                        <button id="btn-diff-ml" class="btn btn-toggle" onclick="setDifficulty('ml')" title="自我对弈+进化策略学到的权重：更重拆台、更早存钱、后期狠抢">学习叔叔 (ML调优)</button>
-                    </div>
-                    <div id="extra-ai-diffs" class="extra-ai-diffs"></div>
-                </div>
-                <div class="setup-group">
-                    <label>选择扩展模块（可多选，默认全部关闭）</label>
-                    <div class="btn-toggle-group expansion-grid">
-                        <button id="btn-exp-carnies" class="btn btn-toggle" onclick="toggleExpansion('carnies')" title="加入 14 张橙色嘉年华员工旅客（拖车、特殊埋葬等机制）">嘉年华员工</button>
-                        <button id="btn-exp-events" class="btn btn-toggle" onclick="toggleExpansion('carnieEvents')" title="当嘉年华旅客在场时翻开事件牌（勒索、旺季、扒手等一次性效果）">嘉年华事件</button>
-                        <button id="btn-exp-notables" class="btn btn-toggle" onclick="toggleExpansion('notables')" title="官方名流模块：6 种金色名流（共14张）替换原绿色贵族，带来非对称等级与强力被动">名流替换贵族</button>
-                        <button id="btn-exp-objects" class="btn btn-toggle" onclick="toggleExpansion('objects')" title="开局获得 3 张姑妈道具（毒药、石灰、地毯等），起始现金提高到 10F">姑妈道具</button>
-                        <button id="btn-exp-fan" class="btn btn-toggle btn-fan" onclick="toggleExpansion('fanNotables')" title="⚠️ 非官方同人内容：本数字版原创的 8 张名流（律师/医生/收藏家/铁路大亨/贵妇/参议员/法官/投机商），直接加入牌堆，不替换任何官方卡。卡面带「同人」角标。">★自制·镇上的新面孔</button>
-                    </div>
-                    <p class="setup-hint">悬停查看每个扩展的说明。牌堆按原版规则移除：人数越多牌堆越大；开扩展时总牌数相应增加。</p>
-                </div>
-                <div class="setup-group">
-                    <label>表现效果 / Options</label>
-                    <div class="btn-toggle-group">
-                        <button id="btn-sound" class="btn btn-toggle active" onclick="toggleExpansion('sound')">音效开启 / Sound</button>
-                        <button class="btn btn-toggle lang-btn active" data-lang="zh" onclick="setLang('zh')">中文</button>
-                        <button class="btn btn-toggle lang-btn" data-lang="en" onclick="setLang('en')">English</button>
-                    </div>
-                </div>
-                <div class="setup-actions">
-                    <button id="btn-tutorial" class="btn btn-secondary btn-large" onclick="openTutorial()"><i data-lucide="graduation-cap"></i> 新手教程：怎么玩</button>
-                    <button id="btn-start" class="btn btn-primary btn-large" onclick="startGame()">开始罪恶之旅</button>
                 </div>
             </div>
+
+            <div class="opposition">
+                <div class="opponent-heading">
+                    <span class="option-label" id="difficulty-label"><i data-lucide="hat-glasses"></i><span id="opponent-label">AI 对手</span></span>
+                    <span id="difficulty-hint" aria-live="polite"></span>
+                </div>
+                <div class="portrait-list" role="group" aria-labelledby="difficulty-label">
+                    <button id="btn-diff-silly" class="active" onclick="setDifficulty('silly')">傻叔叔</button>
+                    <button id="btn-diff-scheming" onclick="setDifficulty('scheming')">阴险叔叔</button>
+                    <button id="btn-diff-murderous" onclick="setDifficulty('murderous')">嗜血叔叔</button>
+                    <button id="btn-diff-mastermind" onclick="setDifficulty('mastermind')">策略叔叔</button>
+                    <button id="btn-diff-ml" onclick="setDifficulty('ml')">学习叔叔</button>
+                </div>
+                <div id="extra-ai-diffs"></div>
+                <p id="watch-hint" class="hidden">你的座位由学习叔叔接管，其余 AI 可单独设置。</p>
+            </div>
+
+            <div class="extras">
+                <button id="btn-expansions" class="option-row" aria-haspopup="dialog" onclick="document.getElementById('expansions').showModal()">
+                    <span class="option-label"><i data-lucide="layers"></i>扩展模块</span>
+                    <span class="expansion-status"><span id="module-count">仅基础版</span><i data-lucide="chevron-right"></i></span>
+                </button>
+                <button id="btn-live-cast" class="option-row cast-switch" role="switch" aria-checked="true" onclick="toggleLiveCast()" title="在对局中显示 AI 的决策理由、风险与备选行动">
+                    <span class="option-label"><i data-lucide="radio"></i>AI 解说</span>
+                    <span class="toggle-track" aria-hidden="true"></span>
+                </button>
+            </div>
+
+            <button id="btn-start" onclick="startGame()">
+                <svg viewBox="0 0 38 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M15 11H37M29 11v6h3v-2h3v2h1v-6M20 8v6M17 9v4"/>
+                    <path d="M14 11c4-7-4-11-7-6-7-2-8 13 0 11 3 6 11 2 7-5Z"/>
+                    <path d="M9 8l3 3-3 3-3-3Z" fill="currentColor" stroke="none"/>
+                </svg>
+                <span id="start-label">开始游戏</span>
+            </button>
+        </section>
+        <div class="fan-credit">免费同人作品 · 原作设计 Nicolas Robert · 出版 Pearl Games</div>
+    </main>
+
+    <dialog id="ledger-book" aria-label="旅馆纪事">
+        <header class="book-head">
+            <button data-view="missions"></button>
+            <button data-view="badges"></button>
+            <button id="book-close" class="dialog-close" aria-label="关闭" autofocus><i data-lucide="x"></i></button>
+        </header>
+        <div id="book-pages"></div>
+        <footer id="book-note"></footer>
+    </dialog>
+    <dialog id="expansions" class="option-dialog" aria-labelledby="expansion-heading">
+        <h2 id="expansion-heading">扩展模块</h2>
+        <button class="dialog-close" aria-label="关闭" onclick="this.closest('dialog').close()"><i data-lucide="x"></i></button>
+        <div class="module-list">
+            <button id="btn-exp-carnies" onclick="toggleExpansion('carnies')">嘉年华员工<small>加入 14 张旅客牌，解锁拖车与特殊埋葬规则。</small></button>
+            <button id="btn-exp-events" onclick="toggleExpansion('carnieEvents')">嘉年华事件<small>嘉年华旅客到场时触发事件。选择后会同时启用嘉年华员工。</small></button>
+            <button id="btn-exp-notables" onclick="toggleExpansion('notables')">名流替换贵族<small>用 6 种金色名流替换贵族，带来不同的行动费用和能力。</small></button>
+            <button id="btn-exp-objects" onclick="toggleExpansion('objects')">姑妈道具<small>起始现金增至 10F，开局轮抽 3 张道具，付费保留。</small></button>
+            <button id="btn-exp-fan" onclick="toggleExpansion('fanNotables')">镇上的新面孔 <em>同人自制</em><small>额外加入 8 张非官方名流牌，原有旅客全部保留。</small></button>
         </div>
-    </div>
+        <button class="btn btn-primary" onclick="this.closest('dialog').close()">完成</button>
+    </dialog>
+
+    <dialog id="leave-dialog" class="option-dialog" aria-labelledby="leave-heading">
+        <h2 id="leave-heading">返回对局设置？</h2>
+        <p>当前对局将结束，进度不会保存。</p>
+        <div class="leave-options">
+            <button class="btn btn-secondary" onclick="this.closest('dialog').close()">继续对局</button>
+            <button class="btn btn-primary" onclick="returnToSetup()">结束并返回</button>
+        </div>
+    </dialog>
 
     <div id="game-screen" class="screen hidden">
         <!-- 顶栏状态 -->
@@ -96,14 +160,26 @@
                 </div>
             </div>
             <div class="header-right">
-                <div class="lang-toggle">
+                <div class="lang-toggle" role="group" aria-label="卡牌与挑战语言" title="卡名、卡牌提示、挑战和成就语言">
                     <button class="lang-btn active" data-lang="zh" onclick="setLang('zh')">中</button>
                     <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
                 </div>
-                <button class="btn btn-secondary" onclick="toggleHelpModal()"><i data-lucide="help-circle"></i> 规则说明</button>
+                <button class="btn btn-secondary rules-button" onclick="toggleHelpModal()" aria-label="规则说明" title="规则说明"><i data-lucide="help-circle"></i><span>规则说明</span></button>
+                <button type="button" aria-label="出牌动效" class="btn btn-secondary motion-switch" aria-pressed="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+                        <path d="m14 3-2 6-6 2 6 2 2 6 2-6 6-2-6-2zM5 3v4M3 5h4m-2 10v6m-3-3h6"/>
+                        <path class="motion-off" d="M2 2l20 20"/>
+                    </svg>
+                </button>
+                <button id="btn-game-sound" class="btn btn-secondary sound-switch" aria-label="音效" onclick="toggleExpansion('sound')"><i data-lucide="volume-2"></i><i data-lucide="volume-x"></i></button>
+                <button id="btn-leave" class="btn btn-secondary" aria-label="返回对局设置" title="返回对局设置" onclick="document.getElementById('leave-dialog').showModal()"><i data-lucide="log-out"></i></button>
             </div>
         </header>
 
+        <details id="mission-track" hidden>
+            <summary></summary>
+            <div></div>
+        </details>
         <!-- 座位顺序条：像在桌边一样看到这一轮轮到谁 -->
         <div class="seat-order-bar glass" id="seat-order"></div>
 
@@ -142,7 +218,7 @@
                         <div class="rail-label">0F</div>
                         <div class="rail-line">
                             <div id="player-marker" class="marker player-color" title="玩家位置">P</div>
-                            <div id="ai-marker" class="marker ai-color" title="AI叔叔位置">U</div>
+                            <div id="ai-marker" class="marker ai-color" title="AI叔叔位置">U1</div>
                         </div>
                         <div class="rail-label">40F</div>
                     </div>
@@ -202,13 +278,13 @@
                 <!-- 行动操作指示/操作区 -->
                 <div class="action-panel-box glass" id="player-action-box">
                     <h3 id="action-box-title">您的回合</h3>
-                    <p class="action-desc" id="action-box-desc">请选择要执行的行动：</p>
+                    <p class="action-desc" id="action-box-desc" aria-live="polite">请选择要执行的行动：</p>
                     <div class="action-buttons" id="main-actions">
-                        <button class="btn btn-action" onclick="initiateBribe()"><i data-lucide="handshake"></i> 拉拢帮凶 (Bribe)</button>
-                        <button class="btn btn-action" onclick="initiateBuild()"><i data-lucide="hammer"></i> 建造别馆 (Build)</button>
-                        <button class="btn btn-action" onclick="initiateKill()"><i data-lucide="swords"></i> 刺杀旅客 (Kill)</button>
-                        <button class="btn btn-action" onclick="initiateBury()"><i data-lucide="shovel"></i> 埋藏尸体 (Bury)</button>
-                        <button class="btn btn-action" onclick="initiateLaunder()"><i data-lucide="refresh-cw"></i> 洗钱/放弃 (Pass)</button>
+                        <button class="btn btn-action" onclick="initiateBribe()"><i data-lucide="handshake"></i> 拉拢帮凶 <span>(Bribe)</span></button>
+                        <button class="btn btn-action" onclick="initiateBuild()"><i data-lucide="hammer"></i> 建造别馆 <span>(Build)</span></button>
+                        <button class="btn btn-action" onclick="initiateKill()"><i data-lucide="swords"></i> 刺杀旅客 <span>(Kill)</span></button>
+                        <button class="btn btn-action" onclick="initiateBury()"><i data-lucide="shovel"></i> 埋藏尸体 <span>(Bury)</span></button>
+                        <button class="btn btn-action" onclick="initiateLaunder()"><i data-lucide="refresh-cw"></i> 洗钱/放弃 <span>(Pass)</span></button>
                     </div>
                     <!-- 交互时动态加载的二级操作区 -->
                     <div class="interactive-action-area hidden" id="interactive-actions">
@@ -217,7 +293,7 @@
                 </div>
 
                 <div class="commentary-box glass" id="commentary-box">
-                    <h3><i data-lucide="radio"></i> AI 解说台</h3>
+                    <h3><i data-lucide="radio"></i> AI 解说台<button class="cast-switch" role="switch" aria-label="AI 解说" aria-checked="true" onclick="toggleLiveCast()"><span class="toggle-track" aria-hidden="true"></span></button></h3>
                     <div class="commentary-current" id="commentary-current">
                         <div class="cast-kicker">等待夜幕落下</div>
                         <div class="cast-main">开启旁白后，我会在这里预测 AI 可能做什么，以及它为什么这么想。</div>
@@ -300,7 +376,7 @@
     </div>
 
     <!-- 弹窗：洗钱界面 -->
-    <div id="launder-modal" class="modal hidden">
+    <dialog id="launder-modal" class="modal hidden">
         <div class="modal-content glass">
             <h2><i data-lucide="banknote"></i> 乡村公证处：洗钱与兑换</h2>
             <p>由于身上现金最多只能放 40 法郎，建议将多余现金兑换为 10 法郎支票，或在需要发工资时将支票兑换为现金。</p>
@@ -315,89 +391,60 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button class="btn btn-primary" onclick="confirmLaunder()">完成并结束回合</button>
+                <button class="btn btn-secondary" onclick="cancelLaunder()">返回</button>
+                <button class="btn btn-primary" id="launder-confirm" onclick="confirmLaunder()">直接跳过</button>
             </div>
         </div>
-    </div>
+    </dialog>
 
     <!-- 弹窗：规则说明 -->
-    <div id="help-modal" class="modal hidden">
+    <dialog id="help-modal" class="modal hidden">
         <div class="modal-content help-content glass">
-            <span class="close-btn" onclick="toggleHelpModal()">&times;</span>
+            <button type="button" aria-label="关闭" class="close-btn" onclick="toggleHelpModal()">&times;</button>
             <h2>《血腥旅馆》核心规则要点</h2>
             <div class="help-scroll-area">
-                <h3>职业与卡牌能力</h3>
+                <h3>黄昏 · 迎客</h3>
+                <p>主理人每翻一张牌，就要先安排一间开放的空房。客房服务只在旅客入住时结算。每轮结束后，下一位玩家接任主理人。</p>
+                <h3>夜晚 · 每人两次行动</h3>
+                <p>从主理人开始依次行动，轮完一圈再走第二圈。每次可以拉拢、建造、刺杀、埋葬，或放弃行动并选择是否兑换支票。</p>
                 <ul>
-                    <li><span class="badge artisan">红色 (手工业者)</span>：擅长<strong>建造别馆</strong> (打出对应卡牌可以返还带有锤工图标的帮凶)</li>
-                    <li><span class="badge merchant">蓝色 (商贾商贩)</span>：擅长<strong>拉拢帮凶</strong> (拉拢对应卡牌可以返还带有钱袋图标的帮凶)</li>
-                    <li><span class="badge religious">紫色 (神职人员)</span>：擅长<strong>埋葬尸体</strong> (埋尸对应卡牌可以返还带有铲子图标的帮凶)</li>
-                    <li><span class="badge noble">绿色 (贵族达官)</span>：没有特定特长，但身上<strong>油水最多</strong> (刺杀并埋葬他们可以获得丰厚的法郎)</li>
-                    <li><span class="badge police">灰色 (治安警察)</span>：擅长<strong>刺杀旅客</strong> (刺杀对应卡牌可以返还带有手枪图标的帮凶)，但早晨如果警察留在旅馆内，会触发<strong>警察调查</strong></li>
-                    <li><span class="badge peasant">黄色 (酒馆农民)</span>：最容易被收买的廉价劳动力 (等级0，不需要打出多余手牌即可拉拢，但随时会返回大堂酒馆，且无法建造别馆)</li>
+                    <li>打出与目标等级等量的帮工。多目标按总等级支付，每座对应的折扣别馆每次行动只能用一次。建造用的那张牌不能同时支付费用。</li>
+                    <li>特长匹配的帮工会回手。<span class="badge merchant">蓝 · 拉拢</span> <span class="badge artisan">红 · 建造</span> <span class="badge police">灰 · 刺杀</span> <span class="badge religious">紫 · 埋葬</span>。贵族没有特长，警察不能建造别馆。</li>
+                    <li><span class="badge peasant">黄 · 农民</span> 可一次免费拉拢 1 至 2 人，建成啤酒厂后最多 4 人。作为帮工打出后通常返回小酒馆。</li>
+                    <li>别馆可埋数量等于建造等级。埋在自己的别馆可独得收益，埋在对手的别馆则与馆主平分。地下墓室允许一次埋多具。</li>
+                    <li>每张支票面值 10F。一次可向一个方向兑换任意可兑张数，或直接跳过。现金上限为 40F。</li>
                 </ul>
-                <h3>夜晚行动费用与特长</h3>
-                <p>每项行动都有一个<b>等级费用 (Rank Cost)</b>。要进行行动，必须从手牌打出数量等于该行动目标卡牌等级的卡牌：</p>
-                <ul>
-                    <li>如果打出的帮凶中，有旅客的**特长图标**与该行动匹配，该帮工会<b>返回您的手牌</b>，其余卡牌会被弃掉。</li>
-                    <li>农民(黄色)作为帮工打出后，不会被弃入离店堆，而是直接返回**小酒馆**。</li>
-                </ul>
-                <h3>清晨阶段 (清理结账)</h3>
+                <h3>清晨 · 依次结算</h3>
                 <ol>
-                    <li><b>警察调查</b>：旅馆里只要有任意**治安警察**卡牌存活，且任何玩家名下有<b>未埋葬的尸体</b>，则必须支付掘墓人每具尸体 10F。付不起时没收名下所有未埋尸体，直接扣款为0。</li>
-                    <li><b>房客离店</b>：玩家自己房间入住旅客的，收取 1F 房租。之后所有存活旅客离店进入弃牌堆。</li>
-                    <li><b>支付工资</b>：手牌里保留的每一张帮凶卡牌，玩家必须在财富板扣除 1F。付不起工资的帮凶会离开。</li>
+                    <li><b>警察调查</b>　有警察留宿时，每具未埋尸体须付 10F 掘墓费并移出游戏。可动用支票，钱不够时付清所有现金和支票，免除欠款。</li>
+                    <li><b>房客离店</b>　每间有旅客的自有客房收取 1F 租金。旅客进入离店堆。</li>
+                    <li><b>支付工资</b>　每名手牌帮工需付 1F 现金。酒厂每座免一人工资，未付薪的帮工离开。</li>
                 </ol>
+                <h3>换季与终局</h3>
+                <p>入店堆第一次用完，立即重洗离店堆进入第二季。第二次用完时，如果当晚旅客少于玩家数，直接结算，否则完成这一轮。先处理未埋尸体，再计别馆奖励。现金与支票总值最高者获胜，同分比较各自别馆下的尸体数，仍相同则并列。</p>
+                <hr>
+                <p>免费非官方爱好者作品。桌游 The Bloody Inn 由 Nicolas Robert 设计，Pearl Games 出版。特殊挑战和成就由本网页版另行设计。</p>
             </div>
         </div>
-    </div>
+    </dialog>
 
     <!-- 弹窗：游戏结束结算 -->
-    <div id="gameover-modal" class="modal hidden">
+    <dialog id="gameover-modal" class="modal hidden">
         <div class="modal-content glass">
             <h2>游戏结束 - 赃款结算</h2>
-            <div class="score-board">
-                <div class="score-row header">
-                    <span>结算项目</span>
-                    <span>您的资产</span>
-                    <span>邪恶叔叔</span>
-                </div>
-                <div class="score-row">
-                    <span>现金存款</span>
-                    <span id="score-player-cash">0 F</span>
-                    <span id="score-ai-cash">0 F</span>
-                </div>
-                <div class="score-row">
-                    <span>支票资产 (每张10F)</span>
-                    <span id="score-player-checks">0 F</span>
-                    <span id="score-ai-checks">0 F</span>
-                </div>
-                <div class="score-row" id="score-row-bribe">
-                    <span>拉拢加分 (Scheming/Murderous)</span>
-                    <span id="score-player-bribe-bonus">--</span>
-                    <span id="score-ai-bribe-bonus">0 F</span>
-                </div>
-                <div class="score-row" id="score-row-kill">
-                    <span>刺杀积分 (Murderous)</span>
-                    <span id="score-player-kill-bonus">--</span>
-                    <span id="score-ai-kill-bonus">0 F</span>
-                </div>
-                <div class="score-row total">
-                    <span>总资产</span>
-                    <span id="score-player-total">0 F</span>
-                    <span id="score-ai-total">0 F</span>
-                </div>
-            </div>
-            <h3 class="result-verdict" id="game-verdict">您获得了胜利！</h3>
+            <div class="score-board"></div>
+            <h3 class="result-verdict" id="game-verdict"></h3>
+            <div id="ledger-result"></div>
             <div class="modal-footer">
-                <button class="btn btn-primary btn-large" onclick="location.reload()">再来一局</button>
+                <button class="btn btn-primary btn-large" onclick="returnToSetup()">再来一局</button>
             </div>
         </div>
-    </div>
+    </dialog>
 
     <!-- 弹窗：新手教程 -->
-    <div id="tutorial-modal" class="modal hidden">
+    <dialog id="tutorial-modal" class="modal hidden">
         <div class="modal-content tutorial-content glass">
-            <span class="close-btn" onclick="closeTutorial()">&times;</span>
+            <button type="button" aria-label="关闭" class="close-btn" onclick="closeTutorial()">&times;</button>
             <div class="tutorial-step-label" id="tutorial-step-label">第 1 / 7 步</div>
             <h2 id="tutorial-title">教程</h2>
             <div class="tutorial-body" id="tutorial-body"></div>
@@ -407,31 +454,49 @@
                 <button class="btn btn-primary" id="tutorial-next" onclick="tutorialNav(1)">下一步 <i data-lucide="chevron-right"></i></button>
             </div>
         </div>
-    </div>
+    </dialog>
 
     <!-- 弹窗：姑妈道具轮抽 -->
-    <div id="draft-modal" class="modal hidden">
+    <dialog id="draft-modal" class="modal hidden">
         <div class="modal-content draft-content glass">
             <h2><i data-lucide="gift"></i> 姑妈道具 · 轮抽</h2>
             <div class="draft-step-label" id="draft-step-label"></div>
             <p class="draft-hint" id="draft-hint"></p>
             <div class="draft-cards" id="draft-cards"></div>
         </div>
-    </div>
+    </dialog>
 
-    <!-- 弹窗：道具付款选择 -->
-    <div id="payment-modal" class="modal hidden">
+    <dialog id="choice-modal" class="modal hidden">
+        <div class="modal-content draft-content glass">
+            <h2 id="choice-title"></h2>
+            <p class="draft-hint" id="choice-hint"></p>
+            <div class="draft-cards" id="choice-list"></div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="choice-skip" hidden></button>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- 弹窗：道具付款 -->
+    <dialog id="payment-modal" class="modal hidden">
         <div class="modal-content draft-content glass">
             <h2><i data-lucide="coins"></i> 道具付款</h2>
-            <p class="draft-hint">你抽到了 3 张道具。点击切换「保留 / 丢弃」：保留的需付费（起始 10F），丢弃的不要钱。可以全留、留任意几张、或全丢。</p>
+            <p class="draft-hint">你选中的三张道具全部收入囊中，费用从起始现金里扣除。</p>
             <div class="payment-cards" id="payment-cards"></div>
             <div class="payment-total" id="payment-total"></div>
             <div class="modal-footer">
                 <button class="btn btn-primary btn-large" id="payment-confirm" onclick="confirmObjectPayment()">确认并开局</button>
             </div>
         </div>
-    </div>
+    </dialog>
 
-    <script src="script.js?v=22g"></script>
+    <script src="assets/icons.js"></script>
+    <script src="assets/seals.js"></script>
+    <script src="ledger.js"></script>
+    <script src="script.js?v=25"></script>
+    <script src="table-fx.js"></script>
+    <script src="setup.js?v=2"></script>
+    <script src="ledger-ui.js"></script>
+    <script src="dialogs.js"></script>
 </body>
 </html>
