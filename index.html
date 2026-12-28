@@ -6,16 +6,16 @@
     <title>血腥旅馆 · The Bloody Inn | 非官方免费网页版</title>
     <meta name="theme-color" content="#0b141c">
     <link rel="preload" href="assets/inn.webp" as="image">
-    <link rel="stylesheet" href="style.css?v=12">
-    <link rel="stylesheet" href="setup.css">
-    <link rel="stylesheet" href="table.css?v=2">
-    <link rel="stylesheet" href="dialogs.css">
-    <link rel="stylesheet" href="print.css">
-    <link rel="stylesheet" href="table-fx.css">
-    <link rel="stylesheet" href="ledger.css">
-    <link rel="stylesheet" href="play.css">
-    <link rel="stylesheet" href="helpers-ui.css">
-    <link rel="stylesheet" href="foyer.css">
+    <link rel="stylesheet" href="style.css?v=d4d277d7547f">
+    <link rel="stylesheet" href="setup.css?v=d87658f3f773">
+    <link rel="stylesheet" href="table.css?v=cf13c5222a98">
+    <link rel="stylesheet" href="dialogs.css?v=adf87ea76c6e">
+    <link rel="stylesheet" href="print.css?v=d9056f12e89a">
+    <link rel="stylesheet" href="table-fx.css?v=8fcdffc9d082">
+    <link rel="stylesheet" href="ledger.css?v=0f727648dbd7">
+    <link rel="stylesheet" href="play.css?v=ed55d7d5479f">
+    <link rel="stylesheet" href="helpers-ui.css?v=6039d387f38e">
+    <link rel="stylesheet" href="foyer.css?v=e4171f459f57">
 </head>
 <body>
     <main id="setup-screen" class="screen">
@@ -261,7 +261,7 @@
                     <h3><i data-lucide="radio"></i> AI 解说台<button class="cast-switch" role="switch" aria-label="AI 解说" aria-checked="true" onclick="toggleLiveCast()"><span class="toggle-track" aria-hidden="true"></span></button></h3>
                     <div class="commentary-current" id="commentary-current">
                         <div class="cast-kicker">等待夜幕落下</div>
-                        <div class="cast-main">开启旁白后，我会在这里预测 AI 可能做什么，以及它为什么这么想。</div>
+                        <div class="cast-main">开启旁白后，这里会显示 AI 选择的方案和理由。</div>
                     </div>
                     <div class="commentary-feed" id="commentary-feed"></div>
                 </div>
@@ -419,9 +419,13 @@
     <dialog id="gameover-modal" class="modal hidden">
         <div class="modal-content glass">
             <h2>游戏结束 - 赃款结算</h2>
-            <div class="score-board"></div>
-            <h3 class="result-verdict" id="game-verdict"></h3>
-            <div id="ledger-result"></div>
+            <div class="settlement-body" role="region" aria-labelledby="game-verdict" tabindex="0" autofocus>
+                <div class="score-board"></div>
+                <div class="settlement-summary">
+                    <h3 class="result-verdict" id="game-verdict"></h3>
+                    <div id="ledger-result"></div>
+                </div>
+            </div>
             <div class="modal-footer">
                 <button class="btn btn-primary btn-large" onclick="returnToSetup()">再来一局</button>
             </div>
@@ -477,16 +481,16 @@
         </div>
     </dialog>
 
-    <script src="assets/icons.js"></script>
-    <script src="assets/seals.js"></script>
-    <script src="ledger.js"></script>
-    <script src="script.js?v=26"></script>
-    <script src="table-fx.js"></script>
-    <script src="setup.js?v=2"></script>
-    <script src="play.js"></script>
-    <script src="helpers-ui.js"></script>
-    <script src="foyer.js"></script>
-    <script src="ledger-ui.js"></script>
-    <script src="dialogs.js"></script>
+    <script src="assets/icons.js?v=bce077777610"></script>
+    <script src="assets/seals.js?v=766c06287fd2"></script>
+    <script src="ledger.js?v=7c448f0474ec"></script>
+    <script src="script.js?v=c0677ddb8867"></script>
+    <script src="table-fx.js?v=2cba308d9d74"></script>
+    <script src="setup.js?v=44b245227963"></script>
+    <script src="play.js?v=8d5c39f68c59"></script>
+    <script src="helpers-ui.js?v=631f3dbea5ea"></script>
+    <script src="foyer.js?v=bae7d991e215"></script>
+    <script src="ledger-ui.js?v=211142e5d1b7"></script>
+    <script src="dialogs.js?v=01c9388b26d8"></script>
 </body>
 </html>

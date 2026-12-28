@@ -177,6 +177,11 @@
 #game-screen .btn-action[data-move=kill][aria-disabled=false] { background: linear-gradient(135deg,#602e2b,#321e22); border-color: #94584b; }
 #game-screen .btn-action[data-move=kill][aria-disabled=false]:hover { background: #854239; }
 #game-screen .action-desc { font-size: 13px; }
+/* Centering the text uses half the margin. Leave about 3½ lines for the
+   switch and subtitle above it, without moving the spectator's inner feed. */
+#game-screen:not(.spectating) #commentary-current .cast-main {
+    scroll-margin-top: min(7lh, 80dvh);
+}
 #game-screen .btn-primary:not(:disabled) { color: #ffedc9; border-color: #ca9263; }
 #table-dock { display: none; }
 @media (min-width:951px) and (max-width:1180px) {
@@ -301,6 +306,14 @@
     #game-screen .action-panel-box { max-height: 42dvh; }
 }
 
+/* Fit the log between the 42dvh sticky action panel and the bottom dock. */
+@media (max-height: 384px) and (max-width: 950px) {
+    #game-screen .log-panel-box {
+        min-height: 0;
+        max-height: calc(58dvh - var(--dock-size) - 10px);
+    }
+}
+
 #ai-speed {
     border: 1px solid #ae895459;
     padding: 0 8px;
@@ -353,4 +366,19 @@
     #helper-preview button { font-size: 12px; padding: 1px 3px; }
     #game-screen .action-panel-box:has(.welcome-faceup) .interactive-action-area { display: flex; align-items: center; gap: 10px; }
     #game-screen .welcome-faceup { width: 50%; margin: 0; }
+}
+/* Keep payment actions in view as the preview fills on short, narrow screens. */
+@media (max-height: 420px) and (max-width: 599px) {
+    #game-screen .action-panel-box:has(.helper-controls) {
+        display: grid;
+        grid-template-columns: minmax(80px, 1fr) minmax(0, 3fr);
+        gap: 2px 8px;
+        align-items: center;
+    }
+    #game-screen .interactive-action-area:has(.helper-controls) { display: contents; }
+    #game-screen .helper-count { grid-area: 1 / 2; }
+    #game-screen .helper-details { grid-area: 2 / 2; height: clamp(32px, 42dvh - 90px, 68px); }
+    #game-screen #helper-preview { padding-block: 0; }
+    #game-screen #helper-preview button { padding-inline: 3px; }
+    #game-screen .helper-controls { grid-column: 1 / -1; margin-top: 0; }
 }

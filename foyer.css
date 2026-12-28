@@ -54,7 +54,7 @@
 }
 #setup-screen #extra-ai-diffs:not(:empty) { margin-top: 9px; gap: 10px; }
 #setup-screen #extra-ai-diffs label { flex-direction: row; align-items: center; gap: 5px; min-width: 0; }
-#setup-screen #extra-ai-diffs select { min-width: 0; min-height: 35px; color: #ffdfa5; }
+#setup-screen #extra-ai-diffs select { min-width: 0; min-height: 35px; color: #ffdfa5; color-scheme: dark; }
 #setup-screen #extra-ai-diffs select:hover { border-color: var(--brass); }
 #setup-screen .extras { gap: 6%; display: flex; padding-block: 8px var(--gap); }
 #setup-screen .extras #btn-expansions { flex: 1.6; }
@@ -168,6 +168,12 @@
     #setup-screen .book-launch svg { width: 32px; }
     #setup-screen .extras .option-label, #setup-screen .setup-tools { font-size: 12px; }
     #setup-screen .fan-credit { font-size: 10px; }
+}
+@media (max-width: 319px) {
+    #setup-screen .book-launch { gap: 4px; }
+    #setup-screen .book-launch svg { width: 24px; }
+    #setup-screen:has([data-lang="en"].active) .book-launch button { gap: 2px; padding-inline: 2px; }
+    #setup-screen .portrait-list { margin-inline: -8px; gap: 3px; }
 }
 @media (max-width: 519px) and (max-height: 745px) {
     #setup-screen { --row-h: 38px; --gap: 8px; --air: 8px; }

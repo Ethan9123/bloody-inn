@@ -82,8 +82,9 @@
             const cards = !valid ? suggestions(action) : selectedHelpers.filter(c => !auto.size || auto.has(c.id));
             for (const card of cards) {
                 if (!valid) auto.add(card.id);
-                selectHelperCard(card);
+                selectHelperCard(card, false);
             }
+            renderInteractivePaymentArea();
             if (focus) document.getElementById('btn-fill-helpers')?.focus({ preventScroll: true });
         };
     }

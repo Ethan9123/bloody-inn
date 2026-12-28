@@ -93,7 +93,11 @@
         free.onclose = () => {
             if (move !== pendingAction) return;
             if (free.returnValue === 'commit') resolve();
-            else cancelPendingAction();
+            else {
+                cancelPendingAction();
+                // Cancelling re-renders the room that opened the dialog.
+                $(`#main-actions [data-move="${type}"]`)?.focus({preventScroll:true});
+            }
         };
         free.showModal();
     }
@@ -209,6 +213,10 @@
         }
         if (nearest) scrollToZone(nearest);
     }
+    // Native Tab navigation can leave the switch behind the sticky action panel.
+    $('#commentary-box .cast-switch').addEventListener('focus', ({target}) => {
+        if (target.matches(':focus-visible') && !screen.classList.contains('spectating')) reveal([target]);
+    });
     const density = $('#room-density');
     function setCompact(value) {
         screen.classList.toggle('compact-rooms', value);

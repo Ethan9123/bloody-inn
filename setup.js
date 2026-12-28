@@ -145,6 +145,10 @@ function initSetup() {
     setLang(saved?.lang === 'en' ? 'en' : 'zh');
     updateOptions();
     refreshIcons();
+    document.getElementById('expansions').addEventListener('close', () => {
+        // 快速按 Tab 和回车时，WebKit 可能在页面滚到按钮之前打开对话框。
+        document.querySelector('#btn-expansions:focus-visible')?.scrollIntoView({block:'nearest'});
+    });
     document.querySelectorAll('.option-dialog').forEach(dialog => {
         dialog.addEventListener('click', e => {
             if (e.target !== dialog) return;

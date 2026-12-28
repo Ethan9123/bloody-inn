@@ -203,7 +203,7 @@ let expansionOptions = {
     sound: true
 };
 let spectatorMode = false;      // 观战模式：玩家席位交给 AI 自动操作
-let liveCastEnabled = true;     // 解说台：展示 AI 预测、理由与备选行动
+let liveCastEnabled = true;     // 解说台：展示 AI 的选择、理由与备选行动
 let castFeed = [];
 
 let roundNum = 1;
@@ -681,13 +681,14 @@ function startGame(mission = {}) {
     resetCommentary();
     if (spectatorMode) {
         logMessage("旁白", "AI观战模式已开启：你的座位由学习叔叔接管，你可以专心看 AI 互打。", "ai");
-        castLine('观战开局', '观察席AI会按学习叔叔权重行动；解说台会在每步前展示预测与理由。', 'system');
+        castLine('观战开局', '观察席由学习叔叔接管。解说台会展示各席的选择和理由。', 'system');
     }
     
     refreshIcons();
     
     logMessage("系统", "开始了一局新的《血腥旅馆》游戏。夜幕降临...", "system");
-    renderUI();
+    // 观战轮抽同步完成，等道具入手后再绘制第一帧。
+    if (!spectatorMode || !expansionOptions.objects) renderUI();
     if (expansionOptions.objects) {
         startObjectDraft();   // 姑妈道具轮抽 → 付款 → finishObjectSetup() → 迎客
     } else {
@@ -696,7 +697,7 @@ function startGame(mission = {}) {
 }
 
 function finishObjectSetup() {
-    renderUI();
+    if (expansionOptions.objects) renderUI();
     showBanner('THE BLOODY INN', '罪恶之夜降临…', 'gamestart');
     setTimeout(runPhaseWelcome, 900);
 }
@@ -1840,7 +1841,7 @@ function renderInteractivePaymentArea() {
     }
 }
 
-function selectHelperCard(card) {
+function selectHelperCard(card, redraw = true) {
     if (!pendingAction.type || pendingAction.cost === undefined) return;
     if (!player.hand.some(h => h.id === card.id)) return;
     if (pendingAction.type === 'build' && pendingAction.targets.some(t => t.id === card.id)) {
@@ -1863,7 +1864,7 @@ function selectHelperCard(card) {
         }
     }
     
-    renderInteractivePaymentArea();
+    if (redraw) renderInteractivePaymentArea();
 }
 
 function showTargetPrompt() {
@@ -2069,11 +2070,11 @@ function uncleHasReturnAllAnnex(self, type) {
 // 计划用：支付 cost 张帮工的「真实损耗」估值（特长匹配回手≈0、农民回酒馆≈0.3、其余≈1.2）
 function uncleHelperLoss(self, type, cost, excludeId) {
     if (cost > 0 && uncleHasReturnAllAnnex(self, type)) return 0;
-    let returnEffect = uncleReturnObjectEffect(type);
+    const pool = self.hand.filter(c => c.id !== excludeId);
+    let loss = 0, used = pool.filter(c => c.aptitude === type).length;
+    if (used >= cost) return 0;
+    const returnEffect = uncleReturnObjectEffect(type);
     if (cost >= 2 && returnEffect && (self.objects || []).some(o => o.effect === returnEffect)) return 0.2;
-    let pool = self.hand.filter(c => c.id !== excludeId);
-    let loss = 0, used = 0;
-    pool.filter(c => c.aptitude === type).forEach(() => { if (used < cost) { used++; } });
     pool.filter(c => c.role === 'peasant' && c.aptitude !== type).forEach(() => { if (used < cost) { used++; loss += 0.3; } });
     let rest = pool.filter(c => c.aptitude !== type && c.role !== 'peasant').sort((a, b) => getCardRank(a, 'bribe') - getCardRank(b, 'bribe'));
     rest.forEach(() => { if (used < cost) { used++; loss += 1.2; } });
@@ -2093,7 +2094,8 @@ function uncleSpendHelpers(self, type, cost, excludeId) {
     if (chosen.length < cost) return null;
     let returnAll = uncleHasReturnAllAnnex(self, type);
     let returnEffect = uncleReturnObjectEffect(type);
-    if (!returnAll && cost >= 2 && returnEffect && (self.objects || []).some(o => o.effect === returnEffect)) {
+    if (!returnAll && cost >= 2 && chosen.some(c => c.aptitude !== type)
+        && returnEffect && (self.objects || []).some(o => o.effect === returnEffect)) {
         uncleConsumeObject(self, returnEffect);
         returnAll = true;
     }
@@ -2308,7 +2310,7 @@ function updateCommentaryBox() {
     if (castFeed.length === 0) {
         current.innerHTML = `
             <div class="cast-kicker">等待夜幕落下</div>
-            <div class="cast-main">AI 开始行动时，这里会显示它最可能的选择、原因和风险。</div>
+            <div class="cast-main">AI 行动时，这里会显示它选择的方案、原因和风险。</div>
         `;
         feed.innerHTML = '';
         return;
@@ -2373,14 +2375,13 @@ function planTargetText(plan) {
 function estimatePlanConfidence(plans, picked, diff) {
     let top = plans.slice(0, 4);
     if (!top.length) return 0;
-    if (top.length === 1 || top[0].score >= 50) return picked === top[0] ? 95 : 5;
+    if (top.length === 1 || top[0].score >= 50) return picked === top[0] ? 100 : 0;
     let temp = DIFF_TEMP[diff] || 1.0;
     let mx = top[0].score;
     let weights = top.map(p => Math.exp((p.score - mx) / temp));
     let sum = weights.reduce((a, b) => a + b, 0);
     let idx = top.indexOf(picked);
-    let prob = idx === -1 ? 0.08 : weights[idx] / sum;
-    return Math.max(6, Math.min(94, Math.round(prob * 100)));
+    return idx === -1 ? 0 : weights[idx] / sum * 100;
 }
 
 function planReasonText(self, plan, ctx) {
@@ -2408,7 +2409,9 @@ function castPlanAnalysis(self, plans, plan, ctx) {
     const confidence = estimatePlanConfidence(plans, plan, self.difficulty);
     const action = planActionLabel(plan);
     const target = planTargetText(plan);
-    const main = `${name} 现在大概率会${action}${target ? '：' + target : ''}（约 ${confidence}%）。${planReasonText(self, plan, ctx)}`;
+    const chance = confidence > 0 && confidence < 1 ? '<1%' :
+        confidence > 99 && confidence < 100 ? '>99%' : Math.round(confidence) + '%';
+    const main = `${name}选择了${action}${target ? ' · ' + target : ''}。选中概率 ${chance}。${planReasonText(self, plan, ctx)}`;
     const alt = plans.filter(p => p !== plan).slice(0, 3)
         .map(p => `${planActionLabel(p)} ${p.score.toFixed(1)}`)
         .join(' / ');
@@ -2421,6 +2424,62 @@ function castPlanAnalysis(self, plans, plan, ctx) {
         alt ? `备选：${alt}` : ''
     ];
     castLine(`${name} 的算盘`, main, 'ai', details);
+}
+
+// 末轮第二步，按当前公开桌面估算立即进入清晨时的资产。不预测后手或其他人的道具。
+// 需要推断离店堆颜色、对手手牌或转移收入的建筑，以及改变结算顺序的道具，保留原评分。
+function priceFinalGuests(self, plans, occupied) {
+    const count = name => uncleDiscount(self, [name]);
+    if (uncleDiscount(self, ['公园', '杂货铺', '主教区', '马厩', '药房', '实验室', '保险库'])
+        || self.objects.some(o => ['well', 'remove_corpse', 'hide_corpse', 'catchup'].includes(o.effect))) return;
+    if (roundEffects.cakeTargets?.some(t => t.seat === self) || self.corpses.some(c => c.hiddenBySnow)) return;
+    const key = seatKeyOf(self);
+    const checkBonus = 3 * count('温室') + 2 * count('议事厅');
+    const gallery = 2 * count('画廊') * annexColorCount(self);
+
+    function estimate(removed, handSize, bodies) {
+        const staying = occupied.filter(s => !removed.includes(s));
+        const event = staying.some(s => s.occupant.role === 'carnie') ? currentEvent?.id : null;
+        const investigate = roundEffects.forceInvestigation || event === 'blackmail'
+            || (!roundEffects.skipInvestigation && event !== 'red_herring' && staying.some(s => s.occupant.role === 'police'));
+        const seat = {cash: self.cash, checks: self.checks, hand: {length: handSize}, annexes: self.annexes};
+        const receive = amount => { seat.cash = Math.min(40, seat.cash + amount); };
+        function settle(n, investigation) {
+            if (n <= 0) return;
+            const options = gravediggerOptions(seat, n);
+            const payment = options[investigation ? options.length - 1 : 0];
+            seat.cash -= payment.cash;
+            seat.checks -= payment.checks;
+            bodies -= n;
+        }
+        if (investigate) {
+            receive(2 * count('法庭'));
+            settle(bodies - count('诊所'), true);
+        }
+        const rent = 1 + (event === 'high_season' ? 3 : roundEffects.extraRent);
+        receive(2 * count('花园') + rent * staying.filter(s => s.ownerKey === key).length);
+        if (roundEffects.pickpockets || event === 'pickpockets') seat.cash = Math.floor(seat.cash / 2);
+        if (roundEffects.brokenSafe || event === 'broken_safe') seat.checks = Math.floor(seat.checks / 2);
+        if (!roundEffects.fiasco && event !== 'fiasco') seat.cash -= wageBill(seat, event === 'extortion' ? 2 : undefined).paid;
+        settle(bodies, false);
+        receive(checkBonus * seat.checks + gallery);
+        return seat.cash + seat.checks * 10;
+    }
+
+    let pass;
+    for (const plan of plans) {
+        const type = plan.type.replace(/^multi_/, '');
+        if (type !== 'kill' && type !== 'bribe') continue;
+        pass ??= estimate([], self.hand.length, self.corpses.length);
+        const targets = plan.spots || [plan.spot];
+        const allReturn = uncleHasReturnAllAnnex(self, type)
+            || (plan.cost >= 2 && self.objects.some(o => o.effect === uncleReturnObjectEffect(type)));
+        const spent = allReturn ? 0 : Math.max(0, plan.cost - self.hand.filter(c => c.aptitude === type).length);
+        const size = self.hand.length - spent + (type === 'bribe' ? targets.length : 0);
+        const bodies = self.corpses.length + (type === 'kill' ? targets.length : 0);
+        const delta = estimate(targets, size, bodies) - pass;
+        if (delta < 0) plan.score = Math.min(plan.score, delta);
+    }
 }
 
 function aiStrategicAction(self) {
@@ -2610,7 +2669,10 @@ function aiStrategicAction(self) {
                 const rank = getCardRank(corpse, 'bury');
                 if (rank > remaining) continue;
                 const need = burialSlotsNeeded(corpse);
-                const index = free.findIndex(space => space >= need);
+                // 双胞胎必须在同一座别馆占两格。先用单格，避免把最后一对空位拆开。
+                const single = need === 1 && candidates.slice(i + 1).some(c => c.specialBurial === 'twins')
+                    ? free.indexOf(1) : -1;
+                const index = single >= 0 ? single : free.findIndex(space => space >= need);
                 if (index < 0) continue;
                 remaining -= rank;
                 free[index] -= need;
@@ -2663,6 +2725,19 @@ function aiStrategicAction(self) {
     if (self.cash >= 36) plans.push({ type: 'launder', score: 100 });
     else if (self.cash >= effLaunderAt) plans.push({ type: 'launder', score: 9 + checkBonusAnnexes * 3 });
 
+    // 后期第一步仅能跳过时，只为第二步的自家安葬补一人。对手能抢位或另有用途时保留原策略。
+    if (lateGame && actionNumber === 1 && plans.length === 1 && !handSize && bistro.length
+        && self.corpses.length === 1 && !wheelbarrowSpots.length) {
+        const corpse = self.corpses[0];
+        const rivalCanBury = [player, ...aiUncles].some(u => u !== self
+            && u.corpses.some(c => uncleCanPay(u, uncleNetCost(u, 'bury', c))));
+        if (!rivalCanBury && uncleNetCost(self, 'bury', corpse) === 1
+            && self.annexes.some(slot => canReserveBurial(slot, corpse, true, []))
+            && occupied.every(({occupant: c}) => uncleNetCost(self, 'bribe', c) > 1 && uncleNetCost(self, 'kill', c) > 1)) {
+            plans[0] = { type: 'peasants', take: 1, score: 1 };
+        }
+    }
+
     // 开局引擎建立：连第一座引擎都没有时，强力优先「攒建材→建出来」，别被即时小利(杀小鱼/洗钱)带跑。
     // 否则油水变高后 AI 会沉迷 杀-埋-洗钱 的小循环，整局零别馆——看起来很蠢。
     if (!lateGame && (self.annexes.length - 1) < 1) {
@@ -2684,6 +2759,9 @@ function aiStrategicAction(self) {
         });
     }
 
+    if (self.difficulty === 'ml' && finalRoundPending && actionNumber === 2) {
+        priceFinalGuests(self, plans, occupied);
+    }
     plans.sort((a, b) => b.score - a.score);
     self._lastPlans = plans.map(p => ({ type: p.type, score: +p.score.toFixed(1) })); // 调参探针
     let plan = pickPlanSoftmax(plans, self.difficulty); // 带噪声的拟人决策
@@ -4070,6 +4148,7 @@ function ensureCardTip() {
         tip = document.createElement('div');
         tip.id = 'card-tip';
         tip.className = 'card-tip hidden';
+        tip.setAttribute('role', 'tooltip');
         document.body.appendChild(tip);
     }
     return tip;
@@ -4080,6 +4159,10 @@ function showCardTip(card, ctx, anchorEl) {
     tip.innerHTML = buildCardTip(card, ctx);
     tip.classList.remove('hidden');
     const r = anchorEl.getBoundingClientRect();
+    if (document.activeElement === anchorEl) {
+        cardTipOwner = { el: anchorEl, x: r.x, y: r.y };
+        anchorEl.setAttribute('aria-describedby', tip.id);
+    }
     let x = r.right + 10, y = r.top;
     if (x + tip.offsetWidth + 8 > window.innerWidth) x = r.left - tip.offsetWidth - 10;
     if (x < 8) {
@@ -4096,33 +4179,63 @@ function showCardTip(card, ctx, anchorEl) {
     tip.style.left = x + 'px';
     tip.style.top = y + 'px';
 }
-let cardTipDelay;
+let cardTipDelay, cardTipOwner;
 function hideCardTip() {
     clearTimeout(cardTipDelay);
+    cardTipOwner?.el.removeAttribute('aria-describedby');
+    cardTipOwner = null;
     const tip = document.getElementById('card-tip');
     if (tip) tip.classList.add('hidden');
 }
 function attachCardTip(el, card, ctx) {
     if (!el || !card) return;
+    // 仅在选择行动前允许键盘查牌，选目标和付款时仍由原按钮处理。
+    const inspect = !pendingAction.type && currentPhase.startsWith('action') && isHumanTurn() && !el.closest('.clickable');
+    if (inspect) {
+        el.tabIndex = 0;
+        el.setAttribute('role', 'button');
+        el.setAttribute('aria-label', T(`查看${cardName(card)}的详情`, `Inspect ${cardName(card)}`));
+        el.addEventListener('keydown', e => {
+            if (e.key !== 'Enter' && e.key !== ' ') return;
+            e.preventDefault();
+            if (e.repeat) return;
+            // WebKit 可能稍后才完成 Tab 滚动。先就近对齐卡牌，再让提示记录位置。
+            clearTimeout(cardTipDelay);
+            el.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+            el.click();
+            if (cardTipOwner?.el === el) cardTipOwner.keyboard = true;
+        });
+        el.addEventListener('blur', hideCardTip);
+    }
     // WebKit 的触摸序列可能以模拟鼠标 click 收尾，按最初的指针类型区分。
     let touch = false;
     el.addEventListener('pointerdown', e => { touch = e.pointerType === 'touch'; });
+    // 焦点滚动也会让其他牌经过静止的鼠标，不能用悬停事件替换或关闭键盘提示。
     el.addEventListener('pointerenter', e => {
-        if (e.pointerType !== 'mouse' || !matchMedia('(any-hover: hover)').matches || isAwaitingPayment()) return;
+        if (cardTipOwner?.keyboard || e.pointerType !== 'mouse' || !matchMedia('(any-hover: hover)').matches || isAwaitingPayment()) return;
         hideCardTip();
         cardTipDelay = setTimeout(() => {
             if (el.isConnected && !document.querySelector('dialog[open]')) showCardTip(card, ctx, el);
         }, 340);
     });
-    el.addEventListener('pointerleave', hideCardTip);
-    el.addEventListener('click', () => {
-        if (touch && el.isConnected && !el.closest('.clickable') && !isAwaitingPayment()) {
+    el.addEventListener('pointerleave', () => {
+        if (!cardTipOwner?.keyboard) hideCardTip();
+    });
+    el.addEventListener('click', e => {
+        if ((touch || (inspect && e.detail === 0)) && el.isConnected && !el.closest('.clickable') && !isAwaitingPayment()) {
             showCardTip(card, ctx, el);
         }
     });
 }
 
-document.addEventListener('scroll', hideCardTip, true);
+document.addEventListener('scroll', () => {
+    // Tab 滚动通知可能晚于回车。牌的位置没变时保留刚打开的提示。
+    if (cardTipOwner) {
+        const r = cardTipOwner.el.getBoundingClientRect();
+        if (r.x === cardTipOwner.x && r.y === cardTipOwner.y) return;
+    }
+    hideCardTip();
+}, true);
 document.addEventListener('pointerdown', hideCardTip);
 document.addEventListener('keydown', e => {
     if (document.querySelector('dialog[open]') || e.repeat) return;
@@ -4287,14 +4400,27 @@ function renderTutorial() {
     refreshIcons();
 }
 
+const logClock = new Intl.DateTimeFormat('zh-CN', {
+    hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit'
+});
+let logFramePending = false;
 function logMessage(sender, text, type = 'system') {
     const logDiv = document.getElementById('game-log');
-    let time = new Date().toLocaleTimeString('zh-CN', { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    // 多条行动可能在一帧内连续结算。追加前只测一次，翻看旧记录时保留位置。
+    if (!logFramePending) {
+        const top = logDiv.scrollTop;
+        const follow = logDiv.scrollHeight - logDiv.clientHeight - top <= 2;
+        logFramePending = true;
+        requestAnimationFrame(() => {
+            logFramePending = false;
+            if (follow && logDiv.scrollTop >= top) logDiv.scrollTop = logDiv.scrollHeight;
+        });
+    }
+    const time = logClock.format(new Date());
     let entry = document.createElement('div');
     entry.className = `log-entry log-${type}`;
     entry.innerHTML = `[${time}] <strong>${sender}:</strong> ${text}`;
     logDiv.appendChild(entry);
-    logDiv.scrollTop = logDiv.scrollHeight;
 }
 
 function ensureEffectLayer() {
@@ -4333,13 +4459,18 @@ function getAudioCtx() {
     return audioCtx;
 }
 
+// 与粒子一样，音效使用单独的随机序列，避免声卡采样率或静音开关影响牌序和 AI。
+let noiseSeed = Date.now() >>> 0;
 // 一段噪声（用于刀刺、铲土、锤击等打击质感）
 function _noise(ctx, t0, dur, opts = {}) {
     const { gain = 0.12, filter = 1200, type = 'lowpass' } = opts;
     const len = Math.max(1, Math.floor(ctx.sampleRate * dur));
     const buffer = ctx.createBuffer(1, len, ctx.sampleRate);
     const data = buffer.getChannelData(0);
-    for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+    for (let i = 0; i < len; i++) {
+        noiseSeed = (Math.imul(1664525, noiseSeed) + 1013904223) >>> 0;
+        data[i] = (noiseSeed / 2147483648 - 1) * (1 - i / len);
+    }
     const src = ctx.createBufferSource();
     src.buffer = buffer;
     const bp = ctx.createBiquadFilter();

@@ -361,6 +361,8 @@
 /* 可选模块和离开对局确认 */
 html:has(.option-dialog[open]) { overflow: hidden; }
 .option-dialog {
+    position: fixed;
+    inset: 0;
     max-width: calc(100% - 26px);
     max-height: calc(100dvh - 28px);
     margin: auto;

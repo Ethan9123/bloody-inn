@@ -113,22 +113,53 @@
     }
 
     let profile = readProfile();
-    let persistent = true;
-    function load() {
-        let saved;
+    // 只留下尚未写入的结算，恢复后从最新存档重放，避免重复累计其他标签页的对局。
+    const pending = [];
+    let lastRead;
+    let persistent = load();
+    function load(event) {
         try {
-            saved = root.localStorage.getItem(key);
+            if (event && event.storageArea !== root.localStorage) return false;
+            lastRead = root.localStorage.getItem(key);
         } catch {
-            persistent = false;
-            return;
+            return false;
         }
         try {
-            if (saved) profile = readProfile(JSON.parse(saved));
+            // 另一页可能已清空存档，但 storage 通知尚未送达。
+            profile = readProfile(JSON.parse(lastRead));
+            for (const { result, when } of pending) record(result, when);
         } catch {
             // 坏档留在原处，直到有下一次有效结算。
         }
+        return true;
     }
-    load();
+
+    function save() {
+        try {
+            root.localStorage.setItem(key, JSON.stringify(profile));
+        } catch {
+            return false;
+        }
+        try {
+            // 仍是写前的旧值说明写入被忽略。另一页可能已在本次成绩上追加新记录。
+            const current = root.localStorage.getItem(key);
+            if (current === null || current === lastRead) return false;
+        } catch {
+            // setItem 已返回成功，单独的回读异常不能让同一局再累计一次。
+        }
+        pending.length = 0;
+        return true;
+    }
+
+    root.addEventListener?.('pagehide', () => {
+        if (pending.length && load()) persistent = save();
+    });
+    root.addEventListener?.('storage', event => {
+        if ((event.key === key || event.key === null) && load(event)) {
+            persistent = !pending.length;
+            root.InnBook?.refresh?.();
+        }
+    });
 
     let game = null;
     function report(unlocked = []) {
@@ -286,8 +317,16 @@
             s.cleared = s.ready;
         }
         s.finished = true;
-        // 结算时合并其他标签页已写入的进度，存储不可用时继续在当前页累计。
-        if (persistent) load();
+        const readable = load();
+        const when = Date.now();
+        const unlocked = record(s, when);
+        pending.push({ result: s, when });
+        // 无法读取原存档时决不能用本页记录覆盖它。
+        persistent = readable && save();
+        return report(unlocked);
+    }
+
+    function record(s, when) {
         profile.games++;
         if (s.won) profile.wins++;
         profile.burials += s.bodies;
@@ -296,15 +335,8 @@
             best[s.difficulty] = Math.max(best[s.difficulty] ?? 0, s.wealth);
         }
         const unlocked = achievements.filter(a => !profile.earned[a.id] && a.test(s, profile));
-        for (const a of unlocked) profile.earned[a.id] = Date.now();
-        if (persistent) {
-            try {
-                root.localStorage.setItem(key, JSON.stringify(profile));
-            } catch {
-                persistent = false;
-            }
-        }
-        return report(unlocked);
+        for (const a of unlocked) profile.earned[a.id] = when;
+        return unlocked;
     }
 
     const ledger = {

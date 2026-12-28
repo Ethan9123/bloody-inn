@@ -43,7 +43,7 @@
         }).join('');
     }
 
-    function detail() {
+    function detail(reveal = false) {
         const rule = selected[level];
         const names = { carnies: T('嘉年华员工', 'Carnies'), carnieEvents: T('事件', 'Events'), notables: T('名流', 'Notables') };
         const ai = { silly: 'Carefree', scheming: 'Schemer', murderous: 'Cutthroat', mastermind: 'Strategist', ml: 'Trained' };
@@ -65,11 +65,23 @@
                 <div class="book-levels" role="group" aria-label="${T('难度', 'Difficulty')}">
                 ${levels.map(l => `<button data-level="${l}" aria-pressed="${l === level}">${difficulty(l)}${completed(selected,l) ? ' ✓' : ''}</button>`).join('')}
                 </div>
-                <div class="goal-label">${selected.id === 'crown' ? T('通关条件', 'Objective') : T('通关条件 · 不限名次', 'Objective · Any rank')}<span>${best !== undefined ? T('已通关 · 最佳 ', 'Cleared · Best ') + best + 'F' : T('尚未通关', 'Open')}</span></div>
-                <p class="chapter-goal" aria-live="polite">${local(rule.goal)}</p>
-                <div class="chapter-config">${table}<br>${T('对手', 'AI')} · ${opponents}</div>
+                <div class="chapter-terms">
+                    <div class="goal-label">${selected.id === 'crown' ? T('通关条件', 'Objective') : T('通关条件 · 不限名次', 'Objective · Any rank')}<span>${best !== undefined ? T('已通关 · 最佳 ', 'Cleared · Best ') + best + 'F' : T('尚未通关', 'Open')}</span></div>
+                    <p class="chapter-goal" aria-live="polite">${local(rule.goal)}</p>
+                    <div class="chapter-config">${table}<br>${T('对手', 'AI')} · ${opponents}</div>
+                </div>
                 <button id="start-challenge">${best !== undefined ? T('再次挑战', 'Play again') : T('开始挑战', 'Start challenge')}</button>
             </div>`;
+        // On stacked screens only move the book in response to a deliberate selection.
+        if (reveal && getComputedStyle(pages).display === 'block') {
+            const frame = pages.getBoundingClientRect();
+            const top = byId('chapter-page').getBoundingClientRect().top;
+            const start = byId('start-challenge').getBoundingClientRect();
+            const levels = pages.querySelector('.book-levels').getBoundingClientRect();
+            const offset = Math.max(top - frame.top, start.bottom - frame.bottom + 8);
+            pages.scrollTop += Math.min(offset, levels.top - frame.top);
+            book.setAttribute('data-brief', 'true');
+        }
     }
 
     function achievementHTML(a) {
@@ -83,7 +95,10 @@
             <div><h3>${local(a.title)}</h3><p>${local(a.desc)}</p><small>${state}</small></div></article>`;
     }
 
-    function show(view) {
+    let currentView;
+    function show(view, scroll = 0) {
+        currentView = view;
+        book.setAttribute('data-brief', String(view === 'missions' && scroll > 0));
         labels();
         book.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', String(view === b.dataset.view)));
         if (view === 'missions') {
@@ -98,7 +113,12 @@
                 <div class="medals">${ledger.achievements.map(achievementHTML).join('')}</div>`;
         }
         if (!book.open) book.showModal();
-        pages.scrollTop = 0;
+        pages.scrollTop = scroll;
+    }
+
+    function refresh() {
+        if (book.open) show(currentView, pages.scrollTop);
+        else labels();
     }
 
     function launch() {
@@ -146,7 +166,7 @@
                 <div>${s.unlocked.map(a => `<details><summary>${sealArt(a.id,'earned')}${local(a.title)}</summary>${local(a.desc)}</details>`).join('')}</div></div>`;
         }
         result.innerHTML = content;
-        const footer = result.nextElementSibling;
+        const footer = byId('gameover-modal').querySelector('.modal-footer');
         if (c && ledger.persistent) {
             const heroic = s.cleared && s.difficulty === 'normal';
             footer.innerHTML = `<button class="btn btn-secondary" id="back-to-book">${T('挑战列表', 'Challenges')}</button>
@@ -163,7 +183,7 @@
         if (!ledger.persistent) result.insertAdjacentHTML('beforeend', `<p>${T('无法保存，刷新页面将丢失本次进度。', 'Save unavailable. Reloading will lose this progress.')}</p>`);
     }
 
-    window.InnBook = { labels, track, results };
+    window.InnBook = { labels, track, results, refresh };
     byId('open-challenges').onclick = () => show('missions');
     byId('open-achievements').onclick = () => show('badges');
     byId('book-close').onclick = () => book.close();
@@ -179,12 +199,12 @@
         if (b.dataset.chapter) {
             selected = chapters[Number(b.dataset.chapter)];
             book.querySelectorAll('[data-chapter]').forEach(el => el.setAttribute('aria-pressed', String(el === b)));
-            detail();
+            detail(true);
             playSound('flip');
         }
         if (b.dataset.level) {
             level = b.dataset.level;
-            detail();
+            detail(true);
             book.querySelector('[data-level][aria-pressed=true]').focus({ preventScroll: true });
             playSound('pick');
         }
@@ -193,8 +213,9 @@
 
     let next;
     try {
-        next = JSON.parse(sessionStorage.getItem(routeKey));
+        const raw = sessionStorage.getItem(routeKey);
         sessionStorage.removeItem(routeKey);
+        next = JSON.parse(raw);
     } catch { /* No saved navigation. */ }
     if (levels.includes(next?.level) && chapters.some(c => c.id === next.id)) {
         selected = chapters.find(c => c.id === next.id);
